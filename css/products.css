@@ -353,8 +353,9 @@
     padding: 0;
     border: none;
     border-radius: 20px;
-    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
-    background: var(--surface);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    background-color: #ffffff;
+    opacity: 1;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
 }
@@ -379,12 +380,14 @@
     flex-direction: column;
     min-height: 100%;
     max-height: none;
+    background-color: #ffffff;
+    opacity: 1;
 }
 
 .quickview-close {
-    position: sticky;
-    top: 0;
-    right: 0;
+    position: absolute;
+    top: 16px;
+    right: 16px;
     z-index: 15;
     background: none;
     border: none;
@@ -392,16 +395,14 @@
     color: var(--muted);
     cursor: pointer;
     line-height: 1;
-    padding: 12px;
-    border-radius: 0 0 0 20px;
+    padding: 8px;
+    border-radius: 50%;
     width: auto;
     height: auto;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0;
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .quickview-close:hover {
@@ -449,7 +450,7 @@
 
 .quickview-title {
     margin: 0 0 6px 0;
-    color: var(--ink);
+    color: #0f172a;
     font-size: 1.35rem;
     font-weight: 700;
     line-height: 1.35;
@@ -458,7 +459,7 @@
 .quickview-ref {
     display: inline-block;
     margin-bottom: 10px;
-    color: var(--blue);
+    color: #1d4ed8;
     font-family: monospace;
     font-size: 0.85rem;
     font-weight: 700;
@@ -467,9 +468,9 @@
 
 .quickview-description {
     margin: 0 0 16px 0;
-    color: var(--text);
-    font-size: 0.95rem;
-    line-height: 1.6;
+    color: #334155;
+    font-size: 15px;
+    line-height: 1.5;
 }
 
 .quickview-specs {
@@ -479,8 +480,8 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    font-size: 0.88rem;
-    color: var(--muted);
+    font-size: 15px;
+    color: #334155;
 }
 
 .quickview-specs li {
@@ -490,7 +491,7 @@
 }
 
 .quickview-specs li i {
-    color: var(--success);
+    color: #059669;
     margin-top: 4px;
     font-size: 0.78rem;
 }
