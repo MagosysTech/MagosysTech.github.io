@@ -32,7 +32,7 @@
     const modalCta = document.getElementById("quickviewCta");
 
     function openModal(item) {
-        const message = `Hola MagosysTech, consulta por producto #${item.id}`;
+            const message = `Hola MagosysTech, quiero consultar precio y disponibilidad de *${item.titulo}* (Ref:${item.id})\n\n`;
         const encodedMessage = encodeURIComponent(message);
         const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
 
@@ -145,7 +145,7 @@
         }
 
         grid.innerHTML = filtered.map(item => {
-            const message = `Hola MagosysTech, consulta por producto #${item.id}`;
+        const message = `Hola MagosysTech, quiero consultar precio y disponibilidad de *${item.titulo}* (Ref:${item.id})\n\n`;
             const encodedMessage = encodeURIComponent(message);
             const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
             const imageSrc = getImageSrc(item);

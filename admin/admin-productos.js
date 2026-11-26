@@ -182,7 +182,7 @@
     }
 
     function buildWhatsAppMessage(item) {
-        return `Hola MagosysTech, consulta por producto #${item.id}`;
+        return `Hola MagosysTech, quiero consultar precio y disponibilidad de *${item.titulo}* (Ref:${item.id})\n\n`;
     }
 
     function getWhatsAppUrl(item) {
