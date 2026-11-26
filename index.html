@@ -9,6 +9,7 @@
     <meta name="keywords" content="servicio técnico, reparación de teléfonos, automatización, sistemas, equipos electrónicos, Buenos Aires">
     <meta name="author" content="MagosysTech">
     <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: https: https://drive.google.com https://*.googleusercontent.com; script-src 'self'; connect-src 'self' https://cdnjs.cloudflare.com https://magosys-analytics-api.magosystech.workers.dev https://script.google.com https://script.googleusercontent.com; font-src 'self' https://cdnjs.cloudflare.com; frame-ancestors 'none'; base-uri 'self';">
     <meta name="analytics-api-url" content="https://magosys-analytics-api.magosystech.workers.dev">
 
     <meta property="og:type" content="website">
@@ -29,6 +30,8 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/analytics.css">
+    <link rel="stylesheet" href="css/products.css">
+
 </head>
 <body>
     <header class="site-header">
@@ -46,6 +49,8 @@
                 <ul class="nav-list">
                     <li><a href="#servicios">Servicios</a></li>
                     <li><a href="#proceso">Cómo trabajamos</a></li>
+                    <li><a href="#productos">Productos</a></li>
+
                     <li><a href="#socios">Socios</a></li>
                     <li><a href="#contacto">Contacto</a></li>
                 </ul>
@@ -156,6 +161,76 @@
                         </a>
                     </article>
                 </div>
+            </div>
+        </section>
+
+        <section class="products-section section-space" id="productos">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Catálogo y servicios</p>
+                    <h2>Productos y soluciones listas para vos.</h2>
+                    <p>Explorá nuestro catálogo, filtrá por categoría o buscá directamente lo que necesitás. Consultá al instante por WhatsApp con código de referencia.</p>
+                </div>
+
+                <div class="products-controls">
+                    <div class="filter-pills" role="tablist" aria-label="Filtros de categoría">
+                        <button class="filter-pill active" type="button" data-filter="all" role="tab" aria-selected="true">Todos</button>
+                        <button class="filter-pill" type="button" data-filter="Soporte IT" role="tab" aria-selected="false">Soporte IT</button>
+                        <button class="filter-pill" type="button" data-filter="Redes" role="tab" aria-selected="false">Redes</button>
+                        <button class="filter-pill" type="button" data-filter="Desarrollo" role="tab" aria-selected="false">Desarrollo</button>
+                        <button class="filter-pill" type="button" data-filter="Hardware" role="tab" aria-selected="false">Hardware</button>
+                    </div>
+
+                    <div class="products-search-wrapper">
+                        <span class="products-search-icon"><i class="fas fa-search" aria-hidden="true"></i></span>
+                        <input type="search" id="productSearchInput" class="products-search-input" placeholder="Buscar por título, categoría o código (ej. MST-SRV-001)..." aria-label="Buscar productos">
+                    </div>
+                </div>
+
+                <div class="products-grid-wrap carousel-wrap" id="productsGridWrap">
+                    <button class="carousel-btn carousel-prev" type="button" id="carouselPrev" aria-label="Anterior producto">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i> Anterior
+                    </button>
+                    <div class="products-grid" id="productsGrid" aria-live="polite" role="list">
+                        <!-- Las tarjetas se cargan dinámicamente desde products.json mediante JavaScript vanilla -->
+                    </div>
+                    <button class="carousel-btn carousel-next" type="button" id="carouselNext" aria-label="Siguiente producto">
+                        Siguiente <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <button class="products-toggle-btn" type="button" id="productsToggleBtn" aria-expanded="false">
+                    Ver catálogo completo (<span id="productsCount">0</span> productos)
+                </button>
+
+                <div class="products-empty" id="productsEmpty" hidden>
+                    <i class="fas fa-box-open" aria-hidden="true"></i>
+                    <h3>No encontramos productos</h3>
+                    <p>Intentá con otra búsqueda o categoría, o consultanos directamente por WhatsApp.</p>
+                </div>
+
+                <!-- Modal Vista Rápida -->
+                <dialog class="quickview-modal" id="quickviewModal" aria-labelledby="quickviewTitle">
+                    <div class="quickview-backdrop" id="quickviewBackdrop"></div>
+                    <div class="quickview-content">
+                        <button class="quickview-close" id="quickviewClose" type="button" aria-label="Cerrar vista rápida">&times;</button>
+                        <div class="quickview-body">
+                            <div class="quickview-media">
+                                <img class="quickview-image" id="quickviewImage" src="" alt="" loading="lazy">
+                                <span class="quickview-badge" id="quickviewBadge"></span>
+                            </div>
+                            <div class="quickview-info">
+                                <h2 class="quickview-title" id="quickviewTitle"></h2>
+                                <span class="quickview-ref" id="quickviewRef">Ref: #MST-XXX-000</span>
+                                <p class="quickview-description" id="quickviewDesc"></p>
+                                <ul class="quickview-specs" id="quickviewSpecs"></ul>
+                                <a class="quickview-cta" id="quickviewCta" href="#" target="_blank" rel="noopener noreferrer">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar Precio por WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </dialog>
             </div>
         </section>
 
@@ -285,6 +360,13 @@
             </a>
             <p>Tecnología, soporte y soluciones con atención cercana en Buenos Aires.</p>
             <div class="footer-socials">
+                <ul class="footer-links">
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#proceso">Cómo trabajamos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+
                 <a href="https://wa.me/541158471492" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                     <i class="fab fa-whatsapp" aria-hidden="true"></i>
                 </a>
@@ -311,6 +393,8 @@
         </div>
         <p class="analytics-consent-status" id="analyticsConsentStatus" role="status" aria-live="polite"></p>
     </aside>
+
+    <script src="js/products.js" defer></script>
 
     <script src="js/main.js" defer></script>
     <script src="js/analytics.js" defer></script>

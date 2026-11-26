@@ -1,0 +1,62 @@
+[
+  {
+    "id": "MST-SRV-001",
+    "titulo": "Soporte Técnico Integral IT",
+    "categoria": "Soporte IT",
+    "descripcion_corta": "Diagnóstico, reparación y optimización de equipos de cómputo y estaciones de trabajo.",
+    "especificaciones": [
+      "Diagnóstico avanzado de hardware y software",
+      "Optimización de rendimiento y limpieza profunda",
+      "Soporte remoto y presencial según requerimiento"
+    ],
+    "imagen_url": "./assets/img/productos/soporte-it.webp",
+    "precio_referencia": "Consultar",
+    "etapa": "Prospecto",
+    "activo": true
+  },
+  {
+    "id": "MST-NET-002",
+    "titulo": "Cableado Estructurado y Redes",
+    "categoria": "Redes",
+    "descripcion_corta": "Diseño, instalación y certificación de redes LAN, Wi-Fi corporativo y gabinetes de comunicación.",
+    "especificaciones": [
+      "Instalación de puntos de red Cat6 / Cat6A",
+      "Configuración de routers, switches y access points",
+      "Certificación y etiquetado de nodos"
+    ],
+    "imagen_url": "./assets/img/productos/redes.webp",
+    "precio_referencia": "Consultar",
+    "etapa": "Prospecto",
+    "activo": true
+  },
+  {
+    "id": "MST-DEV-003",
+    "titulo": "Desarrollo Web & Automatización n8n",
+    "categoria": "Desarrollo",
+    "descripcion_corta": "Sitios web corporativos de alto rendimiento y flujos automatizados con n8n y WhatsApp.",
+    "especificaciones": [
+      "Desarrollo web estático optimizado (HTML5/CSS3/JS)",
+      "Integración de embudos de venta con WhatsApp",
+      "Automatizaciones con n8n y Cloudflare Workers"
+    ],
+    "imagen_url": "./assets/img/productos/desarrollo-web.webp",
+    "precio_referencia": "Consultar",
+    "etapa": "Prospecto",
+    "activo": true
+  },
+  {
+    "id": "MST-HRD-004",
+    "titulo": "Armado de PCs y Servidores a Medida",
+    "categoria": "Hardware",
+    "descripcion_corta": "Ensamblaje profesional de estaciones de trabajo de alto rendimiento y servidores locales.",
+    "especificaciones": [
+      "Selección óptima de componentes de primera línea",
+      "Pruebas de estrés y estabilidad térmico-eléctrica",
+      "Garantía extendida y soporte post-venta"
+    ],
+    "imagen_url": "./assets/img/productos/hardware.webp",
+    "precio_referencia": "Consultar",
+    "etapa": "Prospecto",
+    "activo": true
+  }
+]

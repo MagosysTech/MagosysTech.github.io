@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https: https://drive.google.com https://*.googleusercontent.com; script-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; font-src 'self' https://cdnjs.cloudflare.com; base-uri 'self';">
+    <title>Administración de Catálogo | MagosysTech</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="analytics.css">
+    <link rel="stylesheet" href="admin-productos.css">
+    <script src="admin-productos.js" defer></script>
+</head>
+<body>
+    <main class="dashboard">
+        <header class="dashboard-header">
+            <a class="back-link" href="../index.html">Volver al sitio público</a>
+            <p class="eyebrow">MagosysTech · Panel Admin</p>
+            <h1>Gestión de Catálogo & n8n</h1>
+            <p>Administra productos, servicios y especificaciones técnicas. Los cambios actualizan al instante el catálogo público y los códigos de referencia para WhatsApp y n8n.</p>
+        </header>
+
+        <section class="panel admin-actions-panel" aria-labelledby="actionsTitle">
+            <h2 id="actionsTitle" class="visually-hidden">Acciones del catálogo</h2>
+            <div class="admin-actions-bar">
+                <button class="primary-button" id="newProductBtn" type="button">
+                    <i class="fas fa-plus" aria-hidden="true"></i> Nuevo producto o servicio
+                </button>
+                <div class="admin-actions-secondary">
+                    <button class="secondary-button" id="exportJsonBtn" type="button">
+                        <i class="fas fa-download" aria-hidden="true"></i> Descargar productos.json
+                    </button>
+                    <button class="secondary-button" id="resetDefaultBtn" type="button" title="Restaurar valores iniciales">
+                        <i class="fas fa-rotate-left" aria-hidden="true"></i> Restaurar demo
+                    </button>
+                </div>
+            </div>
+            <p id="adminStatus" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Modal / Formulario de Alta y Edición -->
+        <dialog id="productDialog" class="admin-dialog" aria-labelledby="dialogTitle">
+            <div class="admin-dialog-content">
+                <div class="admin-dialog-header">
+                    <h2 id="dialogTitle">Nuevo producto o servicio</h2>
+                    <button class="dialog-close" id="closeDialogBtn" type="button" aria-label="Cerrar ventana">&times;</button>
+                </div>
+                <form id="productForm" class="admin-form">
+                    <input type="hidden" id="editOriginalId">
+
+                    <div class="form-group">
+                        <label for="productId">Código único (ID para n8n) *</label>
+                        <div class="id-input-wrapper">
+                            <input type="text" id="productId" required readonly placeholder="Ej. MST-SRV-005">
+                            <button type="button" id="regenerateIdBtn" class="secondary-button-small" title="Generar correlativo automático">Generar ID</button>
+                        </div>
+                        <small class="form-help">Este código es invariable y único para que el webhook de n8n reconozca la consulta en WhatsApp.</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productTitle">Título comercial *</label>
+                            <input type="text" id="productTitle" required placeholder="Ej. Soporte Especializado Redes">
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Categoría *</label>
+                            <select id="productCategory" required>
+                                <option value="Soporte IT">Soporte IT</option>
+                                <option value="Redes">Redes</option>
+                                <option value="Desarrollo">Desarrollo</option>
+                                <option value="Hardware">Hardware</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productDesc">Descripción corta *</label>
+                        <textarea id="productDesc" rows="2" required placeholder="Resumen atractivo para la tarjeta pública..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productSpecs">Especificaciones técnicas (una por línea o separadas por coma) *</label>
+                        <textarea id="productSpecs" rows="3" required placeholder="Ej. Diagnóstico avanzado&#10;Soporte remoto y presencial&#10;Garantía escrita"></textarea>
+                        <small class="form-help">n8n utilizará estos detalles para responder automáticamente al cliente.</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productImage">Ruta de imagen (URL local o externa)</label>
+                            <div class="image-input-group">
+                                <input type="text" id="productImage" readonly placeholder="Se completará automáticamente al subir la foto">
+                                <input type="file" id="productImageFile" accept="image/*">
+                            </div>
+                        </div>
+                        <div class="form-group image-preview-group">
+                            <label>Previsualización</label>
+                            <div class="image-preview-container">
+                                <img id="imagePreview" src="" alt="Vista previa">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Precio de referencia (para respuesta de n8n)</label>
+                            <input type="text" id="productPrice" placeholder="Ej. $50.000 o Consultar">
+                            <small class="form-help">Dato que el webhook de n8n puede devolver al cliente.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="productStage">Etapa de venta (n8n / CRM)</label>
+                            <select id="productStage">
+                                <option value="Prospecto">Prospecto</option>
+                                <option value="Cotización">Cotización</option>
+                                <option value="Cliente">Cliente</option>
+                            </select>
+                            <small class="form-help">Metadato para filtrar avance de Prospecto a Cliente en n8n.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="productActive" checked>
+                            <span>Producto activo visible en la web pública</span>
+                        </label>
+                    </div>
+
+                    <div class="admin-dialog-footer">
+                        <button class="secondary-button" id="cancelDialogBtn" type="button">Cancelar</button>
+                        <button class="primary-button" type="submit">Guardar producto</button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+
+        <!-- Listado de Productos -->
+        <section class="panel catalog-list-panel" aria-labelledby="listTitle">
+            <div class="catalog-list-header">
+                <h2 id="listTitle">Catálogo actual en localStorage / JSON</h2>
+                <span class="catalog-counter" id="catalogCounter">0 ítems</span>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Foto</th>
+                            <th scope="col">Código</th>
+                            <th scope="col">Título y Categoría</th>
+                            <th scope="col">Descripción</th>
+                            <th scope="col">Etapa</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="catalogRows">
+                        <tr><td class="empty-state" colspan="7">Cargando catálogo...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
