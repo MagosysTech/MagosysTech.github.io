@@ -402,7 +402,9 @@
     align-items: center;
     justify-content: center;
     padding: 12px;
+    overflow-x: hidden;
     overscroll-behavior: contain;
+    box-sizing: border-box;
 }
 
 .modal-content {
@@ -415,13 +417,14 @@
     flex-direction: column;
     border-radius: 20px;
     overflow: hidden;
+    box-sizing: border-box;
 }
 
 .quickview-close {
     position: absolute;
-    top: 16px;
-    right: 16px;
-    z-index: 1002;
+    top: 12px;
+    right: 12px;
+    z-index: 20;
     background: rgba(255, 255, 255, 0.92);
     color: #0f172a;
     border: none;
@@ -437,6 +440,7 @@
     justify-content: center;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     margin: 0;
+    box-sizing: border-box;
 }
 
 .quickview-close:hover {
@@ -450,10 +454,12 @@
     padding: 20px;
     flex: 1 1 auto;
     min-height: 0;
+    overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+    box-sizing: border-box;
 }
 
 .modal-body::-webkit-scrollbar {
@@ -560,6 +566,8 @@
     padding: 12px 20px;
     background: #ffffff;
     border-top: 1px solid #e2e8f0;
+    box-sizing: border-box;
+    width: 100%;
 }
 
 .quickview-cta {
@@ -568,6 +576,7 @@
     justify-content: center;
     gap: 10px;
     width: 100%;
+    max-width: 100%;
     min-height: 56px;
     padding: 0 22px;
     border-radius: 12px;
@@ -578,6 +587,7 @@
     text-decoration: none;
     box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
     transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    box-sizing: border-box;
 }
 
 .quickview-cta:hover {
@@ -654,5 +664,64 @@
     .footer-links {
         flex-direction: column;
         gap: 10px;
+    }
+}
+
+/* Modal móvil: contención estricta de ancho */
+@media (max-width: 768px) {
+    .modal-overlay {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: calc(100vw - 24px);
+        margin: 0 auto;
+        overflow: hidden;
+    }
+
+    .modal-body {
+        padding: 16px;
+    }
+
+    .modal-footer {
+        padding: 12px 16px;
+    }
+
+    .modal-body {
+        flex-direction: column;
+    }
+
+    .quickview-media {
+        width: 100%;
+        max-height: 260px;
+        max-width: 100%;
+        flex-shrink: 0;
+    }
+
+    .quickview-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        max-height: 260px;
+    }
+
+    .quickview-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .quickview-specs li {
+        min-width: 0;
+    }
+
+    .quickview-title {
+        min-width: 0;
+    }
+
+    .quickview-description {
+        min-width: 0;
     }
 }
