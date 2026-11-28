@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="analytics.css">
     <link rel="stylesheet" href="admin-productos.css">
+    <script src="../js/catalogo-core.js" defer></script>
     <script src="admin-productos.js" defer></script>
 </head>
 <body>
@@ -71,6 +72,42 @@
                                 <option value="Desarrollo">Desarrollo</option>
                                 <option value="Hardware">Hardware</option>
                             </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productModelo">Modelo</label>
+                            <input type="text" id="productModelo" placeholder="Ej. MX9 8K, Galaxy A15 128GB">
+                            <small class="form-help">Modelo comercial del producto (se muestra en la tarjeta pública).</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="productCantidad">Cantidad / Stock</label>
+                            <input type="number" id="productCantidad" min="0" value="1" placeholder="0">
+                            <small class="form-help">Unidades disponibles. 0 = Sin stock.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productEstado">Estado del producto</label>
+                            <select id="productEstado">
+                                <option value="Nuevo">Nuevo</option>
+                                <option value="Usado">Usado</option>
+                                <option value="Reacondicionado">Reacondicionado</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="productMoneda">Moneda</label>
+                            <select id="productMoneda">
+                                <option value="ARS" selected>ARS (pesos argentinos)</option>
+                                <option value="USD">USD (dólares)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrecioUsd">Precio base USD (opcional)</label>
+                            <input type="number" id="productPrecioUsd" min="0" step="0.01" placeholder="Ej. 350">
+                            <small class="form-help">Para futuras actualizaciones automáticas por API de cotización.</small>
                         </div>
                     </div>
 
@@ -136,7 +173,7 @@
         <!-- Listado de Productos -->
         <section class="panel catalog-list-panel" aria-labelledby="listTitle">
             <div class="catalog-list-header">
-                <h2 id="listTitle">Catálogo actual en localStorage / JSON</h2>
+                <h2 id="listTitle">Catálogo actual en Google Apps Script</h2>
                 <span class="catalog-counter" id="catalogCounter">0 ítems</span>
             </div>
 
@@ -146,15 +183,18 @@
                         <tr>
                             <th scope="col">Foto</th>
                             <th scope="col">Código</th>
-                            <th scope="col">Título y Categoría</th>
-                            <th scope="col">Descripción</th>
-                            <th scope="col">Etapa</th>
+                            <th scope="col">Título / Modelo</th>
+                            <th scope="col">Categoría</th>
+                            <th scope="col">Stock</th>
                             <th scope="col">Estado</th>
+                            <th scope="col">Precio</th>
+                            <th scope="col">Etapa</th>
+                            <th scope="col">Activo</th>
                             <th scope="col">Acciones</th>
                         </tr>
                     </thead>
                     <tbody id="catalogRows">
-                        <tr><td class="empty-state" colspan="7">Cargando catálogo...</td></tr>
+                        <tr><td class="empty-state" colspan="10">Cargando catálogo...</td></tr>
                     </tbody>
                 </table>
             </div>

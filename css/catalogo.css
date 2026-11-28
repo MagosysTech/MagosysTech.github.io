@@ -1,0 +1,133 @@
+/* ============================================================
+   catalogo.css — Barra de herramientas, filtros y contador
+   ============================================================ */
+.catalog-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+@media (min-width: 768px) {
+    .catalog-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+}
+
+.catalog-search {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+}
+
+.catalog-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+.catalog-search-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px 0 44px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 16px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.catalog-search-input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(32, 94, 232, 0.15);
+}
+
+/* Filtros por categoría: desplazables en móvil */
+.catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .catalog-filters {
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 6px;
+    }
+    .catalog-filters::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.catalog-sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.catalog-sort-label {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.catalog-sort-select {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.catalog-sort-select:focus {
+    outline: none;
+    border-color: var(--blue);
+}
+
+/* Contador de resultados */
+.catalog-counter {
+    margin: 0 0 18px 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* Estado vacío */
+.catalog-empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: #fff;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-card);
+}
+
+.catalog-empty i {
+    font-size: 3rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.catalog-empty h3 {
+    margin-bottom: 8px;
+}
+
+.catalog-empty p {
+    margin: 0 0 16px 0;
+    color: var(--text);
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f9fc">
+    <title>Catálogo | MagosysTech — Tecnología y soporte en Buenos Aires</title>
+    <meta name="description" content="Catálogo de productos y soluciones tecnológicas de MagosysTech. Filtrá por categoría, buscá por código y consultá por WhatsApp.">
+    <meta name="keywords" content="catálogo, productos, tecnología, servicio técnico, Buenos Aires, MagosysTech">
+    <meta name="author" content="MagosysTech">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://magosystech.github.io/catalogo.html">
+    <meta property="og:title" content="Catálogo | MagosysTech">
+    <meta property="og:description" content="Explorá nuestro catálogo de productos y soluciones tecnológicas.">
+    <meta property="og:image" content="https://magosystech.github.io/assets/icons/hero.webp">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Catálogo | MagosysTech">
+    <meta name="twitter:description" content="Explorá nuestro catálogo de productos y soluciones tecnológicas.">
+    <meta name="twitter:image" content="https://magosystech.github.io/assets/icons/hero.webp">
+
+    <link rel="icon" href="assets/icons/favicon.ico">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/catalogo.css">
+
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="MagosysTech, ir al inicio">
+                <img class="brand-mark" src="assets/icons/logo-white.webp" alt="" width="1536" height="1024">
+                <span>Magosys<span class="brand-accent">Tech</span></span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+
+            <nav class="nav-menu" id="primary-navigation" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="index.html#inicio">Inicio</a></li>
+                    <li><a href="index.html#servicios">Servicios</a></li>
+                    <li><a href="index.html#proceso">Cómo trabajamos</a></li>
+                    <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+                    <li><a href="index.html#socios">Socios</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <a class="button button-small header-cta" href="https://wa.me/541158471492?text=Hola%20MagosysTech%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">
+                Hablemos <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="products-section section-space" id="catalogo">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Catálogo completo</p>
+                    <h2>Explorá todos nuestros productos y soluciones.</h2>
+                    <p>Filtrá por categoría, ordená por precio o buscá directamente el código de referencia. Consultá al instante por WhatsApp.</p>
+                </div>
+
+                <!-- Barra de herramientas: buscador, filtros, ordenamiento -->
+                <div class="catalog-toolbar">
+                    <div class="catalog-search">
+                        <span class="catalog-search-icon"><i class="fas fa-search" aria-hidden="true"></i></span>
+                        <input type="search" id="catalogSearch" class="catalog-search-input" placeholder="Buscar por título, categoría o código (ej. MST-SRV-001)..." aria-label="Buscar productos">
+                    </div>
+
+                    <div class="catalog-filters" role="tablist" aria-label="Filtros de categoría">
+                        <button class="filter-pill active" type="button" data-filter="all" role="tab" aria-selected="true">Todos</button>
+                        <!-- Las pastillas de categoría se generan dinámicamente -->
+                    </div>
+
+                    <div class="catalog-sort">
+                        <label for="catalogSort" class="catalog-sort-label">Ordenar por</label>
+                        <select id="catalogSort" class="catalog-sort-select" aria-label="Ordenar productos">
+                            <option value="destacados">Destacados</option>
+                            <option value="menor">Menor precio</option>
+                            <option value="mayor">Mayor precio</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="catalog-counter" id="catalogCounter">Mostrando 0 de 0 productos</p>
+
+                <div class="products-grid" id="catalogGrid" aria-live="polite" role="list">
+                    <!-- Las tarjetas se cargan dinámicamente -->
+                </div>
+
+                <div class="catalog-empty" id="catalogEmpty" hidden>
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <h3>No se encontraron productos</h3>
+                    <p>Probá con otro término de búsqueda o categoría.</p>
+                    <button class="button button-primary" type="button" id="clearFiltersBtn">Limpiar filtros</button>
+                </div>
+
+                <!-- Modal Vista Rápida (misma estructura que index.html) -->
+                <dialog class="quickview-modal" id="quickviewModal" aria-labelledby="quickviewTitle">
+                    <div class="modal-overlay" id="modalOverlay"></div>
+                    <div class="modal-content" id="modalContent">
+                        <button class="quickview-close" id="quickviewClose" type="button" aria-label="Cerrar vista rápida">&times;</button>
+                        <div class="modal-body">
+                            <div class="quickview-media">
+                                <img class="quickview-image" id="quickviewImage" src="" alt="" loading="lazy">
+                                <span class="quickview-badge" id="quickviewBadge"></span>
+                            </div>
+                            <div class="quickview-info">
+                                <h2 class="quickview-title" id="quickviewTitle"></h2>
+                                <span class="quickview-modelo" style="display:none;"></span>
+                                <span class="quickview-ref" id="quickviewRef">Ref: #MST-XXX-000</span>
+                                <span class="quickview-estado" style="display:none;"></span>
+                                <span class="quickview-price" id="quickviewPrice"></span>
+                                <span class="quickview-stock" style="display:none;"></span>
+                                <p class="quickview-description" id="quickviewDesc"></p>
+                                <ul class="quickview-specs" id="quickviewSpecs"></ul>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a class="quickview-cta" id="quickviewCta" href="#" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar Precio por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </dialog>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <a class="brand footer-brand" href="index.html" aria-label="MagosysTech, ir al inicio">
+                <img class="brand-mark" src="assets/icons/logo-white.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+                <span>Magosys<span class="brand-accent">Tech</span></span>
+            </a>
+            <p>Tecnología, soporte y soluciones con atención cercana en Buenos Aires.</p>
+            <div class="footer-socials">
+                <ul class="footer-links">
+                    <li><a href="index.html#servicios">Servicios</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="index.html#proceso">Cómo trabajamos</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+
+                <a href="https://wa.me/541158471492" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                </a>
+                <a href="https://instagram.com/magosystech" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; MagosysTech. Todos los derechos reservados.</span>
+            <a href="index.html#inicio">Volver arriba <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <script src="js/catalogo-core.js" defer></script>
+    <script src="js/catalogo.js" defer></script>
+</body>
+</html>

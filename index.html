@@ -49,7 +49,7 @@
                 <ul class="nav-list">
                     <li><a href="#servicios">Servicios</a></li>
                     <li><a href="#proceso">Cómo trabajamos</a></li>
-                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
 
                     <li><a href="#socios">Socios</a></li>
                     <li><a href="#contacto">Contacto</a></li>
@@ -175,10 +175,6 @@
                 <div class="products-controls">
                     <div class="filter-pills" role="tablist" aria-label="Filtros de categoría">
                         <button class="filter-pill active" type="button" data-filter="all" role="tab" aria-selected="true">Todos</button>
-                        <button class="filter-pill" type="button" data-filter="Soporte IT" role="tab" aria-selected="false">Soporte IT</button>
-                        <button class="filter-pill" type="button" data-filter="Redes" role="tab" aria-selected="false">Redes</button>
-                        <button class="filter-pill" type="button" data-filter="Desarrollo" role="tab" aria-selected="false">Desarrollo</button>
-                        <button class="filter-pill" type="button" data-filter="Hardware" role="tab" aria-selected="false">Hardware</button>
                     </div>
 
                     <div class="products-search-wrapper">
@@ -187,26 +183,19 @@
                     </div>
                 </div>
 
-                <div class="products-grid-wrap carousel-wrap" id="productsGridWrap">
-                    <button class="carousel-btn carousel-prev" type="button" id="carouselPrev" aria-label="Anterior">
-                        <span aria-hidden="true">&#8249;</span>
-                    </button>
-                    <div class="products-grid" id="productsGrid" aria-live="polite" role="list">
-                        <!-- Las tarjetas se cargan dinámicamente desde products.json mediante JavaScript vanilla -->
-                    </div>
-                    <button class="carousel-btn carousel-next" type="button" id="carouselNext" aria-label="Siguiente">
-                        <span aria-hidden="true">&#8250;</span>
-                    </button>
+                <div class="products-grid" id="productsGrid" aria-live="polite" role="list">
+                    <!-- Las tarjetas se cargan dinámicamente desde Google Apps Script mediante JavaScript vanilla -->
                 </div>
 
-                <button class="products-toggle-btn" type="button" id="productsToggleBtn" aria-expanded="false">
-                    Ver catálogo completo (<span id="productsCount">0</span> productos)
-                </button>
+                <a class="button button-primary products-catalog-cta" href="catalogo.html" target="_self">
+                    Ver catálogo completo <span id="productsCount">0</span> productos <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
 
                 <div class="products-empty" id="productsEmpty" hidden>
                     <i class="fas fa-box-open" aria-hidden="true"></i>
                     <h3>No encontramos productos</h3>
                     <p>Intentá con otra búsqueda o categoría, o consultanos directamente por WhatsApp.</p>
+                    <button class="button button-primary" type="button">Ir al catálogo completo</button>
                 </div>
 
                 <!-- Modal Vista Rápida -->
@@ -221,8 +210,11 @@
                             </div>
                             <div class="quickview-info">
                                 <h2 class="quickview-title" id="quickviewTitle"></h2>
+                                <span class="quickview-modelo" style="display:none;"></span>
                                 <span class="quickview-ref" id="quickviewRef">Ref: #MST-XXX-000</span>
+                                <span class="quickview-estado" style="display:none;"></span>
                                 <span class="quickview-price" id="quickviewPrice"></span>
+                                <span class="quickview-stock" style="display:none;"></span>
                                 <p class="quickview-description" id="quickviewDesc"></p>
                                 <ul class="quickview-specs" id="quickviewSpecs"></ul>
                             </div>
@@ -365,7 +357,7 @@
             <div class="footer-socials">
                 <ul class="footer-links">
                     <li><a href="#servicios">Servicios</a></li>
-                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
                     <li><a href="#proceso">Cómo trabajamos</a></li>
                     <li><a href="#contacto">Contacto</a></li>
                 </ul>
@@ -397,6 +389,7 @@
         <p class="analytics-consent-status" id="analyticsConsentStatus" role="status" aria-live="polite"></p>
     </aside>
 
+    <script src="js/catalogo-core.js" defer></script>
     <script src="js/products.js" defer></script>
 
     <script src="js/main.js" defer></script>

@@ -87,107 +87,22 @@
 }
 
 .products-grid {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    padding-bottom: 8px;
-    scrollbar-width: none;
-}
-
-.products-grid::-webkit-scrollbar {
-    display: none;
-}
-
-.products-grid--expanded {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
     overflow: visible;
-    scroll-snap-type: none;
     padding-bottom: 0;
-}
-
-.products-grid--expanded .product-card {
-    scroll-snap-align: none;
-}
-
-.carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    color: var(--ink);
-    font-size: 0.85rem;
-    font-weight: 700;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    transition: background var(--transition), border-color var(--transition), color var(--transition);
-}
-
-.carousel-btn:hover {
-    background: #fff;
-    border-color: var(--blue);
-    color: var(--blue);
-}
-
-.carousel-btn i {
-    pointer-events: none;
-}
-
-.carousel-prev {
-    left: -14px;
-}
-
-.carousel-next {
-    right: -14px;
+    align-items: stretch;
 }
 
 @media (max-width: 768px) {
-    .carousel-prev,
-    .carousel-next {
-        display: none !important;
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
 }
 
-.products-toggle-btn {
-    display: none;
-    margin: 16px auto 0 auto;
-    padding: 10px 20px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: #fff;
-    color: var(--ink);
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background var(--transition), border-color var(--transition), color var(--transition);
-}
-
-.products-toggle-btn:hover {
-    border-color: var(--blue);
-    color: var(--blue);
-}
-
-.products-toggle-btn--visible {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-}
-
-/* Tarjeta compacta (carrusel) */
+/* Tarjeta compacta (vitrina) */
 .product-card {
     display: flex;
     flex-direction: column;
@@ -199,8 +114,34 @@
     box-shadow: var(--shadow-card);
     transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
     flex: 0 0 auto;
-    scroll-snap-align: start;
-    width: min(320px, 92vw);
+    width: 100%;
+}
+
+/* Tarjetas compactas en móvil (2 columnas) */
+@media (max-width: 768px) {
+    .product-card__content {
+        padding: 10px;
+    }
+    .product-card__ref {
+        font-size: 0.78rem;
+    }
+    .product-card__title {
+        font-size: 0.95rem;
+        min-height: 2.4em;
+    }
+    .product-card__price {
+        font-size: 1.1rem;
+        margin: 4px 0 8px 0;
+    }
+    .product-card__btn-detail {
+        font-size: 0.85rem;
+        padding: 8px 6px;
+    }
+    .product-card__cta {
+        font-size: 0.85rem;
+        padding: 0 6px;
+        min-height: 42px;
+    }
 }
 
 .product-card:hover {
@@ -376,6 +317,18 @@
     border-radius: var(--radius-card);
 }
 
+.products-empty .button {
+    margin-top: 14px;
+}
+
+.products-catalog-cta {
+    display: inline-flex;
+    margin: 24px auto 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
 .products-empty i {
     font-size: 3rem;
     color: var(--muted);
@@ -389,6 +342,124 @@
 .products-empty p {
     margin: 0;
     color: var(--muted);
+}
+
+/* Extras de tarjeta: modelo, estado, stock */
+.product-card__modelo {
+    display: block;
+    margin: 2px 0 6px 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-family: monospace;
+    font-weight: 700;
+}
+
+.product-card__estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+}
+
+.estado-nuevo {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.estado-usado {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.estado-reacondicionado {
+    background: #fce7f3;
+    color: #9d174d;
+}
+
+.product-card__stock {
+    display: block;
+    margin: 4px 0 8px 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.product-card__stock.disponible {
+    color: #065f46;
+}
+
+.product-card__stock.sin-stock {
+    color: #991b1b;
+}
+
+.product-card__cta.sin-stock {
+    background: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.product-card__cta.sin-stock:hover {
+    background: #94a3b8;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Modal: estado y stock */
+.quickview-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 6px 0;
+}
+
+.quickview-estado.estado-nuevo {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.quickview-estado.estado-usado {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.quickview-estado.estado-reacondicionado {
+    background: #fce7f3;
+    color: #9d174d;
+}
+
+.quickview-stock {
+    display: block;
+    margin: 6px 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.quickview-stock.disponible {
+    color: #065f46;
+}
+
+.quickview-stock.sin-stock {
+    color: #991b1b;
+}
+
+.quickview-modelo {
+    display: block;
+    margin: 4px 0 2px 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-family: monospace;
+    font-weight: 700;
 }
 
 /* Modal Vista Rápida */

@@ -1,6 +1,12 @@
 (() => {
-    const STORAGE_KEY = "magosys-catalog-v1";
-    const API_URL = "https://script.google.com/macros/s/AKfycbzilYvXjGAPvass8hPPUhlbu_nCpdVHUoK3ILcReJ5xsr2Vmxlof2egk-9uhndftT7l3g/exec";
+    const core = window.CatalogoCore;
+    if (!core) {
+        console.error("CatalogoCore no está disponible. Asegurate de cargar js/catalogo-core.js antes de admin-productos.js");
+        return;
+    }
+
+    const API_URL = core.API_URL;
+    const STORAGE_KEY = core.STORAGE_KEY;
     let catalog = [];
     let imagenBase64 = null;
     let imagenMimeType = null;
@@ -23,6 +29,11 @@
     const productIdInput = document.getElementById("productId");
     const productTitleInput = document.getElementById("productTitle");
     const productCategoryInput = document.getElementById("productCategory");
+    const productModeloInput = document.getElementById("productModelo");
+    const productCantidadInput = document.getElementById("productCantidad");
+    const productEstadoInput = document.getElementById("productEstado");
+    const productMonedaInput = document.getElementById("productMoneda");
+    const productPrecioUsdInput = document.getElementById("productPrecioUsd");
     const productDescInput = document.getElementById("productDesc");
     const productSpecsInput = document.getElementById("productSpecs");
     const productImageInput = document.getElementById("productImage");
@@ -93,6 +104,23 @@
         }
     }
 
+    async function apiEliminarProducto(id) {
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "eliminar_producto", id })
+            });
+            if (!response.ok) throw new Error(`Error API eliminar (HTTP ${response.status})`);
+            const res = await response.json();
+            return res;
+        } catch (error) {
+            console.error("Error eliminando en Apps Script:", error);
+            setStatus("No se pudo eliminar en el servidor.", "error");
+            return null;
+        }
+    }
+
     function resizeImageToBase64(file, maxWidth = 1000) {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
@@ -134,6 +162,11 @@
         }
     }
 
+    function clearPublicCache() {
+        core.clearCache();
+        setStatus("Caché del catálogo público limpiada. Los cambios se reflejan al recargar index.html y catalogo.html.", "success");
+    }
+
     function isValidImageUrl(url) {
         if (!url || typeof url !== "string") return false;
         const trimmed = url.trim();
@@ -155,6 +188,15 @@
             return `data:${item.imagenMimeType || "image/jpeg"};base64,${item.imagenBase64}`;
         }
         return "../assets/icons/hero.webp";
+    }
+
+    function formatAdminPrice(item) {
+        if (item.moneda === "USD" && item.precio_usd) {
+            const num = Number(String(item.precio_usd).replace(/[^0-9]/g, ""));
+            return Number.isNaN(num) ? `USD ${String(item.precio_usd)}` : `USD ${num.toLocaleString("es-AR")}`;
+        }
+        const t = core.formatearPrecio(item.precio || item.precio_referencia || "");
+        return t || "Consultar";
     }
 
     function generateNextId(category) {
@@ -207,11 +249,19 @@
         if (win) win.opener = null;
     }
 
+    function estadoBadgeHtml(estado) {
+        if (!estado) return `<span class="badge-status inactive">-</span>`;
+        let klass = "estado-usado";
+        if (estado === "Nuevo") klass = "estado-nuevo";
+        else if (estado === "Reacondicionado") klass = "estado-reacondicionado";
+        return `<span class="badge-status ${klass}">${escapeHtml(estado)}</span>`;
+    }
+
     function renderCatalog() {
         catalogCounter.textContent = `${catalog.length} ${catalog.length === 1 ? "ítem" : "ítems"}`;
 
         if (!catalog.length) {
-            catalogRows.innerHTML = `<tr><td class="empty-state" colspan="6">No hay productos o servicios registrados.</td></tr>`;
+            catalogRows.innerHTML = `<tr><td class="empty-state" colspan="10">No hay productos o servicios registrados.</td></tr>`;
             return;
         }
 
@@ -219,6 +269,9 @@
             const specsSummary = (item.especificaciones || []).join(" • ");
             const statusClass = item.activo ? "active" : "inactive";
             const statusText = item.activo ? "Activo" : "Pausado";
+            const cantidad = Number(item.cantidad || 0);
+            const stockText = cantidad === 0 ? "Sin stock" : `Stock: ${cantidad}`;
+            const stockClass = cantidad === 0 ? "sin-stock" : "disponible";
 
             return `
                 <tr>
@@ -229,12 +282,21 @@
                         <span class="code-badge">#${escapeHtml(item.id)}</span>
                     </td>
                     <td>
-                        <strong>${escapeHtml(item.titulo)}</strong><br>
+                        <strong>${escapeHtml(item.titulo)}</strong>
+                        ${item.modelo ? `<br><small class="specs-summary">Modelo: ${escapeHtml(item.modelo)}</small>` : ""}
                         <small class="specs-summary">${escapeHtml(item.categoria)}</small>
                     </td>
                     <td>
-                        <p class="product-desc" title="${escapeHtml(item.descripcion_corta)}">${escapeHtml(item.descripcion_corta)}</p>
-                        <small class="specs-summary" title="${escapeHtml(specsSummary)}">${escapeHtml(specsSummary.substring(0, 60))}...</small>
+                        <small class="specs-summary">${escapeHtml(item.categoria)}</small>
+                    </td>
+                    <td>
+                        <span class="product-card__stock ${stockClass}">${stockText}</span>
+                    </td>
+                    <td>
+                        ${estadoBadgeHtml(item.estado_producto)}
+                    </td>
+                    <td>
+                        <span class="product-card__price">${escapeHtml(formatAdminPrice(item))}</span>
                     </td>
                     <td>
                         <span class="badge-stage">${escapeHtml(item.etapa || "Prospecto")}</span>
@@ -277,6 +339,11 @@
         productIdInput.value = item.id;
         productTitleInput.value = item.titulo;
         productCategoryInput.value = item.categoria;
+        productModeloInput.value = item.modelo || "";
+        productCantidadInput.value = item.cantidad != null ? item.cantidad : 1;
+        productEstadoInput.value = item.estado_producto || "Nuevo";
+        productMonedaInput.value = item.moneda || "ARS";
+        productPrecioUsdInput.value = item.precio_usd || "";
         productDescInput.value = item.descripcion_corta;
         productSpecsInput.value = (item.especificaciones || []).join("\n");
         productImageInput.value = item.imagen_url;
@@ -311,28 +378,29 @@
         const item = catalog.find(p => p.id === id);
         if (!item) return;
         item.activo = !item.activo;
-        apiGuardarProducto({ id, activo: item.activo });
-        if (saveCatalog()) {
-            setStatus(`Estado de #${item.id} actualizado con éxito.`, "success");
-        }
+        apiGuardarProducto({ id, activo: item.activo }).then(res => {
+            if (res) {
+                core.clearCache();
+                if (saveCatalog()) {
+                    setStatus(`Estado de #${item.id} actualizado con éxito.`, "success");
+                }
+            }
+        });
     }
 
     function deleteProduct(id) {
         const item = catalog.find(p => p.id === id);
         if (!item) return;
         if (confirm(`¿Estás seguro de eliminar el producto "${item.titulo}" (#${item.id})?`)) {
-            fetch(API_URL, {
-                method: "POST",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify({ action: "eliminar_producto", id })
-            }).catch(error => {
-                console.error("Error eliminando en Apps Script:", error);
-                setStatus("No se pudo eliminar en el servidor.", "error");
+            apiEliminarProducto(id).then(res => {
+                if (res) {
+                    core.clearCache();
+                    catalog = catalog.filter(p => p.id !== id);
+                    if (saveCatalog()) {
+                        setStatus(`Producto #${id} eliminado correctamente.`, "success");
+                    }
+                }
             });
-            catalog = catalog.filter(p => p.id !== id);
-            if (saveCatalog()) {
-                setStatus(`Producto #${id} eliminado correctamente.`, "success");
-            }
         }
     }
 
@@ -368,9 +436,7 @@
             imagenMimeType = result.mimeType;
             imagePreview.src = result.dataUrl;
             productImageInput.value = "";
-            if (!productImageInput.value || !isValidImageUrl(productImageInput.value)) {
-                setStatus("Foto lista para subir a Google Drive...", "success");
-            }
+            setStatus("Foto lista para subir a Google Drive...", "success");
         } catch (error) {
             console.error("Error procesando imagen:", error);
             setStatus("No se pudo procesar la imagen.", "error");
@@ -383,6 +449,11 @@
         const id = productIdInput.value.trim();
         const titulo = productTitleInput.value.trim();
         const categoria = productCategoryInput.value.trim();
+        const modelo = productModeloInput.value.trim();
+        const cantidad = productCantidadInput.value.trim() !== "" ? Number(productCantidadInput.value) : 0;
+        const estado_producto = productEstadoInput.value.trim();
+        const moneda = productMonedaInput.value.trim();
+        const precio_usd = productPrecioUsdInput.value.trim() !== "" ? productPrecioUsdInput.value.trim() : "";
         const descripcion_corta = productDescInput.value.trim();
         const specsRaw = productSpecsInput.value.trim();
         const especificaciones = specsRaw
@@ -398,6 +469,11 @@
             id,
             titulo,
             categoria,
+            modelo,
+            cantidad,
+            estado_producto,
+            moneda,
+            precio_usd,
             descripcion_corta,
             especificaciones,
             imagen_url,
@@ -416,7 +492,6 @@
             return;
         }
 
-        // Si el servidor devuelve la URL real de la imagen en Google Drive, actualizarla
         if (response.producto && response.producto.imagen_url) {
             productImageInput.value = response.producto.imagen_url;
             item.imagen_url = response.producto.imagen_url;
@@ -443,6 +518,8 @@
         imagenMimeType = null;
         productImageFileInput.value = "";
 
+        core.clearCache();
+
         if (saveCatalog()) {
             setStatus(`Producto #${id} guardado correctamente.`, "success");
             closeModal();
@@ -468,6 +545,7 @@
     resetDefaultBtn.addEventListener("click", async () => {
         if (confirm("¿Restaurar el catálogo a los valores iniciales de demostración? Se perderán los cambios locales no guardados.")) {
             localStorage.removeItem(STORAGE_KEY);
+            core.clearCache();
             await loadCatalog();
             setStatus("Catálogo restaurado a los valores iniciales.", "success");
         }
@@ -486,6 +564,11 @@
         imagenMimeType = null;
         productPriceInput.value = "";
         productStageInput.value = "Prospecto";
+        productModeloInput.value = "";
+        productCantidadInput.value = 1;
+        productEstadoInput.value = "Nuevo";
+        productMonedaInput.value = "ARS";
+        productPrecioUsdInput.value = "";
         productDialog.showModal();
     }
 
