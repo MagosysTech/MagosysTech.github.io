@@ -42,6 +42,7 @@
 
     /* ---------- Filtros dinámicos ---------- */
     function renderFilterPills() {
+        if (!filtersContainer) return;
         const categories = core.getCategories(allProducts);
         filtersContainer.innerHTML = categories.map(cat => {
             const isActive = currentCategory === (cat === "Todos" ? "all" : cat);
@@ -76,7 +77,7 @@
 
         if (showing === 0) {
             grid.innerHTML = "";
-            emptyState.hidden = false;
+            if (emptyState) emptyState.hidden = false;
             return;
         }
 
