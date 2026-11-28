@@ -183,8 +183,16 @@
                     </div>
                 </div>
 
-                <div class="products-grid" id="productsGrid" aria-live="polite" role="list">
+                <div class="products-grid home-carousel-track" id="productsGrid" aria-live="polite" role="list">
                     <!-- Las tarjetas se cargan dinámicamente desde Google Apps Script mediante JavaScript vanilla -->
+                </div>
+
+                <div class="carousel-hint" id="carouselHint" hidden>
+                    <span>Deslizá para ver más →</span>
+                </div>
+
+                <div class="carousel-dots" id="carouselDots" hidden>
+                    <div class="carousel-dots-inner" id="carouselDotsInner"></div>
                 </div>
 
                 <a class="button button-primary products-catalog-cta" href="catalogo.html" target="_self">

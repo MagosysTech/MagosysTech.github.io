@@ -175,6 +175,172 @@
     }
 }
 
+/* ============================================================
+   Carrusel solo en index.html (.home-carousel-track)
+   No afecta a catalogo.html (.products-grid)
+   ============================================================ */
+
+/* Móvil: carrusel horizontal con efecto asomo */
+@media (max-width: 768px) {
+    .home-carousel-track {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        gap: 14px !important;
+        padding: 4px 16px 14px !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .home-carousel-track::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .home-carousel-track .product-card {
+        flex: 0 0 78% !important;
+        max-width: 78% !important;
+        scroll-snap-align: start !important;
+        width: 78% !important;
+        min-width: 0 !important;
+        padding: 10px !important;
+    }
+
+    /* Anular grid de 2 columnas para el carrusel */
+    .home-carousel-track {
+        grid-template-columns: none !important;
+        display: flex !important;
+    }
+}
+
+/* Escritorio: carrusel con tarjetas de ancho fijo */
+@media (min-width: 769px) {
+    .home-carousel-track {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        gap: 14px !important;
+        padding: 0 16px !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .home-carousel-track::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .home-carousel-track .product-card {
+        flex: 0 0 300px !important;
+        max-width: 300px !important;
+        scroll-snap-align: start !important;
+        width: 300px !important;
+        min-width: 0 !important;
+    }
+}
+
+/* Hint "Deslizá para ver más" */
+.carousel-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 4px 16px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+}
+
+.carousel-hint span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.carousel-hint span::after {
+    content: "→";
+    font-size: 1rem;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+/* Dots indicadores */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 10px 0 0 0;
+    padding-bottom: 4px;
+}
+
+.carousel-dots-inner {
+    display: flex;
+    gap: 6px;
+}
+
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+}
+
+.carousel-dot.active {
+    background: var(--blue);
+    transform: scale(1.4);
+}
+
+.carousel-dot:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+/* Botones de desplazamiento escritorio */
+.carousel-nav-btn {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.carousel-nav-btn:hover {
+    background: #fff;
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.carousel-nav-btn.prev { left: 4px; }
+.carousel-nav-btn.next { right: 4px; }
+
+@media (min-width: 769px) {
+    .home-carousel-track {
+        position: relative;
+    }
+}
+
 .product-card:hover {
     transform: translateY(-4px);
     border-color: rgba(32, 94, 232, 0.3);
