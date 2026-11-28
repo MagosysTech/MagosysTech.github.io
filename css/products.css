@@ -89,7 +89,7 @@
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
+    gap: 20px;
     overflow: visible;
     padding-bottom: 0;
     align-items: stretch;
@@ -97,8 +97,11 @@
 
 @media (max-width: 768px) {
     .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
     }
 }
 
@@ -119,28 +122,56 @@
 
 /* Tarjetas compactas en móvil (2 columnas) */
 @media (max-width: 768px) {
+    .product-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        flex: none !important;
+        padding: 10px !important;
+        overflow: hidden !important;
+    }
     .product-card__content {
-        padding: 10px;
+        padding: 10px !important;
+    }
+    .product-card__media {
+        padding: 6px !important;
+    }
+    .product-card__badge {
+        font-size: 0.65rem !important;
+        padding: 3px 7px !important;
+        top: 8px !important;
+        left: 8px !important;
     }
     .product-card__ref {
-        font-size: 0.78rem;
+        font-size: 0.72rem !important;
+        word-break: break-all !important;
     }
     .product-card__title {
-        font-size: 0.95rem;
-        min-height: 2.4em;
+        font-size: 0.88rem !important;
+        line-height: 1.25 !important;
+        min-height: auto !important;
     }
     .product-card__price {
-        font-size: 1.1rem;
-        margin: 4px 0 8px 0;
+        font-size: 1.05rem !important;
+        margin: 4px 0 8px 0 !important;
+    }
+    .product-card__stock {
+        font-size: 0.75rem !important;
     }
     .product-card__btn-detail {
-        font-size: 0.85rem;
-        padding: 8px 6px;
+        width: 100% !important;
+        font-size: 0.78rem !important;
+        padding: 8px 6px !important;
+        white-space: normal !important;
+        text-align: center !important;
     }
     .product-card__cta {
-        font-size: 0.85rem;
-        padding: 0 6px;
-        min-height: 42px;
+        width: 100% !important;
+        font-size: 0.78rem !important;
+        padding: 8px 6px !important;
+        white-space: normal !important;
+        text-align: center !important;
+        min-height: auto !important;
     }
 }
 

@@ -39,9 +39,16 @@
     box-sizing: border-box;
 }
 
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 92px;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 body {
@@ -53,6 +60,8 @@ body {
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 body,
