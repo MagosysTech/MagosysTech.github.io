@@ -667,61 +667,95 @@
     }
 }
 
-/* Modal móvil: contención estricta de ancho */
+/* Modal móvil: contención estricta de ancho (prioridad definitiva) */
 @media (max-width: 768px) {
+    .modal-overlay,
+    .modal-overlay * {
+        box-sizing: border-box !important;
+    }
+
     .modal-overlay {
-        width: 100%;
-        padding: 12px;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        padding: 12px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+        overscroll-behavior: contain !important;
     }
 
     .modal-content {
-        width: 100%;
-        max-width: calc(100vw - 24px);
-        margin: 0 auto;
-        overflow: hidden;
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        max-height: 90dvh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+        border-radius: 20px !important;
+    }
+
+    .modal-body,
+    .modal-body * {
+        box-sizing: border-box !important;
     }
 
     .modal-body {
-        padding: 16px;
-    }
-
-    .modal-footer {
-        padding: 12px 16px;
-    }
-
-    .modal-body {
-        flex-direction: column;
-    }
-
-    .quickview-media {
-        width: 100%;
-        max-height: 260px;
-        max-width: 100%;
-        flex-shrink: 0;
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding: 16px !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
     }
 
     .quickview-image {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        max-height: 260px;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 240px !important;
+        object-fit: contain !important;
     }
 
-    .quickview-info {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
+    .quickview-title,
+    .quickview-ref,
+    .quickview-price,
+    .quickview-description,
+    .quickview-specs li span {
+        max-width: 100% !important;
+        overflow-wrap: break-word !important;
     }
 
-    .quickview-specs li {
-        min-width: 0;
+    .quickview-close {
+        position: absolute !important;
+        top: 12px !important;
+        right: 12px !important;
+        left: auto !important;
+        transform: none !important;
+        z-index: 30 !important;
     }
 
-    .quickview-title {
-        min-width: 0;
+    .modal-footer {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex-shrink: 0 !important;
+        padding: 12px 16px !important;
     }
 
-    .quickview-description {
-        min-width: 0;
+    .quickview-cta {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
     }
 }
