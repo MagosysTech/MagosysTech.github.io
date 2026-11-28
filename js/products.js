@@ -66,10 +66,12 @@
         modalCta.href = whatsappUrl;
 
         modal.showModal();
+        document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
         modal.close();
+        document.body.style.overflow = '';
     }
 
     modalClose.addEventListener("click", closeModal);
