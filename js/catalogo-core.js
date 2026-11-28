@@ -5,7 +5,7 @@
 window.CatalogoCore = (() => {
     const API_URL = "https://script.google.com/macros/s/AKfycbzilYvXjGAPvass8hPPUhlbu_nCpdVHUoK3ILcReJ5xsr2Vmxlof2egk-9uhndftT7l3g/exec";
     const WHATSAPP_NUMBER = "541158471492";
-    const STORAGE_KEY = "magosys_catalogo_v1";
+    const STORAGE_KEY = "magosys_catalogo_v2";
     const TTL = 5 * 60 * 1000; // 5 minutos
 
     let allProducts = [];
@@ -56,7 +56,7 @@ window.CatalogoCore = (() => {
             cacheSet(products);
             return products;
         } catch (error) {
-            console.warn("No se pudo cargar desde Apps Script, usando JSON local:", error);
+            console.error("No se pudo cargar desde Apps Script:", error);
         }
         try {
             const response = await fetch("./data/productos.json");
@@ -86,8 +86,8 @@ window.CatalogoCore = (() => {
     }
 
     function formatearPrecio(precio) {
-        if (!precio || typeof precio !== "string") return null;
-        const t = precio.trim();
+        if (precio === undefined || precio === null || precio === "") return null;
+        const t = String(precio).trim();
         if (!t || t.toLowerCase() === "consultar") return "Consultar precio";
         if (t.startsWith("$") || t.startsWith("USD")) return t;
         const limpio = t.replace(/[.,\s]/g, "");
@@ -103,6 +103,12 @@ window.CatalogoCore = (() => {
             return `USD ${num.toLocaleString("es-AR")}`;
         }
         return formatearPrecio(item.precio || item.precio_referencia || "");
+    }
+
+    function getCantidad(item) {
+        const c = item.cantidad;
+        if (c === undefined || c === null || c === "") return 1;
+        return Number(c);
     }
 
     function precioNumerico(item) {
@@ -177,11 +183,11 @@ window.CatalogoCore = (() => {
     }
 
     function stockHtml(item) {
-        const cantidad = Number(item.cantidad || 0);
+        const cantidad = getCantidad(item);
         if (cantidad === 0) {
-            return `<span class="product-card__stock sin-stock"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Sin stock</span>`;
+            return `<span class="product-card__stock disponible"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Sin stock</span>`;
         }
-        return `<span class="product-card__stock disponible"><i class="fas fa-check-circle" aria-hidden="true"></i> Stock: ${cantidad}</span>`;
+        return `<span class="product-card__stock disponible"><i class="fas fa-check-circle" aria-hidden="true"></i> Stock disponible (${cantidad})</span>`;
     }
 
     /* ---------- HTML de tarjeta ---------- */
@@ -195,8 +201,6 @@ window.CatalogoCore = (() => {
         const modeloHtml = item.modelo ? `<span class="product-card__modelo">Modelo: ${escapeHtml(item.modelo)}</span>` : "";
         const estadoHtml = estadoBadgeHtml(item);
         const stockHtmlEl = stockHtml(item);
-        const sinStock = Number(item.cantidad || 0) === 0;
-        const ctaLabel = sinStock ? "Consultar reposición" : ctaText;
 
         return `
             <article class="product-card" data-id="${escapeHtml(item.id)}">
@@ -214,8 +218,8 @@ window.CatalogoCore = (() => {
                     ${ofertaHtml}
                     <div class="product-card__actions">
                         <button type="button" class="product-card__btn-detail" data-action="quickview" data-id="${escapeHtml(item.id)}">Ver detalles</button>
-                        <a class="product-card__cta ${sinStock ? 'sin-stock' : ''}" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp" aria-hidden="true"></i> ${ctaLabel}
+                        <a class="product-card__cta" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> ${ctaText}
                         </a>
                     </div>
                 </div>
@@ -228,7 +232,6 @@ window.CatalogoCore = (() => {
         const whatsappUrl = buildWhatsAppUrl(item);
         const precioTexto = formatPriceItem(item);
         const tienePrecio = precioTexto && precioTexto !== "Consultar precio";
-        const sinStock = Number(item.cantidad || 0) === 0;
 
         els.image.src = isValidImageUrl(item.imagen_url) ? item.imagen_url : "./assets/icons/hero.webp";
         els.image.alt = escapeHtml(item.titulo);
@@ -261,10 +264,10 @@ window.CatalogoCore = (() => {
 
         const stockEl = els.modal.querySelector(".quickview-stock");
         if (stockEl) {
-            const cantidad = Number(item.cantidad || 0);
+            const cantidad = getCantidad(item);
             if (cantidad === 0) {
                 stockEl.textContent = "Sin stock";
-                stockEl.className = "quickview-stock sin-stock";
+                stockEl.className = "quickview-stock";
             } else {
                 stockEl.textContent = `Stock disponible: ${cantidad}`;
                 stockEl.className = "quickview-stock disponible";
@@ -289,10 +292,10 @@ window.CatalogoCore = (() => {
             })
             .join("");
         els.cta.innerHTML = tienePrecio
-            ? `<i class="fab fa-whatsapp" aria-hidden="true"></i> ${sinStock ? "Consultar reposición" : "Consultar / Comprar"}`
+            ? `<i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar / Comprar`
             : `<i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar Precio por WhatsApp`;
+        els.cta.className = "quickview-cta";
         els.cta.href = whatsappUrl;
-        els.cta.className = "quickview-cta" + (sinStock ? " sin-stock" : "");
 
         els.modal.showModal();
         document.body.style.overflow = "hidden";

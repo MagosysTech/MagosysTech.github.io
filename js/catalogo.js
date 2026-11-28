@@ -103,7 +103,12 @@
 
     /* ---------- Carga ---------- */
     async function init() {
-        allProducts = await core.loadProducts();
+        try {
+            allProducts = await core.loadProducts();
+        } catch (error) {
+            console.error("Error cargando productos en catalogo.html:", error);
+            allProducts = [];
+        }
         renderFilterPills();
         render();
     }
@@ -135,5 +140,5 @@
         });
     }
 
-    init();
+    document.addEventListener("DOMContentLoaded", init);
 })();

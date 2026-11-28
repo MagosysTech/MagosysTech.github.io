@@ -318,6 +318,14 @@ th {
     padding: 4px 8px;
     border-radius: 6px;
     font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* Evitar saltos de línea en celdas clave de la tabla */
+.code-badge,
+.product-card__stock,
+.product-card__price {
+    white-space: nowrap;
 }
 
 .badge-status {
