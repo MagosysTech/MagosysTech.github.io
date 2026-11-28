@@ -392,31 +392,12 @@
 }
 
 /* Modal Vista Rápida */
-.quickview-modal {
-    width: min(92vw, 720px);
-    max-height: 90dvh;
-    padding: 0;
-    border: none;
-    border-radius: 20px;
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
-    background-color: #ffffff;
-    opacity: 1;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    overflow: hidden;
-}
-
-.quickview-modal::backdrop {
-    background: rgba(10, 25, 52, 0.5);
-    backdrop-filter: blur(6px);
-}
-
-.quickview-backdrop {
+.modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(10, 25, 52, 0.4);
-    backdrop-filter: blur(6px);
     z-index: 1000;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -424,72 +405,83 @@
     overscroll-behavior: contain;
 }
 
-.quickview-content {
+.modal-content {
     position: relative;
-    z-index: 5;
+    z-index: 1001;
+    background: #ffffff;
+    width: min(92vw, 860px);
+    max-height: 90dvh;
     display: flex;
     flex-direction: column;
-    width: 100%;
-    max-height: 90dvh;
+    border-radius: 20px;
     overflow: hidden;
-    background-color: #ffffff;
-    opacity: 1;
 }
 
 .quickview-close {
     position: absolute;
     top: 16px;
     right: 16px;
-    z-index: 15;
-    background: none;
+    z-index: 1002;
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
     border: none;
-    font-size: 2rem;
-    color: var(--muted);
+    font-size: 1.5rem;
     cursor: pointer;
     line-height: 1;
-    padding: 8px;
+    padding: 0;
     border-radius: 50%;
-    width: auto;
-    height: auto;
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     margin: 0;
 }
 
 .quickview-close:hover {
-    color: var(--ink);
+    background: #ffffff;
 }
 
-.quickview-body {
+.modal-body {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding: 24px;
+    padding: 20px;
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.15);
+    border-radius: 3px;
 }
 
 .quickview-media {
     position: relative;
     width: 100%;
-    max-height: 240px;
+    max-height: 260px;
     overflow: hidden;
-    background: var(--surface-soft);
+    background: #f8fafc;
     border-radius: 12px;
     flex-shrink: 0;
 }
 
 .quickview-image {
     width: 100%;
-    max-height: 420px;
-    height: auto;
+    height: 100%;
     object-fit: contain;
     background-color: #f8fafc;
     display: block;
+    max-height: 260px;
 }
 
 .quickview-badge {
@@ -563,6 +555,13 @@
     font-size: 0.78rem;
 }
 
+.modal-footer {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+}
+
 .quickview-cta {
     display: inline-flex;
     align-items: center;
@@ -579,7 +578,6 @@
     text-decoration: none;
     box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
     transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
-    flex-shrink: 0;
 }
 
 .quickview-cta:hover {
@@ -590,7 +588,7 @@
 
 /* Escritorio: modal de 2 columnas */
 @media (min-width: 768px) {
-    .quickview-body {
+    .modal-body {
         flex-direction: row;
         align-items: flex-start;
         gap: 28px;
@@ -656,46 +654,5 @@
     .footer-links {
         flex-direction: column;
         gap: 10px;
-    }
-}
-
-/* Modal Vista Rápida - Móvil */
-@media (max-width: 768px) {
-    .quickview-close {
-        background: rgba(255, 255, 255, 0.92);
-        color: #0f172a;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        z-index: 20;
-        font-size: 1.5rem;
-        padding: 0;
-    }
-
-    .quickview-close:hover {
-        color: #0f172a;
-        background: #ffffff;
-    }
-
-    .quickview-image {
-        max-height: 260px;
-        padding: 8px;
-    }
-
-    .quickview-body {
-        overflow-y: auto;
-        flex: 1;
-        padding-bottom: 16px;
-    }
-
-    .quickview-cta {
-        position: sticky;
-        bottom: 0;
-        background: #ffffff;
-        padding: 12px 16px;
-        border-top: 1px solid #e2e8f0;
-        z-index: 10;
-        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
     }
 }

@@ -21,7 +21,8 @@
 
     /* ---------- Modal Vista Rápida ---------- */
     const modal = document.getElementById("quickviewModal");
-    const modalBackdrop = document.getElementById("quickviewBackdrop");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalContent = document.getElementById("modalContent");
     const modalClose = document.getElementById("quickviewClose");
     const modalImage = document.getElementById("quickviewImage");
     const modalBadge = document.getElementById("quickviewBadge");
@@ -75,7 +76,12 @@
     }
 
     modalClose.addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", (e) => {
+        if (e.target === modalOverlay) closeModal();
+    });
+    modalContent.addEventListener("click", (e) => {
+        e.stopPropagation();
+    });
     modal.addEventListener("click", (e) => {
         const rect = modal.getBoundingClientRect();
         if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {

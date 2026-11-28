@@ -211,10 +211,10 @@
 
                 <!-- Modal Vista Rápida -->
                 <dialog class="quickview-modal" id="quickviewModal" aria-labelledby="quickviewTitle">
-                    <div class="quickview-backdrop" id="quickviewBackdrop"></div>
-                    <div class="quickview-content">
+                    <div class="modal-overlay" id="modalOverlay"></div>
+                    <div class="modal-content" id="modalContent">
                         <button class="quickview-close" id="quickviewClose" type="button" aria-label="Cerrar vista rápida">&times;</button>
-                        <div class="quickview-body">
+                        <div class="modal-body">
                             <div class="quickview-media">
                                 <img class="quickview-image" id="quickviewImage" src="" alt="" loading="lazy">
                                 <span class="quickview-badge" id="quickviewBadge"></span>
@@ -222,13 +222,16 @@
                             <div class="quickview-info">
                                 <h2 class="quickview-title" id="quickviewTitle"></h2>
                                 <span class="quickview-ref" id="quickviewRef">Ref: #MST-XXX-000</span>
+                                <span class="quickview-price" id="quickviewPrice"></span>
                                 <p class="quickview-description" id="quickviewDesc"></p>
                                 <ul class="quickview-specs" id="quickviewSpecs"></ul>
                             </div>
                         </div>
-                        <a class="quickview-cta" id="quickviewCta" href="#" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar Precio por WhatsApp
-                        </a>
+                        <div class="modal-footer">
+                            <a class="quickview-cta" id="quickviewCta" href="#" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar Precio por WhatsApp
+                            </a>
+                        </div>
                     </div>
                 </dialog>
             </div>
