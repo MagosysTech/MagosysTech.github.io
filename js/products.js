@@ -32,19 +32,37 @@
     const modalCta = document.getElementById("quickviewCta");
 
     function openModal(item) {
-            const message = `Hola MagosysTech, quiero consultar precio y disponibilidad de *${item.titulo}* (Ref:${item.id})\n\n`;
+        const message = `Hola MagosysTech, quiero consultar precio y disponibilidad de *${item.titulo}* (Ref:${item.id})\n\n`;
         const encodedMessage = encodeURIComponent(message);
         const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+        const precioTexto = formatearPrecio(item.precio || item.precio_referencia || "");
+        const tienePrecio = precioTexto && precioTexto !== "Consultar precio";
 
         modalImage.src = isValidImageUrl(item.imagen_url) ? item.imagen_url : "../assets/icons/hero.webp";
         modalImage.alt = escapeHtml(item.titulo);
         modalBadge.textContent = escapeHtml(item.categoria);
         modalTitle.textContent = escapeHtml(item.titulo);
         modalRef.textContent = `Ref: #${escapeHtml(item.id)}`;
+
+        const existingPrice = modal.querySelector(".quickview-price");
+        if (existingPrice) existingPrice.remove();
+        if (precioTexto) {
+            const priceEl = document.createElement("span");
+            priceEl.className = "quickview-price";
+            priceEl.textContent = precioTexto;
+            modalRef.parentNode.insertBefore(priceEl, modalRef.nextSibling);
+        }
+
         modalDesc.textContent = escapeHtml(item.descripcion_corta);
         modalSpecs.innerHTML = (item.especificaciones || [])
-            .map(spec => `<li><i class="fas fa-check" aria-hidden="true"></i> <span>${escapeHtml(spec)}</span></li>`)
+            .map(spec => {
+                const cleanSpec = String(spec).replace(/^[\s•\-\*]+/, "").trim();
+                return `<li><i class="fas fa-check" aria-hidden="true"></i> <span>${escapeHtml(cleanSpec)}</span></li>`;
+            })
             .join("");
+        modalCta.innerHTML = tienePrecio
+            ? `<i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar / Comprar`
+            : `<i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar Precio por WhatsApp`;
         modalCta.href = whatsappUrl;
 
         modal.showModal();
@@ -74,6 +92,17 @@
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#039;");
+    }
+
+    function formatearPrecio(precio) {
+        if (!precio || typeof precio !== "string") return null;
+        const t = precio.trim();
+        if (!t || t.toLowerCase() === "consultar") return "Consultar precio";
+        if (t.startsWith("$") || t.startsWith("USD")) return t;
+        const limpio = t.replace(/[.,\s]/g, "");
+        const num = Number(limpio);
+        if (Number.isNaN(num)) return `$ ${t}`;
+        return `$ ${num.toLocaleString("es-AR")}`;
     }
 
     function isValidImageUrl(url) {
@@ -145,10 +174,14 @@
         }
 
         grid.innerHTML = filtered.map(item => {
-        const message = `Hola MagosysTech, quiero consultar precio y disponibilidad de *${item.titulo}* (Ref:${item.id})\n\n`;
+            const message = `Hola MagosysTech, quiero consultar precio y disponibilidad de *${item.titulo}* (Ref:${item.id})\n\n`;
             const encodedMessage = encodeURIComponent(message);
             const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
             const imageSrc = getImageSrc(item);
+            const precioTexto = formatearPrecio(item.precio || item.precio_referencia || "");
+            const tienePrecio = precioTexto && precioTexto !== "Consultar precio";
+            const ctaText = tienePrecio ? "Consultar / Comprar" : "Consultar Precio";
+            const ofertaHtml = item.oferta ? `<span class="product-card__oferta">${escapeHtml(item.oferta)}</span>` : "";
 
             return `
                 <article class="product-card" data-id="${escapeHtml(item.id)}">
@@ -159,10 +192,12 @@
                     <div class="product-card__content">
                         <span class="product-card__ref">Ref: #${escapeHtml(item.id)}</span>
                         <h3 class="product-card__title">${escapeHtml(item.titulo)}</h3>
+                        ${precioTexto ? `<span class="product-card__price">${escapeHtml(precioTexto)}</span>` : ""}
+                        ${ofertaHtml}
                         <div class="product-card__actions">
                             <button type="button" class="product-card__btn-detail" data-action="quickview" data-id="${escapeHtml(item.id)}">Ver detalles</button>
                             <a class="product-card__cta" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar Precio
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i> ${ctaText}
                             </a>
                         </div>
                     </div>
@@ -190,6 +225,9 @@
         }, { once: false });
 
         updateCarouselButtonsVisibility();
+        grid.querySelectorAll("img.product-card__image").forEach(img => {
+            img.addEventListener("load", updateCarouselButtonsVisibility, { once: true });
+        });
     }
 
     /* ---------- Carrusel ---------- */

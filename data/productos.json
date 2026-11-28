@@ -10,6 +10,8 @@
       "Soporte remoto y presencial según requerimiento"
     ],
     "imagen_url": "./assets/img/productos/soporte-it.webp",
+    "precio": "85.000",
+    "oferta": "Descuento 10% este mes",
     "precio_referencia": "Consultar",
     "etapa": "Prospecto",
     "activo": true
@@ -25,6 +27,7 @@
       "Certificación y etiquetado de nodos"
     ],
     "imagen_url": "./assets/img/productos/redes.webp",
+    "precio": "120.000",
     "precio_referencia": "Consultar",
     "etapa": "Prospecto",
     "activo": true
@@ -40,6 +43,7 @@
       "Automatizaciones con n8n y Cloudflare Workers"
     ],
     "imagen_url": "./assets/img/productos/desarrollo-web.webp",
+    "precio": "200.000",
     "precio_referencia": "Consultar",
     "etapa": "Prospecto",
     "activo": true
@@ -55,6 +59,8 @@
       "Garantía extendida y soporte post-venta"
     ],
     "imagen_url": "./assets/img/productos/hardware.webp",
+    "precio": "150.000",
+    "oferta": "Envío gratis",
     "precio_referencia": "Consultar",
     "etapa": "Prospecto",
     "activo": true
