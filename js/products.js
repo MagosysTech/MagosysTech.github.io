@@ -153,7 +153,7 @@
             return `
                 <article class="product-card" data-id="${escapeHtml(item.id)}">
                     <div class="product-card__media">
-                        <img class="product-card__image" src="${escapeHtml(imageSrc)}" alt="${escapeHtml(item.titulo)}" width="400" height="400" loading="lazy" decoding="async">
+                        <img class="product-card__image" src="${escapeHtml(imageSrc)}" alt="${escapeHtml(item.titulo)}" width="400" height="400" loading="lazy" decoding="async" onerror="this.src='../assets/icons/hero.webp'; this.classList.add('product-card__image--error');">
                         <span class="product-card__badge">${escapeHtml(item.categoria)}</span>
                     </div>
                     <div class="product-card__content">
@@ -188,18 +188,55 @@
                 if (item) openModal(item);
             }
         }, { once: false });
+
+        updateCarouselButtonsVisibility();
     }
 
     /* ---------- Carrusel ---------- */
+    function updateCarouselButtonsVisibility() {
+        if (!gridWrap || !prevBtn || !nextBtn) return;
+        const canScroll = gridWrap.scrollWidth > gridWrap.clientWidth + 2;
+        if (!canScroll) {
+            prevBtn.style.display = "none";
+            nextBtn.style.display = "none";
+            return;
+        }
+        prevBtn.style.display = "flex";
+        nextBtn.style.display = "flex";
+        if (gridWrap.scrollLeft <= 2) {
+            prevBtn.disabled = true;
+            prevBtn.setAttribute("aria-disabled", "true");
+        } else {
+            prevBtn.disabled = false;
+            prevBtn.removeAttribute("aria-disabled");
+        }
+        if (gridWrap.scrollLeft + gridWrap.clientWidth >= gridWrap.scrollWidth - 2) {
+            nextBtn.disabled = true;
+            nextBtn.setAttribute("aria-disabled", "true");
+        } else {
+            nextBtn.disabled = false;
+            nextBtn.removeAttribute("aria-disabled");
+        }
+    }
+
+    function scrollCarousel(direction) {
+        if (!gridWrap) return;
+        const firstCard = gridWrap.querySelector(".product-card");
+        const gap = 16;
+        const step = firstCard ? firstCard.offsetWidth + gap : 320;
+        gridWrap.scrollBy({ left: direction * step, behavior: "smooth" });
+    }
+
     if (prevBtn) {
-        prevBtn.addEventListener("click", () => {
-            gridWrap.scrollBy({ left: -320, behavior: "smooth" });
-        });
+        prevBtn.addEventListener("click", () => scrollCarousel(-1));
     }
     if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-            gridWrap.scrollBy({ left: 320, behavior: "smooth" });
-        });
+        nextBtn.addEventListener("click", () => scrollCarousel(1));
+    }
+
+    if (gridWrap) {
+        gridWrap.addEventListener("scroll", updateCarouselButtonsVisibility);
+        window.addEventListener("resize", updateCarouselButtonsVisibility);
     }
 
     /* ---------- Toggle carrusel <-> grilla ---------- */
