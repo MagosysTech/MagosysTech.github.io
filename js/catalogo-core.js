@@ -3,9 +3,11 @@
    Usado por index.html y catalogo.html sin duplicar código.
    ============================================================ */
 window.CatalogoCore = (() => {
-    const API_URL = "https://script.google.com/macros/s/AKfycbzilYvXjGAPvass8hPPUhlbu_nCpdVHUoK3ILcReJ5xsr2Vmxlof2egk-9uhndftT7l3g/exec";
-    const WHATSAPP_NUMBER = "541158471492";
-    const STORAGE_KEY = "magosys_catalogo_v2";
+    const cfg = window.MAGOSYS_CONFIG || {};
+    const API_BASE = cfg.ERP_API_BASE_URL || "https://magosystech.tail256f8a.ts.net";
+    const API_URL = `${API_BASE}/api/v1/ecommerce/public/catalog`;
+    const WHATSAPP_NUMBER = cfg.WHATSAPP_NUMBER || "541158471492";
+    const STORAGE_KEY = cfg.CATALOG_CACHE_KEY || "magosys_catalog_cache_v1";
     const TTL = 5 * 60 * 1000; // 5 minutos
 
     let allProducts = [];
@@ -13,7 +15,7 @@ window.CatalogoCore = (() => {
     /* ---------- Caché rápida en sessionStorage ---------- */
     function cacheGet() {
         try {
-            const raw = sessionStorage.getItem(STORAGE_KEY);
+            const raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return null;
             const { products, ts } = JSON.parse(raw);
             if (!Array.isArray(products)) return null;
@@ -26,7 +28,7 @@ window.CatalogoCore = (() => {
 
     function cacheSet(products) {
         try {
-            sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ products, ts: Date.now() }));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ products, ts: Date.now() }));
         } catch (e) {
             /* sessionStorage no disponible o lleno: se ignora silenciosamente */
         }
@@ -34,7 +36,7 @@ window.CatalogoCore = (() => {
 
     function clearCache() {
         try {
-            sessionStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(STORAGE_KEY);
         } catch (e) {
             /* ignorar */
         }
@@ -48,10 +50,10 @@ window.CatalogoCore = (() => {
             return cached;
         }
         try {
-            const response = await fetch(`${API_URL}?action=catalogo&soloActivos=true`);
+            const response = await fetch(API_URL);
             if (!response.ok) throw new Error(`Error API catálogo (HTTP ${response.status})`);
             const data = await response.json();
-            const products = Array.isArray(data) ? data : (data.productos || []);
+            const products = Array.isArray(data) ? data : (data.productos || data.items || []);
             allProducts = products;
             cacheSet(products);
             return products;
@@ -325,6 +327,8 @@ window.CatalogoCore = (() => {
 
     return {
         API_URL,
+        API_BASE,
+        CHECKOUT_URL: `${API_BASE}/api/v1/ecommerce/public/checkout`,
         STORAGE_KEY,
         loadProducts,
         getProducts,
