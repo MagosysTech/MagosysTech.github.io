@@ -44,11 +44,6 @@ window.CatalogoCore = (() => {
 
     /* ---------- Carga de productos ---------- */
     async function loadProducts() {
-        const cached = cacheGet();
-        if (cached) {
-            allProducts = cached;
-            return cached;
-        }
         try {
             const response = await fetch(API_URL);
             if (!response.ok) throw new Error(`Error API catálogo (HTTP ${response.status})`);
@@ -58,7 +53,12 @@ window.CatalogoCore = (() => {
             cacheSet(products);
             return products;
         } catch (error) {
-            console.error("No se pudo cargar desde Apps Script:", error);
+            console.error("No se pudo cargar desde ERP:", error);
+        }
+        const cached = cacheGet();
+        if (cached) {
+            allProducts = cached;
+            return cached;
         }
         try {
             const response = await fetch("./data/productos.json");
@@ -216,10 +216,14 @@ window.CatalogoCore = (() => {
                     ${modeloHtml}
                     <h3 class="product-card__title">${escapeHtml(item.titulo)}</h3>
                     ${precioTexto ? `<span class="product-card__price">${escapeHtml(precioTexto)}</span>` : ""}
+                    ${item.cuotas ? `<span class="product-card__cuotas">${escapeHtml(item.cuotas)}</span>` : ""}
                     ${stockHtmlEl}
                     ${ofertaHtml}
                     <div class="product-card__actions">
                         <button type="button" class="product-card__btn-detail" data-action="quickview" data-id="${escapeHtml(item.id)}">Ver detalles</button>
+                        <a class="product-card__cta product-card__cta--buy" href="${API_BASE}/api/v1/ecommerce/public/checkout?product=${encodeURIComponent(item.id)}" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-shopping-cart" aria-hidden="true"></i> Comprar
+                        </a>
                         <a class="product-card__cta" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">
                             <i class="fab fa-whatsapp" aria-hidden="true"></i> ${ctaText}
                         </a>
