@@ -74,23 +74,57 @@
             .filter(Boolean);
     }
 
+    function extractPostalDigits(raw) {
+        const match = String(raw || "").toUpperCase().match(/(\d{4})/);
+        return match ? parseInt(match[1], 10) : null;
+    }
+
     function getShippingInfo(subtotalAmount) {
         const fulfillment = ($('input[name="fulfillment"]:checked') || {}).value || "retiro";
         if (fulfillment !== "envio") {
-            return { isDelivery: false, zone: "RETIRO", label: "Retiro en local", cost: 0 };
+            return { isDelivery: false, pendingCp: false, zone: "RETIRO", shortZone: "Retiro", label: "Retiro en local", cost: 0 };
         }
         const rates = window.MAGOSYS_SHIPPING_RATES || { caba: 4500, gba: 7500, interior: 11500, free_shipping_min: 0 };
+        const postalRaw = (($("[data-postal-code]") || {}).value || "").trim();
         const provinceVal = (($("[data-province]") || {}).value || "").toUpperCase();
+        const cpNum = extractPostalDigits(postalRaw);
+
+        if (!cpNum && !provinceVal) {
+            return {
+                isDelivery: true,
+                pendingCp: true,
+                zone: "PENDIENTE",
+                shortZone: "A calcular",
+                label: "Envío a domicilio (ingresá tu CP)",
+                cost: 0
+            };
+        }
+
         let zone = "INTERIOR";
-        let label = "Envío a domicilio (Interior)";
+        let shortZone = "Interior · Correo";
+        let label = "Envío a domicilio (Correo Nacional)";
         let cost = Number(rates.interior ?? 11500);
 
-        if (provinceVal.includes("CABA") || provinceVal.includes("CAPITAL")) {
+        if (cpNum !== null) {
+            if (cpNum >= 1000 && cpNum <= 1499) {
+                zone = "CABA";
+                shortZone = "CABA · Moto";
+                label = "Envío a domicilio (CABA)";
+                cost = Number(rates.caba ?? 4500);
+            } else if (cpNum >= 1600 && cpNum <= 1899) {
+                zone = "GBA";
+                shortZone = "GBA · Moto/Flex";
+                label = "Envío a domicilio (GBA)";
+                cost = Number(rates.gba ?? 7500);
+            }
+        } else if (provinceVal.includes("CABA") || provinceVal.includes("CAPITAL")) {
             zone = "CABA";
+            shortZone = "CABA · Moto";
             label = "Envío a domicilio (CABA)";
             cost = Number(rates.caba ?? 4500);
         } else if (provinceVal.includes("GBA") || provinceVal.includes("BUENOS AIRES")) {
             zone = "GBA";
+            shortZone = "GBA · Moto/Flex";
             label = "Envío a domicilio (GBA)";
             cost = Number(rates.gba ?? 7500);
         }
@@ -98,9 +132,10 @@
         const freeMin = Number(rates.free_shipping_min || 0);
         if (freeMin > 0 && subtotalAmount >= freeMin) {
             cost = 0;
+            shortZone += " · Gratis";
             label += " — ¡Gratis!";
         }
-        return { isDelivery: true, zone, label, cost };
+        return { isDelivery: true, pendingCp: false, zone, shortZone, label, cost };
     }
 
     function cartTotals() {
@@ -335,7 +370,46 @@
         if (paymentSelect) paymentSelect.value = paymentMethod;
 
         const submit = $("#checkoutSubmit");
-        if (submit) submit.disabled = totals.entries.length === 0 || isSubmitting;
+        if (submit) {
+            submit.disabled = totals.entries.length === 0 || isSubmitting;
+            if (submit.parentElement && totals.entries.length > 0) {
+                let box = $("#checkoutSummaryBox");
+                if (!box) {
+                    box = document.createElement("div");
+                    box.id = "checkoutSummaryBox";
+                    box.className = "checkout-summary-box";
+                    submit.parentElement.insertBefore(box, submit);
+                }
+                const shipText = !totals.shipping.isDelivery
+                    ? "Gratis (Retiro en local)"
+                    : totals.shipping.pendingCp
+                        ? "Ingresá tu CP"
+                        : totals.shipping.cost === 0
+                            ? "Gratis"
+                            : money(totals.shipping.cost);
+                const badgeHtml = totals.shipping.isDelivery
+                    ? `<span class="checkout-summary-badge">${core.escapeHtml(totals.shipping.shortZone)}</span>`
+                    : "";
+                box.hidden = false;
+                box.innerHTML = `
+                    <div class="checkout-summary-line">
+                        <span>Subtotal (${totals.qty} ${totals.qty === 1 ? "producto" : "productos"})</span>
+                        <strong>${totals.hasConsult ? "Consultar" : money(totals.itemsTotal)}</strong>
+                    </div>
+                    <div class="checkout-summary-line">
+                        <span>Envío ${badgeHtml}</span>
+                        <strong>${shipText}</strong>
+                    </div>
+                    <div class="checkout-summary-total">
+                        <span>Total a pagar</span>
+                        <span>${totals.hasConsult ? "Consultar" : money(totals.total)}</span>
+                    </div>
+                `;
+            } else {
+                const box = $("#checkoutSummaryBox");
+                if (box) box.hidden = true;
+            }
+        }
 
         updateFab();
     }
@@ -351,7 +425,12 @@
         }
     }
 
+    const _lastAddByProduct = new Map();
     function addToCart(id, quantity) {
+        const now = Date.now();
+        const key = String(id);
+        if (now - (_lastAddByProduct.get(key) || 0) < 450) return;
+        _lastAddByProduct.set(key, now);
         const product = core.getProductById(id);
         if (!product) {
             showToast("Ese producto ya no está disponible.");
@@ -961,11 +1040,13 @@
     }
 
 
-    document.addEventListener("change", (ev) => {
-        if (ev.target && (ev.target.name === "fulfillment" || ev.target.hasAttribute("data-province"))) {
+    const handleShippingFieldUpdate = (ev) => {
+        if (ev.target && (ev.target.name === "fulfillment" || ev.target.hasAttribute("data-province") || ev.target.hasAttribute("data-postal-code"))) {
             renderCart();
         }
-    });
+    };
+    document.addEventListener("change", handleShippingFieldUpdate);
+    document.addEventListener("input", handleShippingFieldUpdate);
 
     function showThankYouModal(code, whatsappUrl) {
         if (typeof closeCart === "function") {
