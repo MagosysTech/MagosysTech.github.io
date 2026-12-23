@@ -3,40 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f9fc">
-    <title>Catálogo | MagosysTech — Tecnología y soporte en Buenos Aires</title>
-    <meta name="description" content="Catálogo de productos y soluciones tecnológicas de MagosysTech. Filtrá por categoría, buscá por código y consultá por WhatsApp.">
-    <meta name="keywords" content="catálogo, productos, tecnología, servicio técnico, Buenos Aires, MagosysTech">
+    <meta name="theme-color" content="#ffffff">
+    <title>Catálogo | MagosysTech — Tienda online de tecnología en Buenos Aires</title>
+    <meta name="description" content="Catálogo completo de MagosysTech: equipos, accesorios y soluciones de tecnología con precio contado, cuotas 3x/6x, envíos o retiro en Buenos Aires y soporte directo.">
+    <meta name="keywords" content="catálogo, tienda online, tecnología, equipos, accesorios, servicio técnico, Buenos Aires, MagosysTech">
     <meta name="author" content="MagosysTech">
     <meta name="robots" content="index, follow">
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: https: https://drive.google.com https://*.googleusercontent.com; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; connect-src 'self' https://cdnjs.cloudflare.com https://magosys-analytics-api.magosystech.workers.dev https://script.google.com https://script.googleusercontent.com https://magosystech.tail256f8a.ts.net https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net; font-src 'self' https://cdnjs.cloudflare.com; base-uri 'self';">
+    <meta name="analytics-api-url" content="https://magosys-analytics-api.magosystech.workers.dev">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://magosystech.github.io/catalogo.html">
     <meta property="og:title" content="Catálogo | MagosysTech">
-    <meta property="og:description" content="Explorá nuestro catálogo de productos y soluciones tecnológicas.">
+    <meta property="og:description" content="Explorá el catálogo completo de equipos y accesorios de tecnología con cuotas 3x/6x y atención directa.">
     <meta property="og:image" content="https://magosystech.github.io/assets/icons/hero.webp">
+    <meta property="og:image:alt" content="Catálogo de MagosysTech">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Catálogo | MagosysTech">
-    <meta name="twitter:description" content="Explorá nuestro catálogo de productos y soluciones tecnológicas.">
+    <meta name="twitter:description" content="Equipos y accesorios con cuotas 3x/6x, envíos o retiro en Buenos Aires y soporte directo.">
     <meta name="twitter:image" content="https://magosystech.github.io/assets/icons/hero.webp">
 
     <link rel="icon" href="assets/icons/favicon.ico">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/products.css">
     <link rel="stylesheet" href="css/catalogo.css">
-
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/analytics.css">
 </head>
-<body>
-    <header class="site-header">
+<body data-page="catalog">
+    <header class="site-header store-header">
         <div class="container header-inner">
             <a class="brand" href="index.html" aria-label="MagosysTech, ir al inicio">
-                <img class="brand-mark" src="assets/icons/logo-white.webp" alt="" width="1536" height="1024">
+                <img class="brand-mark" src="assets/icons/logo.webp" alt="" width="1536" height="1024">
                 <span>Magosys<span class="brand-accent">Tech</span></span>
             </a>
+
+            <div class="header-search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input id="headerSearch" type="search" placeholder="Buscar productos..." aria-label="Buscar productos" autocomplete="off">
+            </div>
 
             <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation">
                 <i class="fas fa-bars" aria-hidden="true"></i>
@@ -44,93 +53,163 @@
 
             <nav class="nav-menu" id="primary-navigation" aria-label="Navegación principal">
                 <ul class="nav-list">
-                    <li><a href="index.html#inicio">Inicio</a></li>
-                    <li><a href="index.html#servicios">Servicios</a></li>
-                    <li><a href="index.html#proceso">Cómo trabajamos</a></li>
-                    <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+                    <li><a href="index.html#catalogo">Tienda</a></li>
+                    <li><a href="index.html#servicios">Servicio Técnico</a></li>
                     <li><a href="index.html#socios">Socios</a></li>
                     <li><a href="index.html#contacto">Contacto</a></li>
                 </ul>
             </nav>
 
-            <a class="button button-small header-cta" href="https://wa.me/541158471492?text=Hola%20MagosysTech%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">
-                Hablemos <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-            </a>
+            <button class="cart-toggle" type="button" aria-label="Abrir carrito" aria-haspopup="dialog" aria-controls="cartDrawer">
+                <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+                <span>Carrito</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
         </div>
     </header>
 
     <main>
+        <section class="catalog-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Ruta de navegación">
+                    <a href="index.html">Inicio</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Catálogo</span>
+                </nav>
+                <p class="eyebrow">Tienda</p>
+                <h1>Catálogo</h1>
+                <p class="catalog-hero-text">Equipos, accesorios y soluciones de tecnología con precio contado, cuotas 3x/6x y atención directa. Filtrá por disponibilidad y ordená por precio.</p>
+                <div class="catalog-hero-actions">
+                    <a class="button button-primary" href="#catalogo">Ver productos <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+                    <a class="button button-outline" href="index.html#servicios">Servicio Técnico</a>
+                </div>
+            </div>
+        </section>
+
         <section class="products-section section-space" id="catalogo">
             <div class="container">
-                <div class="section-heading">
-                    <p class="eyebrow">Catálogo completo</p>
-                    <h2>Explorá todos nuestros productos y soluciones.</h2>
-                    <p>Filtrá por categoría, ordená por precio o buscá directamente el código de referencia. Consultá al instante por WhatsApp.</p>
-                </div>
-
-                <!-- Barra de herramientas: buscador, filtros, ordenamiento -->
                 <div class="catalog-toolbar">
-                    <div class="catalog-search">
-                        <span class="catalog-search-icon"><i class="fas fa-search" aria-hidden="true"></i></span>
-                        <input type="search" id="catalogSearch" class="catalog-search-input" placeholder="Buscar por título, categoría o código (ej. MST-SRV-001)..." aria-label="Buscar productos">
+                    <div class="catalog-filters" role="group" aria-label="Filtrar por disponibilidad">
+                        <button class="filter-pill active" type="button" data-availability="all" aria-pressed="true">Todos</button>
+                        <button class="filter-pill" type="button" data-availability="in" aria-pressed="false">En stock</button>
+                        <button class="filter-pill" type="button" data-availability="order" aria-pressed="false">A pedido</button>
                     </div>
-
-                    <div id="catalogFilters" class="catalog-filters" role="tablist" aria-label="Filtros de categoría">
-                        <button class="filter-pill active" type="button" data-filter="all" role="tab" aria-selected="true">Todos</button>
-                        <!-- Las pastillas de categoría se generan dinámicamente -->
-                    </div>
-
-                    <div class="catalog-sort">
-                        <label for="catalogSort" class="catalog-sort-label">Ordenar por</label>
-                        <select id="catalogSort" class="catalog-sort-select" aria-label="Ordenar productos">
-                            <option value="destacados">Destacados</option>
+                    <div class="catalog-toolbar-right">
+                        <label class="catalog-sort-label" for="catalogSort">Ordenar por</label>
+                        <select id="catalogSort" class="catalog-sort-select">
+                            <option value="featured">Destacados</option>
                             <option value="menor">Menor precio</option>
                             <option value="mayor">Mayor precio</option>
                         </select>
                     </div>
                 </div>
 
-                <p class="catalog-counter" id="catalogCounter">Mostrando 0 de 0 productos</p>
+                <p class="catalog-counter" id="catalogCount" aria-live="polite">0 productos</p>
 
-                <div class="products-grid" id="catalogGrid" aria-live="polite" role="list">
-                    <!-- Las tarjetas se cargan dinámicamente -->
+                <div class="product-grid" id="catalogGrid" aria-live="polite"></div>
+
+                <div class="products-empty" id="catalogEmpty" hidden>
+                    <i class="fas fa-box-open" aria-hidden="true"></i>
+                    <h3 id="emptyTitle">No encontramos productos</h3>
+                    <p id="emptyText">Probá con otro término o quitá los filtros.</p>
+                    <div class="products-empty-actions">
+                        <button class="button button-primary" type="button" data-clear-filters>Limpiar filtros</button>
+                        <a class="button button-outline" href="https://wa.me/5491158471492?text=Hola%20MagosysTech%2C%20quiero%20consultar%20el%20cat%C3%A1logo." target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar por WhatsApp
+                        </a>
+                    </div>
                 </div>
 
-                <div class="catalog-empty" id="catalogEmpty" hidden>
-                    <i class="fas fa-search" aria-hidden="true"></i>
-                    <h3>No se encontraron productos</h3>
-                    <p>Probá con otro término de búsqueda o categoría.</p>
-                    <button class="button button-primary" type="button" id="clearFiltersBtn">Limpiar filtros</button>
+                <div class="catalog-footer">
+                    <a class="text-link" href="index.html#catalogo">Volver a la tienda <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <p class="catalog-note">Precios en pesos argentinos. Sujeto a disponibilidad y condiciones.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="services section-space" id="servicios">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Servicio técnico</p>
+                    <h2>¿Necesitás ayuda con tu equipo?</h2>
+                    <p>Consultá por WhatsApp y coordinamos diagnóstico, reparación o asesoramiento.</p>
                 </div>
 
-                <!-- Modal Vista Rápida (misma estructura que index.html) -->
-                <dialog class="quickview-modal" id="quickviewModal" aria-labelledby="quickviewTitle">
-                    <div class="modal-overlay" id="modalOverlay"></div>
-                    <div class="modal-content" id="modalContent">
-                        <button class="quickview-close" id="quickviewClose" type="button" aria-label="Cerrar vista rápida">&times;</button>
-                        <div class="modal-body">
-                            <div class="quickview-media">
-                                <img class="quickview-image" id="quickviewImage" src="" alt="" loading="lazy">
-                                <span class="quickview-badge" id="quickviewBadge"></span>
-                            </div>
-                            <div class="quickview-info">
-                                <h2 class="quickview-title" id="quickviewTitle"></h2>
-                                <span class="quickview-modelo" style="display:none;"></span>
-                                <span class="quickview-ref" id="quickviewRef">Ref: #MST-XXX-000</span>
-                                <span class="quickview-estado" style="display:none;"></span>
-                                <span class="quickview-price" id="quickviewPrice"></span>
-                                <span class="quickview-stock" style="display:none;"></span>
-                                <p class="quickview-description" id="quickviewDesc"></p>
-                                <ul class="quickview-specs" id="quickviewSpecs"></ul>
-                            </div>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-card-top">
+                            <span class="service-number">01</span>
+                            <span class="service-icon"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></span>
                         </div>
-                        <div class="modal-footer">
-                            <a class="quickview-cta" id="quickviewCta" href="#" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar Precio por WhatsApp
-                            </a>
+                        <img class="service-card-image" src="assets/icons/service-repair.svg" alt="Ilustración de un teléfono y herramientas de reparación" width="640" height="300" loading="lazy" decoding="async">
+                        <p class="service-kicker">Reparación</p>
+                        <h3>Servicio técnico</h3>
+                        <p>Diagnóstico y reparación de teléfonos, computadoras y equipos electrónicos.</p>
+                        <a class="button button-whatsapp service-wa" href="https://wa.me/5491158471492?text=Hola%2C%20quiero%20consultar%20por%20la%20reparaci%C3%B3n%20de%20un%20equipo." target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar reparación
+                        </a>
+                    </article>
+
+                    <article class="service-card service-card-featured">
+                        <div class="service-card-top">
+                            <span class="service-number">02</span>
+                            <span class="service-icon"><i class="fas fa-gears" aria-hidden="true"></i></span>
+                        </div>
+                        <img class="service-card-image" src="assets/icons/service-automation.svg" alt="Ilustración de un panel digital con tareas automatizadas" width="640" height="300" loading="lazy" decoding="async">
+                        <p class="service-kicker">Optimización</p>
+                        <h3>Automatización y sistemas</h3>
+                        <p>Herramientas digitales para ordenar tareas y acompañar la operación de tu negocio.</p>
+                        <a class="button button-whatsapp service-wa" href="https://wa.me/5491158471492?text=Hola%2C%20quiero%20consultar%20por%20automatizaci%C3%B3n%20y%20sistemas." target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Conversar sobre mi negocio
+                        </a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-card-top">
+                            <span class="service-number">03</span>
+                            <span class="service-icon"><i class="fas fa-laptop" aria-hidden="true"></i></span>
+                        </div>
+                        <img class="service-card-image" src="assets/icons/service-equipment.svg" alt="Ilustración de una computadora portátil y un teléfono" width="640" height="300" loading="lazy" decoding="async">
+                        <p class="service-kicker">Equipamiento</p>
+                        <h3>Equipos y accesorios</h3>
+                        <p>Asesoramiento para encontrar equipos y productos electrónicos acordes a tu uso y presupuesto.</p>
+                        <a class="button button-whatsapp service-wa" href="https://wa.me/5491158471492?text=Hola%2C%20quiero%20consultar%20por%20equipos%20y%20productos%20electr%C3%B3nicos." target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar productos
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact section-space" id="contacto">
+            <div class="container">
+                <div class="contact-panel">
+                    <div class="contact-intro">
+                        <p class="eyebrow eyebrow-light">Hablemos</p>
+                        <h2>Contanos qué necesitás.</h2>
+                        <p>Una consulta es un buen primer paso. Escribinos y vemos juntos cómo podemos ayudarte.</p>
+                        <a class="button button-light" href="https://wa.me/5491158471492?text=Hola%20MagosysTech%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Escribir por WhatsApp
+                        </a>
+                    </div>
+
+                    <div class="contact-options">
+                        <a class="contact-option" href="mailto:magosystech@gmail.com">
+                            <span class="contact-option-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                            <span><small>Correo electrónico</small><strong>magosystech@gmail.com</strong></span>
+                            <i class="fas fa-arrow-up-right-from-square contact-option-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a class="contact-option" href="tel:+541158471492">
+                            <span class="contact-option-icon"><i class="fas fa-phone" aria-hidden="true"></i></span>
+                            <span><small>Teléfono/WhatsApp</small><strong>+54 11 5847‑1492</strong></span>
+                            <i class="fas fa-arrow-up-right-from-square contact-option-arrow" aria-hidden="true"></i>
+                        </a>
+                        <div class="contact-option contact-option-static">
+                            <span class="contact-option-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
+                            <span><small>Estamos en</small><strong>Buenos Aires, Argentina</strong></span>
                         </div>
                     </div>
-                </dialog>
+                </div>
             </div>
         </section>
     </main>
@@ -138,19 +217,18 @@
     <footer class="site-footer">
         <div class="container footer-main">
             <a class="brand footer-brand" href="index.html" aria-label="MagosysTech, ir al inicio">
-                <img class="brand-mark" src="assets/icons/logo-white.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+                <img class="brand-mark" src="assets/icons/logo.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
                 <span>Magosys<span class="brand-accent">Tech</span></span>
             </a>
             <p>Tecnología, soporte y soluciones con atención cercana en Buenos Aires.</p>
             <div class="footer-socials">
                 <ul class="footer-links">
-                    <li><a href="index.html#servicios">Servicios</a></li>
-                    <li><a href="catalogo.html">Catálogo</a></li>
-                    <li><a href="index.html#proceso">Cómo trabajamos</a></li>
+                    <li><a href="index.html#catalogo">Tienda</a></li>
+                    <li><a href="index.html#servicios">Servicio Técnico</a></li>
+                    <li><a href="index.html#socios">Socios</a></li>
                     <li><a href="index.html#contacto">Contacto</a></li>
                 </ul>
-
-                <a href="https://wa.me/541158471492" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <a href="https://wa.me/5491158471492" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                     <i class="fab fa-whatsapp" aria-hidden="true"></i>
                 </a>
                 <a href="https://instagram.com/magosystech" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -164,8 +242,131 @@
         </div>
     </footer>
 
+    <div class="cart-overlay" id="cartOverlay" hidden></div>
+    <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" inert>
+        <div class="cart-head">
+            <div>
+                <p class="eyebrow">Tu pedido</p>
+                <h2 id="cartTitle">Carrito</h2>
+            </div>
+            <button class="cart-close" id="cartClose" type="button" aria-label="Cerrar carrito">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="cart-body">
+            <div id="cartItems" class="cart-items"></div>
+        </div>
+
+        <div class="cart-foot" data-cart-foot>
+            <div class="cart-summary">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">$0</strong>
+            </div>
+
+            <label class="cart-label" for="cartPayment">Forma de pago</label>
+            <select id="cartPayment" class="cart-select">
+                <option value="CONTADO">Contado / transferencia</option>
+                <option value="LINK">Link de pago</option>
+                <option value="CUOTAS_3">Cuotas 3x</option>
+                <option value="CUOTAS_6">Cuotas 6x</option>
+            </select>
+
+            <p class="cart-installments" id="cartInstallments">Pago único en cuanto confirmes el pedido.</p>
+
+            <div class="cart-total-row">
+                <span id="cartTotalLabel">Total</span>
+                <strong id="cartTotal">$0</strong>
+            </div>
+
+            <form id="checkoutForm" class="checkout-form" novalidate>
+                <div class="form-grid">
+                    <label class="form-field">
+                        <span>Nombre</span>
+                        <input id="checkoutName" name="name" type="text" autocomplete="name" placeholder="Nombre y apellido" required>
+                    </label>
+                    <label class="form-field">
+                        <span>WhatsApp</span>
+                        <input id="checkoutWhatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="11 5847-1492" autocomplete="tel" required>
+                    </label>
+                </div>
+
+                <fieldset class="form-fieldset">
+                    <legend>Entrega</legend>
+                    <label class="radio-option">
+                        <input type="radio" name="fulfillment" value="retiro" checked>
+                        <span>Retiro en local</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="fulfillment" value="envio">
+                        <span>Envío a domicilio</span>
+                    </label>
+                </fieldset>
+
+                <label class="form-field" data-address-field hidden>
+                    <span>Dirección</span>
+                    <input name="address" type="text" placeholder="Calle, número, ciudad, barrio" autocomplete="address-line1" data-address required>
+                </label>
+
+                <div class="form-field" data-address-field hidden>
+                    <span>Provincia</span>
+                    <select name="province" data-province required>
+                        <option value="">Seleccioná provincia</option>
+                        <option value="CABA">CABA</option>
+                        <option value="Buenos Aires / GBA">Buenos Aires / GBA</option>
+                        <option value="Córdoba">Córdoba</option>
+                        <option value="Santa Fe">Santa Fe</option>
+                        <option value="Mendoza">Mendoza</option>
+                        <option value="Tucumán">Tucumán</option>
+                        <option value="Entre Ríos">Entre Ríos</option>
+                        <option value="Salta">Salta</option>
+                        <option value="Chaco">Chaco</option>
+                        <option value="Corrientes">Corrientes</option>
+                        <option value="Misiones">Misiones</option>
+                        <option value="Neuquén">Neuquén</option>
+                        <option value="Río Negro">Río Negro</option>
+                        <option value="San Juan">San Juan</option>
+                        <option value="San Luis">San Luis</option>
+                        <option value="Jujuy">Jujuy</option>
+                        <option value="Santiago del Estero">Santiago del Estero</option>
+                        <option value="Chubut">Chubut</option>
+                        <option value="La Pampa">La Pampa</option>
+                        <option value="Catamarca">Catamarca</option>
+                        <option value="La Rioja">La Rioja</option>
+                        <option value="Formosa">Formosa</option>
+                        <option value="Santa Cruz">Santa Cruz</option>
+                        <option value="Tierra del Fuego">Tierra del Fuego</option>
+                    </select>
+                </div>
+
+                <label class="form-field" data-address-field hidden>
+                    <span>Código Postal (4 dígitos)</span>
+                    <input name="postalCode" id="checkoutPostalCode" type="text" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="1414" autocomplete="postal-code" data-postal-code required aria-describedby="postalCodeHint">
+                    <small class="form-hint" id="postalCodeHint">Envíos únicamente dentro de la República Argentina</small>
+                </label>
+
+                <label class="form-field">
+                    <span>Nota (opcional)</span>
+                    <textarea id="checkoutNote" name="note" rows="2" placeholder="Indicaciones, modelo, etc."></textarea>
+                </label>
+
+                <button class="button button-primary button-lg checkout-submit" id="checkoutSubmit" type="submit">
+                    <i class="fas fa-check" aria-hidden="true"></i> Confirmar pedido
+                </button>
+                <p class="cart-status" id="checkoutStatus" role="status" aria-live="polite" hidden></p>
+            </form>
+
+            <p class="cart-disclaimer">Al confirmar, abrirás WhatsApp para enviar el resumen del pedido. Si el ERP no responde, el detalle se envía igual por WhatsApp.</p>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script src="js/erp-config.js"></script>
     <script src="js/catalogo-core.js" defer></script>
-    <script src="js/catalogo.js" defer></script>
+    <script src="js/utm.js" defer></script>
+    <script src="js/analytics-loader.js" defer></script>
+    <script src="js/store.js" defer></script>
+    <script src="js/analytics.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450" role="img" aria-label="Sin imagen disponible">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eaf1ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" rx="24" fill="url(#bg)"/>
+  <rect x="18" y="18" width="564" height="414" rx="18" fill="none" stroke="#205ee8" stroke-opacity="0.25"/>
+  <circle cx="300" cy="170" r="58" fill="#205ee8" fill-opacity="0.12"/>
+  <path d="M300 132v76M262 158l76 24M262 182l76-24" stroke="#205ee8" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <text x="300" y="292" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#0B2559">MagosysTech</text>
+  <text x="300" y="330" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" fill="#47566d">Producto</text>
+</svg>
