@@ -728,9 +728,13 @@
         if (!grid || grid.dataset.bound === "true") return;
         grid.dataset.bound = "true";
 
+        let lastAddAt = 0;
         grid.addEventListener("click", (event) => {
             const button = event.target.closest("[data-add-product]");
             if (!button) return;
+            const now = Date.now();
+            if (now - lastAddAt < 300) return;
+            lastAddAt = now;
             addToCart(button.getAttribute("data-add-product"), 1);
         });
     }
