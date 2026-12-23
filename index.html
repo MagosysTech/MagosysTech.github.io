@@ -483,8 +483,8 @@
                 </div>
 
                 <label class="form-field" data-address-field hidden>
-                    <span>Código Postal (4 dígitos)</span>
-                    <input name="postalCode" id="checkoutPostalCode" type="text" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="1414" autocomplete="postal-code" data-postal-code required aria-describedby="postalCodeHint">
+                    <span>Código Postal</span>
+                    <input name="postalCode" id="checkoutPostalCode" type="text" inputmode="numeric" pattern="([A-Za-z]\d{4}[A-Za-z]{3}|\d{4})" maxlength="8" placeholder="1414" autocomplete="postal-code" data-postal-code required aria-describedby="postalCodeHint">
                     <small class="form-hint" id="postalCodeHint">Envíos únicamente dentro de la República Argentina</small>
                 </label>
 

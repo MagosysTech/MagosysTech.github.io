@@ -432,62 +432,28 @@
     }
 
     function buildPayload(orderId, totals, data) {
-        const cuotas = cuantasFor(data.paymentMethod);
-        const paymentLabelValue = paymentLabel(data.paymentMethod);
         const noteWithOrigin = buildOrderNote(data.note);
         const deliveryAddress = data.deliveryAddress || "";
+        const deliveryMode = data.fulfillment === "envio" ? "CORREO" : "RETIRO";
+        const prefMap = {
+            contado: "TRANSFERENCIA",
+            link: "MERCADO_PAGO",
+            cuotas_3: "TARJETA",
+            cuotas_6: "TARJETA"
+        };
+        const paymentPreference = prefMap[data.paymentMethod] || "TRANSFERENCIA";
 
         return {
-            reference: orderId,
-            source: "magosystech-web",
-            createdAt: new Date().toISOString(),
-            items: totals.entries.map((entry) => {
-                const price = core.getPrice(entry.product, data.paymentMethod);
-                return {
-                    id: entry.product.id,
-                    titulo: entry.product.titulo,
-                    sku: core.getSku(entry.product),
-                    precio: price.text,
-                    precio_numero: price.numeric,
-                    cantidad: entry.qty,
-                    subtotal: entry.cashTotal,
-                    cuotas_3: entry.product.cuotas_3 ?? entry.product.installments_3 ?? null,
-                    cuotas_6: entry.product.cuotas_6 ?? entry.product.installments_6 ?? null
-                };
-            }),
-            customer: {
-                nombre: data.name,
-                nombre_y_apellido: data.name,
-                whatsapp: data.whatsapp,
-                telefono: data.whatsapp,
-                email: "",
-                direccion: deliveryAddress,
-                delivery_address: deliveryAddress,
-                tipo_entrega: data.fulfillment,
-                nota: noteWithOrigin,
-                provincia: data.province || "",
-                cp: data.postalCode || "",
-                codigo_postal: data.postalCode || ""
-            },
-            payment: {
-                metodo: data.paymentMethod,
-                forma_pago: paymentLabelValue,
-                cuotas,
-                total: totals.total
-            },
-            metodo_pago: data.paymentMethod,
-            cuotas,
-            total: totals.total,
-            subtotal: totals.subtotal,
-            currency: "ARS",
-            fulfillment: data.fulfillment,
-            address: deliveryAddress,
-            delivery_address: deliveryAddress,
-            provincia: data.province || "",
-            cp: data.postalCode || "",
-            codigo_postal: data.postalCode || "",
-            note: noteWithOrigin,
-            notes: noteWithOrigin
+            customer_name: String(data.name || "").trim(),
+            customer_phone: String(data.whatsapp || "").trim(),
+            delivery_mode: deliveryMode,
+            delivery_address: deliveryAddress || null,
+            payment_preference: paymentPreference,
+            notes: noteWithOrigin ? `${noteWithOrigin} [Ref web: ${orderId}]` : `[Ref web: ${orderId}]`,
+            items: totals.entries.map((entry) => ({
+                product_id: String(entry.product.id),
+                quantity: Number(entry.qty || 1)
+            }))
         };
     }
 
@@ -610,7 +576,7 @@
                 }
                 return;
             }
-            if (!/^\d{4}$/.test(postalCode)) {
+            if (!/^([A-Za-z]\d{4}[A-Za-z]{3}|\d{4})$/.test(postalCode)) {
                 if (postalInput) {
                     postalInput.setCustomValidity("Ingresá un código postal de 4 dígitos.");
                     postalInput.reportValidity();
