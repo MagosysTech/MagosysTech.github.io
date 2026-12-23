@@ -74,6 +74,74 @@
             .filter(Boolean);
     }
 
+    function provinceFromPostalDigits(cpNum) {
+        if (cpNum === null || Number.isNaN(cpNum)) return null;
+        if (cpNum >= 1000 && cpNum <= 1499) return "CABA";
+        if ((cpNum >= 1500 && cpNum <= 1999) || (cpNum >= 2700 && cpNum <= 2999) || (cpNum >= 6000 && cpNum <= 8199)) return "Buenos Aires";
+        if ((cpNum >= 2000 && cpNum <= 2699) || (cpNum >= 3000 && cpNum <= 3099)) return "Santa Fe";
+        if (cpNum >= 3100 && cpNum <= 3299) return "Entre Ríos";
+        if (cpNum >= 3300 && cpNum <= 3399) return "Misiones";
+        if (cpNum >= 3400 && cpNum <= 3499) return "Corrientes";
+        if ((cpNum >= 3500 && cpNum <= 3599) || (cpNum >= 3700 && cpNum <= 3799)) return "Chaco";
+        if (cpNum >= 3600 && cpNum <= 3699) return "Formosa";
+        if (cpNum >= 4000 && cpNum <= 4199) return "Tucumán";
+        if (cpNum >= 4200 && cpNum <= 4399) return "Santiago del Estero";
+        if (cpNum >= 4400 && cpNum <= 4599) return "Salta";
+        if (cpNum >= 4600 && cpNum <= 4699) return "Jujuy";
+        if (cpNum >= 4700 && cpNum <= 4799) return "Catamarca";
+        if ((cpNum >= 5000 && cpNum <= 5299) || (cpNum >= 5800 && cpNum <= 5999)) return "Córdoba";
+        if (cpNum >= 5300 && cpNum <= 5399) return "La Rioja";
+        if (cpNum >= 5400 && cpNum <= 5499) return "San Juan";
+        if (cpNum >= 5500 && cpNum <= 5699) return "Mendoza";
+        if (cpNum >= 5700 && cpNum <= 5799) return "San Luis";
+        if ((cpNum >= 6200 && cpNum <= 6399) || (cpNum >= 8200 && cpNum <= 8299)) return "La Pampa";
+        if (cpNum >= 8300 && cpNum <= 8399) return "Neuquén";
+        if (cpNum >= 8400 && cpNum <= 8599) return "Río Negro";
+        if (cpNum >= 9000 && cpNum <= 9299) return "Chubut";
+        if (cpNum >= 9300 && cpNum <= 9409) return "Santa Cruz";
+        if (cpNum >= 9410 && cpNum <= 9499) return "Tierra del Fuego";
+        return null;
+    }
+
+    function normalizeStr(s) {
+        return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
+    }
+
+    function syncProvinceWithPostalCode(forceOverride) {
+        const postalInput = $("[data-postal-code]");
+        const provinceSelect = $("[data-province]");
+        if (!postalInput || !provinceSelect) return { valid: true };
+        const cpNum = extractPostalDigits(postalInput.value);
+        const expectedProv = provinceFromPostalDigits(cpNum);
+        if (!expectedProv) return { valid: true };
+
+        const options = Array.from(provinceSelect.options || []);
+        const targetNorm = normalizeStr(expectedProv);
+        const matchedOpt = options.find((opt) => {
+            const v = normalizeStr(opt.value || opt.text);
+            if (targetNorm === "CABA") return v.includes("CABA") || v.includes("CAPITAL");
+            if (targetNorm === "BUENOS AIRES") return v.includes("BUENOS AIRES") && !v.includes("CIUDAD");
+            return v === targetNorm || v.includes(targetNorm);
+        });
+
+        if (matchedOpt && (forceOverride || !provinceSelect.value)) {
+            provinceSelect.value = matchedOpt.value;
+        }
+
+        const currentNorm = normalizeStr(provinceSelect.value);
+        const isCabaMatch = targetNorm === "CABA" && (currentNorm.includes("CABA") || currentNorm.includes("CAPITAL"));
+        const isBaMatch = targetNorm === "BUENOS AIRES" && currentNorm.includes("BUENOS AIRES") && !currentNorm.includes("CIUDAD");
+        const isExactMatch = currentNorm === targetNorm || currentNorm.includes(targetNorm);
+
+        if (provinceSelect.value && !(isCabaMatch || isBaMatch || isExactMatch)) {
+            return {
+                valid: false,
+                message: `El código postal ${cpNum} corresponde a ${expectedProv}, pero seleccionaste ${provinceSelect.value}.`
+            };
+        }
+        return { valid: true };
+    }
+
     function extractPostalDigits(raw) {
         const match = String(raw || "").toUpperCase().match(/(\d{4})/);
         return match ? parseInt(match[1], 10) : null;
@@ -675,6 +743,16 @@
         const postalCode = fulfillment === "envio" ? (postalInput?.value || "").trim() : "";
         const note = ($("#checkoutNote") || {}).value?.trim() || "";
 
+        if (fulfillment === "envio") {
+            const cpCheck = syncProvinceWithPostalCode(false);
+            if (!cpCheck.valid) {
+                showStatus(cpCheck.message, "error");
+                const provEl = $("[data-province]");
+                if (provEl) provEl.focus();
+                return;
+            }
+        }
+
         if (!name) {
             const input = $("#checkoutName");
             if (input) input.reportValidity();
@@ -1041,7 +1119,11 @@
 
 
     const handleShippingFieldUpdate = (ev) => {
-        if (ev.target && (ev.target.name === "fulfillment" || ev.target.hasAttribute("data-province") || ev.target.hasAttribute("data-postal-code"))) {
+        if (!ev.target) return;
+        if (ev.target.hasAttribute("data-postal-code")) {
+            syncProvinceWithPostalCode(true);
+            renderCart();
+        } else if (ev.target.name === "fulfillment" || ev.target.hasAttribute("data-province")) {
             renderCart();
         }
     };
