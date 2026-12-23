@@ -113,7 +113,11 @@
         if (!postalInput || !provinceSelect) return { valid: true };
         const cpNum = extractPostalDigits(postalInput.value);
         const expectedProv = provinceFromPostalDigits(cpNum);
-        if (!expectedProv) return { valid: true };
+        if (!expectedProv) {
+            provinceSelect.disabled = false;
+            provinceSelect.title = "";
+            return { valid: true };
+        }
 
         const options = Array.from(provinceSelect.options || []);
         const targetNorm = normalizeStr(expectedProv);
@@ -124,8 +128,13 @@
             return v === targetNorm || v.includes(targetNorm);
         });
 
-        if (matchedOpt && (forceOverride || !provinceSelect.value)) {
+        if (matchedOpt) {
             provinceSelect.value = matchedOpt.value;
+            provinceSelect.disabled = true;
+            provinceSelect.title = "Provincia detectada automáticamente por tu Código Postal";
+        } else {
+            provinceSelect.disabled = false;
+            provinceSelect.title = "";
         }
 
         const currentNorm = normalizeStr(provinceSelect.value);
