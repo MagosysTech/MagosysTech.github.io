@@ -917,16 +917,16 @@
 
         const modal = document.createElement("div");
         modal.id = "magosysThankYouModal";
-        modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;padding:16px;";
+        modal.className = "ty-modal-backdrop";
         modal.innerHTML = `
-            <div style="background:#ffffff;border-radius:20px;max-width:400px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(15,23,42,0.35);font-family:inherit;border:1px solid #e2e8f0;box-sizing:border-box;">
-                <h3 style="margin:0 0 10px;font-size:24px;font-weight:800;color:#0f172a;">¡Gracias por tu compra!</h3>
-                <p style="margin:0 0 20px;font-size:14px;color:#475569;line-height:1.5;">
-                    Tu solicitud de pedido <strong style="color:#1d63dc;font-family:monospace;font-size:15px;">${code}</strong> fue registrada. Hacé clic abajo para coordinar y realizar el pago por WhatsApp.
+            <div class="ty-modal-card" role="dialog" aria-modal="true" aria-labelledby="tyModalTitle">
+                <h3 id="tyModalTitle" class="ty-modal-title">¡Gracias por tu compra!</h3>
+                <p class="ty-modal-text">
+                    Tu solicitud de pedido <span class="ty-modal-code">${code}</span> fue registrada. Hacé clic abajo para coordinar y realizar el pago por WhatsApp.
                 </p>
-                <div style="display:flex;flex-direction:column;gap:10px;">
-                    <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" style="display:block;background:#16a34a;color:#ffffff;text-decoration:none;padding:14px 18px;border-radius:14px;font-weight:700;font-size:15px;">Ir a WhatsApp para pagar</a>
-                    <button type="button" id="tyCloseBtn" style="background:#f1f5f9;color:#334155;border:0;padding:10px 16px;border-radius:12px;font-weight:600;font-size:13px;cursor:pointer;">Cerrar</button>
+                <div class="ty-modal-actions">
+                    <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="ty-modal-wa-btn">Ir a WhatsApp para pagar</a>
+                    <button type="button" id="tyCloseBtn" class="ty-modal-close-btn">Cerrar</button>
                 </div>
             </div>
         `;
