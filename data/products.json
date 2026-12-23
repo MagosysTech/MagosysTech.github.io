@@ -17,7 +17,7 @@
         "title": "TVBOX",
         "description": "TVBOX CONFIGURADO CON APPS DE PELICULAS",
         "condition": "NUEVO",
-        "photo_url": "http://127.0.0.1:8000/media/uploads/inventory_photos/c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d/598379c0-ca45-4eba-8199-44c883d28992.jpg",
+        "photo_url": "img/products/TVB001.jpg",
         "cash_price": 50000.0,
         "link_price": 50000.0,
         "installments_3": 19500.0,
