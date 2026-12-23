@@ -1942,3 +1942,20 @@ a.contact-option:hover {
 .ty-modal-close-btn:hover {
     background: #e2e8f0;
 }
+
+
+/* Desglose de envío en el carrito (CSP-safe) */
+.cart-shipping-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #334155;
+    padding: 6px 0;
+    border-top: 1px dashed #cbd5e1;
+    margin-top: 6px;
+}
+.cart-shipping-row strong {
+    color: #0f172a;
+    font-weight: 700;
+}

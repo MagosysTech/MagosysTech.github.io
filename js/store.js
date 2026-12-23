@@ -74,14 +74,44 @@
             .filter(Boolean);
     }
 
+    function getShippingInfo(subtotalAmount) {
+        const fulfillment = ($('input[name="fulfillment"]:checked') || {}).value || "retiro";
+        if (fulfillment !== "envio") {
+            return { isDelivery: false, zone: "RETIRO", label: "Retiro en local", cost: 0 };
+        }
+        const rates = window.MAGOSYS_SHIPPING_RATES || { caba: 4500, gba: 7500, interior: 11500, free_shipping_min: 0 };
+        const provinceVal = (($("[data-province]") || {}).value || "").toUpperCase();
+        let zone = "INTERIOR";
+        let label = "Envío a domicilio (Interior)";
+        let cost = Number(rates.interior ?? 11500);
+
+        if (provinceVal.includes("CABA") || provinceVal.includes("CAPITAL")) {
+            zone = "CABA";
+            label = "Envío a domicilio (CABA)";
+            cost = Number(rates.caba ?? 4500);
+        } else if (provinceVal.includes("GBA") || provinceVal.includes("BUENOS AIRES")) {
+            zone = "GBA";
+            label = "Envío a domicilio (GBA)";
+            cost = Number(rates.gba ?? 7500);
+        }
+
+        const freeMin = Number(rates.free_shipping_min || 0);
+        if (freeMin > 0 && subtotalAmount >= freeMin) {
+            cost = 0;
+            label += " — ¡Gratis!";
+        }
+        return { isDelivery: true, zone, label, cost };
+    }
+
     function cartTotals() {
         const entries = cartEntries();
         const hasConsult = entries.some((entry) => entry.lineTotal === null || entry.cashTotal === null);
         const subtotal = entries.reduce((sum, entry) => sum + (entry.cashTotal || 0), 0);
-        const cuotas = cuantasFor(paymentMethod);
-        const total = hasConsult ? null : entries.reduce((sum, entry) => sum + (entry.lineTotal || 0), 0);
+        const itemsTotal = hasConsult ? null : entries.reduce((sum, entry) => sum + (entry.lineTotal || 0), 0);
+        const shipping = getShippingInfo(subtotal);
+        const total = hasConsult ? null : (itemsTotal + shipping.cost);
         const qty = entries.reduce((sum, entry) => sum + entry.qty, 0);
-        return { entries, subtotal, total, qty, hasConsult };
+        return { entries, subtotal, itemsTotal, shipping, total, qty, hasConsult };
     }
 
     function updateFab() {
@@ -268,7 +298,25 @@
         }
 
         const totalEl = $("#cartTotal");
-        if (totalEl) totalEl.textContent = totals.hasConsult ? "Consultar" : money(totals.total);
+        if (totalEl) {
+            const totalRow = totalEl.parentElement;
+            if (totalRow && totalRow.parentElement) {
+                let shipRow = $("#cartShippingRow");
+                if (!shipRow) {
+                    shipRow = document.createElement("div");
+                    shipRow.id = "cartShippingRow";
+                    shipRow.className = "cart-shipping-row";
+                    totalRow.parentElement.insertBefore(shipRow, totalRow);
+                }
+                if (totals.shipping.isDelivery) {
+                    shipRow.hidden = false;
+                    shipRow.innerHTML = `<span>${core.escapeHtml(totals.shipping.label)}</span><strong>${totals.shipping.cost === 0 ? "Gratis" : money(totals.shipping.cost)}</strong>`;
+                } else {
+                    shipRow.hidden = true;
+                }
+            }
+            totalEl.textContent = totals.hasConsult ? "Consultar" : money(totals.total);
+        }
 
         const installmentsEl = $("#cartInstallments");
         if (installmentsEl) {
@@ -447,6 +495,7 @@
             customer_name: String(data.name || "").trim(),
             customer_phone: String(data.whatsapp || "").trim(),
             delivery_mode: deliveryMode,
+            shipping_zone: totals.shipping ? totals.shipping.zone : null,
             delivery_address: deliveryAddress || null,
             payment_preference: paymentPreference,
             notes: noteWithOrigin ? `${noteWithOrigin} [Ref web: ${orderId}]` : `[Ref web: ${orderId}]`,
@@ -478,6 +527,9 @@
         const cuotas = cuantasFor(data.paymentMethod);
         if (cuotas && totals.total !== null) {
             lines.push(`*Cuotas:* ${cuotas}x de ${money(totals.total / cuotas)} c/u (sujeto a aprobación)`);
+        }
+        if (totals.shipping && totals.shipping.isDelivery) {
+            lines.push(`*${totals.shipping.label}:* ${totals.shipping.cost === 0 ? "Gratis" : money(totals.shipping.cost)}`);
         }
         lines.push(`*Total:* ${totals.hasConsult ? "Consultar" : money(totals.total)}`);
         lines.push(`*Entrega:* ${data.fulfillment === "envio" ? `Envío a domicilio — ${data.deliveryAddress}` : "Retiro en local"}`);
@@ -908,6 +960,12 @@
         }, true);
     }
 
+
+    document.addEventListener("change", (ev) => {
+        if (ev.target && (ev.target.name === "fulfillment" || ev.target.hasAttribute("data-province"))) {
+            renderCart();
+        }
+    });
 
     function showThankYouModal(code, whatsappUrl) {
         if (typeof closeCart === "function") {
