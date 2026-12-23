@@ -1,68 +1,32 @@
-[
-  {
-    "id": "MST-SRV-001",
-    "titulo": "Soporte Técnico Integral IT",
-    "categoria": "Soporte IT",
-    "descripcion_corta": "Diagnóstico, reparación y optimización de equipos de cómputo y estaciones de trabajo.",
-    "especificaciones": [
-      "Diagnóstico avanzado de hardware y software",
-      "Optimización de rendimiento y limpieza profunda",
-      "Soporte remoto y presencial según requerimiento"
-    ],
-    "imagen_url": "./assets/img/productos/soporte-it.webp",
-    "precio": "85.000",
-    "oferta": "Descuento 10% este mes",
-    "precio_referencia": "Consultar",
-    "etapa": "Prospecto",
-    "activo": true
+{
+  "success": true,
+  "data": {
+    "store_name": "MagosysTech",
+    "currency": "ARS",
+    "total": 1,
+    "shipping_rates": {
+      "caba": 4500.0,
+      "gba": 7500.0,
+      "interior": 11500.0,
+      "free_shipping_min": 0.0
+    },
+    "items": [
+      {
+        "id": "c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d",
+        "sku": "TVB001",
+        "title": "TVBOX",
+        "description": "TVBOX CONFIGURADO CON APPS DE PELICULAS",
+        "condition": "NUEVO",
+        "photo_url": "img/products/TVB001.jpg",
+        "cash_price": 50000.0,
+        "link_price": 50000.0,
+        "installments_3": 19500.0,
+        "installments_6": 11000.0,
+        "stock_quantity": 0,
+        "availability": "ON_DEMAND",
+        "whatsapp_message": "*TVBOX*\nSKU: TVB001\nContado / Transferencia: $ 50.000\nLink 1 pago: $ 50.000\n3x $ 19.500 c/u (Total $ 58.500)\n6x $ 11.000 c/u (Total $ 66.000)\nStock: 0 (ON_DEMAND)\nTVBOX CONFIGURADO CON APPS DE PELICULAS"
+      }
+    ]
   },
-  {
-    "id": "MST-NET-002",
-    "titulo": "Cableado Estructurado y Redes",
-    "categoria": "Redes",
-    "descripcion_corta": "Diseño, instalación y certificación de redes LAN, Wi-Fi corporativo y gabinetes de comunicación.",
-    "especificaciones": [
-      "Instalación de puntos de red Cat6 / Cat6A",
-      "Configuración de routers, switches y access points",
-      "Certificación y etiquetado de nodos"
-    ],
-    "imagen_url": "./assets/img/productos/redes.webp",
-    "precio": "120.000",
-    "precio_referencia": "Consultar",
-    "etapa": "Prospecto",
-    "activo": true
-  },
-  {
-    "id": "MST-DEV-003",
-    "titulo": "Desarrollo Web & Automatización n8n",
-    "categoria": "Desarrollo",
-    "descripcion_corta": "Sitios web corporativos de alto rendimiento y flujos automatizados con n8n y WhatsApp.",
-    "especificaciones": [
-      "Desarrollo web estático optimizado (HTML5/CSS3/JS)",
-      "Integración de embudos de venta con WhatsApp",
-      "Automatizaciones con n8n y Cloudflare Workers"
-    ],
-    "imagen_url": "./assets/img/productos/desarrollo-web.webp",
-    "precio": "200.000",
-    "precio_referencia": "Consultar",
-    "etapa": "Prospecto",
-    "activo": true
-  },
-  {
-    "id": "MST-HRD-004",
-    "titulo": "Armado de PCs y Servidores a Medida",
-    "categoria": "Hardware",
-    "descripcion_corta": "Ensamblaje profesional de estaciones de trabajo de alto rendimiento y servidores locales.",
-    "especificaciones": [
-      "Selección óptima de componentes de primera línea",
-      "Pruebas de estrés y estabilidad térmico-eléctrica",
-      "Garantía extendida y soporte post-venta"
-    ],
-    "imagen_url": "./assets/img/productos/hardware.webp",
-    "precio": "150.000",
-    "oferta": "Envío gratis",
-    "precio_referencia": "Consultar",
-    "etapa": "Prospecto",
-    "activo": true
-  }
-]
+  "meta": null
+}
