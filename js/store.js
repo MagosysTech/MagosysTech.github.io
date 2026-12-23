@@ -607,21 +607,27 @@
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify(buildPayload(orderId, totals, data))
         })
-            .then((response) => ({ ok: response.ok }))
+            .then(async (response) => {
+                let payload = null;
+                try { payload = await response.json(); } catch (_) {}
+                return { ok: response.ok, payload };
+            })
             .then((result) => {
-                const message = buildWhatsAppMessage(orderId, totals, data);
+                const officialCode = (result.payload && result.payload.order_code) || orderId;
+                const message = buildWhatsAppMessage(officialCode, totals, data);
                 const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 
                 if (result.ok) {
                     cart = [];
                     saveCart();
                     renderCart();
-                    showStatus("Pedido preparado. Abriendo WhatsApp...", "success");
+                    showStatus("¡Gracias por tu compra! Pedido registrado.", "success");
+                    showThankYouModal(officialCode, url);
                 } else {
                     showStatus("No pudimos confirmar el pedido en el sistema. Abriendo WhatsApp con el detalle.", "error");
+                    openWhatsApp(url);
                 }
 
-                openWhatsApp(url);
                 setSubmitting(false);
 
                 if (result.ok) {
@@ -900,6 +906,37 @@
             image.dataset.placeholderFallback = "true";
             image.src = core.PLACEHOLDER;
         }, true);
+    }
+
+
+    function showThankYouModal(code, whatsappUrl) {
+        let modal = document.getElementById("magosysThankYouModal");
+        if (!modal) {
+            modal = document.createElement("div");
+            modal.id = "magosysThankYouModal";
+            modal.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.65);display:flex;align-items:center;justify-content:center;padding:16px;";
+            modal.innerHTML = `
+                <div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 20px 45px rgba(15,23,42,0.25);font-family:inherit;">
+                    <div style="width:56px;height:56px;border-radius:999px;background:#dcfce7;color:#15803d;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px;font-weight:700;">✓</div>
+                    <h3 style="margin:0 0 8px;font-size:22px;color:#0f172a;">¡Gracias por tu compra!</h3>
+                    <p style="margin:0 0 12px;font-size:14px;color:#475569;line-height:1.5;">
+                        Recibimos tu solicitud de pedido <strong id="tyOrderCode" style="color:#0f172a;"></strong>. Te estamos redirigiendo a WhatsApp para coordinar el pago y la entrega.
+                    </p>
+                    <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;">
+                        <a id="tyWaBtn" href="#" target="_blank" rel="noopener noreferrer" style="background:#16a34a;color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;">Continuar en WhatsApp</a>
+                        <button type="button" id="tyCloseBtn" style="background:#f1f5f9;color:#334155;border:0;padding:10px 16px;border-radius:12px;font-weight:600;font-size:13px;cursor:pointer;">Seguir viendo la tienda</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.querySelector("#tyCloseBtn").addEventListener("click", () => {
+                modal.style.display = "none";
+            });
+        }
+        modal.querySelector("#tyOrderCode").textContent = code;
+        modal.querySelector("#tyWaBtn").href = whatsappUrl;
+        modal.style.display = "flex";
+        openWhatsApp(whatsappUrl);
     }
 
     if (document.readyState === "loading") {
