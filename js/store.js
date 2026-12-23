@@ -913,32 +913,27 @@
         if (typeof closeCart === "function") {
             try { closeCart(); } catch (_) {}
         }
-        let modal = document.getElementById("magosysThankYouModal");
-        if (!modal) {
-            modal = document.createElement("div");
-            modal.id = "magosysThankYouModal";
-            modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(11,37,89,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;";
-            modal.innerHTML = `
-                <div style="background:#ffffff;border-radius:22px;max-width:410px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(11,37,89,0.35);font-family:inherit;border:1px solid #e2e8f0;box-sizing:border-box;">
-                    <div style="width:56px;height:56px;border-radius:999px;background:#dcfce7;color:#15803d;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px;font-weight:800;line-height:1;">✓</div>
-                    <h3 style="margin:0 0 8px;font-size:23px;font-weight:800;color:#0f172a;">¡Gracias por tu compra!</h3>
-                    <p style="margin:0 0 18px;font-size:14px;color:#475569;line-height:1.5;">
-                        Recibimos tu solicitud de pedido <strong id="tyOrderCode" style="color:#1d63dc;font-family:monospace;font-size:15px;"></strong>. Continuá por WhatsApp para coordinar el pago y la entrega.
-                    </p>
-                    <div style="display:flex;flex-direction:column;gap:10px;">
-                        <a id="tyWaBtn" href="#" target="_blank" rel="noopener noreferrer" style="display:block;background:#16a34a;color:#ffffff;text-decoration:none;padding:13px 18px;border-radius:14px;font-weight:700;font-size:15px;box-shadow:0 8px 20px rgba(22,163,74,0.25);">Ir a WhatsApp</a>
-                        <button type="button" id="tyCloseBtn" style="background:#f1f5f9;color:#334155;border:0;padding:10px 16px;border-radius:12px;font-weight:600;font-size:13px;cursor:pointer;">Cerrar</button>
-                    </div>
+        document.querySelectorAll("#magosysThankYouModal, .thank-you-modal, .order-success-modal").forEach((el) => el.remove());
+
+        const modal = document.createElement("div");
+        modal.id = "magosysThankYouModal";
+        modal.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;padding:16px;";
+        modal.innerHTML = `
+            <div style="background:#ffffff;border-radius:20px;max-width:400px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(15,23,42,0.35);font-family:inherit;border:1px solid #e2e8f0;box-sizing:border-box;">
+                <h3 style="margin:0 0 10px;font-size:24px;font-weight:800;color:#0f172a;">¡Gracias por tu compra!</h3>
+                <p style="margin:0 0 20px;font-size:14px;color:#475569;line-height:1.5;">
+                    Tu solicitud de pedido <strong style="color:#1d63dc;font-family:monospace;font-size:15px;">${code}</strong> fue registrada. Hacé clic abajo para coordinar y realizar el pago por WhatsApp.
+                </p>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" style="display:block;background:#16a34a;color:#ffffff;text-decoration:none;padding:14px 18px;border-radius:14px;font-weight:700;font-size:15px;">Ir a WhatsApp para pagar</a>
+                    <button type="button" id="tyCloseBtn" style="background:#f1f5f9;color:#334155;border:0;padding:10px 16px;border-radius:12px;font-weight:600;font-size:13px;cursor:pointer;">Cerrar</button>
                 </div>
-            `;
-            document.body.appendChild(modal);
-            modal.querySelector("#tyCloseBtn").addEventListener("click", () => {
-                modal.style.display = "none";
-            });
-        }
-        modal.querySelector("#tyOrderCode").textContent = code;
-        modal.querySelector("#tyWaBtn").href = whatsappUrl;
-        modal.style.display = "flex";
+            </div>
+        `;
+        document.body.appendChild(modal);
+        modal.querySelector("#tyCloseBtn").addEventListener("click", () => {
+            modal.remove();
+        });
     }
 
     if (document.readyState === "loading") {
