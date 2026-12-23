@@ -1,4 +1,5 @@
 (function () {
+    const STORAGE_KEY = "magosys_utm";
     const SOURCE_KEY = "magosys_utm_source";
     const MEDIUM_KEY = "magosys_utm_medium";
     const CAMPAIGN_KEY = "magosys_utm_campaign";
@@ -25,19 +26,54 @@
         }
     }
 
+    function readStored() {
+        try {
+            const raw = sessionStorage.getItem(STORAGE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object") return null;
+            return {
+                source: String(parsed.utm_source ?? parsed.source ?? ""),
+                medium: String(parsed.utm_medium ?? parsed.medium ?? ""),
+                campaign: String(parsed.utm_campaign ?? parsed.campaign ?? "")
+            };
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function writeStored(values) {
+        try {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+                utm_source: values.source || "",
+                utm_medium: values.medium || "",
+                utm_campaign: values.campaign || "",
+                source: values.source || "",
+                medium: values.medium || "",
+                campaign: values.campaign || ""
+            }));
+        } catch (error) {
+            return;
+        }
+    }
+
     write(SOURCE_KEY, source);
     write(MEDIUM_KEY, medium);
     write(CAMPAIGN_KEY, campaign);
 
-    const storedSource = source || read(SOURCE_KEY);
-    const storedMedium = medium || read(MEDIUM_KEY);
-    const storedCampaign = campaign || read(CAMPAIGN_KEY);
+    const stored = readStored() || {};
+    const storedSource = source || stored.source || read(SOURCE_KEY);
+    const storedMedium = medium || stored.medium || read(MEDIUM_KEY);
+    const storedCampaign = campaign || stored.campaign || read(CAMPAIGN_KEY);
+
+    writeStored({ source: storedSource, medium: storedMedium, campaign: storedCampaign });
 
     function getNote() {
-        if (storedSource) return `[Origen: ${storedSource}]`;
-        if (storedMedium) return `[Medio: ${storedMedium}]`;
-        if (storedCampaign) return `[Campaña: ${storedCampaign}]`;
-        return "";
+        const parts = [];
+        if (storedSource) parts.push(`[Origen: ${storedSource}]`);
+        if (storedMedium) parts.push(`[Medio: ${storedMedium}]`);
+        if (storedCampaign) parts.push(`[Campaña: ${storedCampaign}]`);
+        return parts.join(" ");
     }
 
     window.MAGOSYS_UTM = {

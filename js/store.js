@@ -84,6 +84,58 @@
         return { entries, subtotal, total, qty, hasConsult };
     }
 
+    function updateFab() {
+        const fab = $("#cartFab");
+        if (!fab) return;
+
+        const totals = cartTotals();
+        const label = $(".cart-fab__label", fab);
+        const badge = $(".cart-fab__badge", fab);
+        const qty = $(".cart-fab__qty", fab);
+        const total = $(".cart-fab__total", fab);
+
+        if (label) label.textContent = totals.entries.length ? "Finalizar compra" : "Ver carrito";
+        if (badge) badge.hidden = totals.entries.length === 0;
+        if (qty) qty.textContent = String(totals.qty);
+        if (total) total.textContent = totals.hasConsult ? "Consultar" : money(totals.subtotal);
+
+        const summary = totals.entries.length
+            ? `${totals.qty} ${totals.qty === 1 ? "unidad" : "unidades"}, subtotal ${totals.hasConsult ? "a consultar" : money(totals.subtotal)}`
+            : "carrito vacío";
+        fab.setAttribute("aria-label", `Abrir carrito, ${summary}`);
+    }
+
+    function pulseFab() {
+        const fab = $("#cartFab");
+        if (!fab) return;
+        fab.classList.remove("is-pulsing");
+        void fab.offsetWidth;
+        fab.classList.add("is-pulsing");
+        clearTimeout(pulseFab.timer);
+        pulseFab.timer = setTimeout(() => fab.classList.remove("is-pulsing"), 950);
+    }
+
+    function syncFabInert() {
+        const fab = $("#cartFab");
+        const drawer = $("#cartDrawer");
+        if (!fab || !drawer) return;
+        const open = drawer.classList.contains("is-open");
+        if (open) {
+            fab.setAttribute("inert", "");
+            fab.setAttribute("aria-hidden", "true");
+        } else {
+            fab.removeAttribute("inert");
+            fab.removeAttribute("aria-hidden");
+        }
+    }
+
+    function initFab() {
+        const fab = $("#cartFab");
+        if (!fab) return;
+        fab.addEventListener("click", openCart);
+        updateFab();
+    }
+
     function money(value) {
         if (value === null || value === undefined || Number.isNaN(value)) return "Consultar precio";
         return new Intl.NumberFormat("es-AR", {
@@ -116,7 +168,7 @@
             return {
                 item_id: entry.product.id,
                 item_name: entry.product.titulo,
-                item_variant: entry.product.sku || "",
+                item_variant: core.getSku(entry.product),
                 price: price.numeric === null ? 0 : price.numeric,
                 quantity: entry.qty
             };
@@ -176,12 +228,12 @@
                     const price = core.getPrice(entry.product, paymentMethod);
                     const image = core.getImageSrc(entry.product);
                     const line = entry.lineTotal === null ? "Consultar" : money(entry.lineTotal);
-                    const sku = entry.product.sku || entry.product.id;
+                    const sku = core.getSku(entry.product);
                     return `
                         <article class="cart-item">
                             <img class="cart-item__image" src="${core.escapeHtml(image)}" alt="${core.escapeHtml(entry.product.titulo)}" width="72" height="72" loading="lazy">
                             <div class="cart-item__info">
-                                <span class="cart-item__ref">SKU: ${core.escapeHtml(sku)}</span>
+                                ${sku ? `<span class="cart-item__ref">SKU: ${core.escapeHtml(sku)}</span>` : ""}
                                 <h4 class="cart-item__title">${core.escapeHtml(entry.product.titulo)}</h4>
                                 <span class="cart-item__unit">${core.escapeHtml(price.text)} c/u</span>
                                 <div class="cart-qty">
@@ -236,6 +288,8 @@
 
         const submit = $("#checkoutSubmit");
         if (submit) submit.disabled = totals.entries.length === 0 || isSubmitting;
+
+        updateFab();
     }
 
     function pruneCart() {
@@ -266,7 +320,8 @@
 
         saveCart();
         renderCart();
-        showToast(`"${product.titulo}" agregado al carrito.`);
+        showToast("Agregado al carrito");
+        pulseFab();
 
         const price = core.getPrice(product, paymentMethod);
         trackEvent("add_to_cart", {
@@ -275,7 +330,7 @@
             items: [{
                 item_id: product.id,
                 item_name: product.titulo,
-                item_variant: product.sku || "",
+                item_variant: product.sku || core.getSku(product) || "",
                 price: price.numeric === null ? 0 : price.numeric,
                 quantity: qty
             }]
@@ -312,6 +367,7 @@
             requestAnimationFrame(() => overlay.classList.add("is-visible"));
         }
         document.body.classList.add("cart-open");
+        syncFabInert();
 
         const close = $("#cartClose");
         if (close) close.focus();
@@ -339,6 +395,7 @@
             overlay.hidden = true;
         }
         document.body.classList.remove("cart-open");
+        syncFabInert();
 
         if (lastFocused && typeof lastFocused.focus === "function") {
             lastFocused.focus();
@@ -389,7 +446,7 @@
                 return {
                     id: entry.product.id,
                     titulo: entry.product.titulo,
-                    sku: entry.product.sku || "",
+                    sku: core.getSku(entry.product),
                     precio: price.text,
                     precio_numero: price.numeric,
                     cantidad: entry.qty,
@@ -444,7 +501,9 @@
         totals.entries.forEach((entry) => {
             const price = core.getPrice(entry.product, data.paymentMethod);
             const subtotal = entry.lineTotal === null ? "Consultar" : money(entry.lineTotal);
-            lines.push(`• ${entry.qty} x ${entry.product.titulo} — ${price.text} (subtotal ${subtotal})`);
+            const sku = core.getSku(entry.product);
+            const skuText = sku ? ` [SKU: ${sku}]` : "";
+            lines.push(`• ${entry.qty} x ${entry.product.titulo}${skuText} — ${price.text} (subtotal ${subtotal})`);
         });
 
         lines.push("");
@@ -792,6 +851,7 @@
         if (paymentSelect) paymentMethod = paymentSelect.value || "CONTADO";
 
         initCartEvents();
+        initFab();
         updateDeliveryUI();
         renderCart();
         initCatalog();

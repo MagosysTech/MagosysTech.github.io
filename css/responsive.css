@@ -75,8 +75,22 @@
         font-size: 1.4rem;
     }
 
-    .toast {
+    .cart-fab {
+        right: 16px;
         bottom: 16px;
+        min-height: 52px;
+        padding: 9px 12px 9px 15px;
+        font-size: 0.9rem;
+    }
+
+    .cart-fab__label {
+        max-width: 160px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .toast {
+        bottom: 88px;
         font-size: 0.86rem;
     }
 }

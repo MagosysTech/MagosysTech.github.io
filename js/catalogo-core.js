@@ -10,6 +10,7 @@ window.CatalogoCore = (() => {
     const CHECKOUT_URL = `${API_BASE}${CHECKOUT_PATH}`;
     const PLACEHOLDER = "assets/icons/product-placeholder.svg";
     const TTL = 30 * 60 * 1000;
+    const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
     let allProducts = [];
 
@@ -114,7 +115,7 @@ window.CatalogoCore = (() => {
 
         return {
             id,
-            sku: raw.sku ?? raw.codigo ?? "",
+            sku: raw.sku ?? raw.codigo ?? raw.code ?? "",
             titulo,
             categoria,
             descripcion_corta: descripcion,
@@ -266,6 +267,13 @@ window.CatalogoCore = (() => {
         return { key: "in", label: "En stock" };
     }
 
+    function getSku(item) {
+        const sku = String(item.sku || item.codigo || item.code || "").trim();
+        if (sku) return sku;
+        const id = String(item.id || "").trim();
+        return id && !UUID_PATTERN.test(id) ? id : "";
+    }
+
     function getCuotasText(item, price) {
         if (item.cuotas) return String(item.cuotas);
         const cuota3 = parsePrice(item.cuotas_3 || item.installments_3);
@@ -305,21 +313,25 @@ window.CatalogoCore = (() => {
     function buildWhatsAppUrl(item, extraText) {
         const price = getPrice(item, "CONTADO");
         const availability = getAvailability(item);
-        const sku = item.sku || item.id;
-        const stockQty = firstNumber(item.stock_qty, item.stockQty, item.cantidad, item.stock, item.stock_quantity);
+        const sku = getSku(item);
         const availabilityText = `Disponibilidad: ${availability.label}`;
-        const replacement = stockQty !== null && stockQty > 0 ? "Disponibilidad: En stock" : "Disponibilidad: A pedido";
+        const skuLine = sku ? ` (SKU:${sku})` : "";
+        const configured = String(extraText || item.whatsapp_message || "").trim();
+        const technicalPattern = /(^|\s)(stock|on[_ -]?demand|cantidad)\s*[:\-]|\bdisponibilidad\s*:|\buuid\b|id interno|codigo interno/i;
+        const lines = configured
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter((line) => line && !technicalPattern.test(line));
+        let message = lines.join("\n").trim();
 
-        let message = extraText || item.whatsapp_message ||
-            `Hola MagosysTech, quiero consultar por *${item.titulo}* (SKU:${sku}).\n` +
-            `Precio contado/transferencia: ${price.text}\n${availabilityText}`;
-
-        message = String(message).replace(/Stock:\s*0\s*\(ON_DEMAND\)/gi, replacement);
-
-        if (!/Disponibilidad:/i.test(message)) {
-            message = `${String(message).trim()}\n${availabilityText}`;
+        if (!message) {
+            message = `Hola MagosysTech, quiero consultar por *${item.titulo}*${skuLine}.\nPrecio contado/transferencia: ${price.text}`;
+        } else {
+            if (!/precio/i.test(message)) message += `\nPrecio contado/transferencia: ${price.text}`;
+            if (sku && !/sku:/i.test(message)) message += `\nSKU: ${sku}`;
         }
 
+        message = `${message}\n${availabilityText}`;
         return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
     }
 
@@ -334,7 +346,7 @@ window.CatalogoCore = (() => {
         const offer = item.oferta
             ? `<span class="product-card__offer">${escapeHtml(item.oferta)}</span>`
             : "";
-        const sku = item.sku || item.id;
+        const sku = getSku(item);
 
         return `
             <article class="product-card" data-product-id="${escapeHtml(item.id)}">
@@ -345,7 +357,7 @@ window.CatalogoCore = (() => {
                     ${offer}
                 </div>
                 <div class="product-card__body">
-                    <span class="product-card__ref">SKU: ${escapeHtml(sku)}</span>
+                    ${sku ? `<span class="product-card__ref">SKU: ${escapeHtml(sku)}</span>` : ""}
                     <h3 class="product-card__title">${escapeHtml(item.titulo)}</h3>
                     <p class="product-card__desc">${escapeHtml(item.descripcion_corta)}</p>
                     <div class="product-card__purchase">
@@ -430,6 +442,7 @@ window.CatalogoCore = (() => {
         renderStoreCard,
         filterStore,
         getCategories,
-        formatAmount
+        formatAmount,
+        getSku
     };
 })();

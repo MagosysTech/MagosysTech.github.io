@@ -3,6 +3,6 @@ window.MAGOSYS_CONFIG = {
   WHATSAPP_PHONE: "5491158471492",
   CATALOG_CACHE_KEY: "magosys_catalog_cache_v1",
   COUNTRY_ONLY: "Argentina",
-  GA4_MEASUREMENT_ID: "", // Ej: "G-XXXXXXXXXX" (pegar cuando crees la propiedad en GA4)
-  META_PIXEL_ID: ""       // Ej: "123456789012345" (pegar cuando crees el Pixel en Meta Business)
+  GA4_MEASUREMENT_ID: "G-XDHFMF29G7",
+  META_PIXEL_ID: "1683176663292153"
 };

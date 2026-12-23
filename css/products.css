@@ -645,7 +645,7 @@ body.cart-open {
 
 .toast {
     position: fixed;
-    bottom: 24px;
+    bottom: 96px;
     left: 50%;
     z-index: 3000;
     max-width: calc(100vw - 32px);

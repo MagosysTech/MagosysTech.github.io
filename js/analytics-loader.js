@@ -5,8 +5,6 @@
 
     if (!gaId && !metaId) return;
 
-    if (!gaId && !metaId) return;
-
     function loadScript(src) {
         if (document.querySelector(`script[src="${src}"]`)) return;
         const script = document.createElement("script");
@@ -23,7 +21,7 @@
 
         loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`);
         window.gtag("js", new Date());
-        window.gtag("config", gaId);
+        window.gtag("config", gaId, { send_page_view: true });
     }
 
     if (metaId) {

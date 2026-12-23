@@ -408,6 +408,111 @@ textarea:focus-visible {
     font-weight: 800;
 }
 
+.cart-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 990;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 10px 14px 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0B3B8C 0%, #1D63DC 100%);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.2;
+    box-shadow: 0 18px 40px rgba(11, 59, 140, 0.38), 0 4px 12px rgba(11, 59, 140, 0.22);
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease, visibility 180ms;
+}
+
+.cart-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 48px rgba(11, 59, 140, 0.46), 0 6px 16px rgba(11, 59, 140, 0.24);
+}
+
+.cart-fab:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.cart-fab:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+.cart-fab i {
+    font-size: 1.15rem;
+}
+
+.cart-fab__label {
+    white-space: nowrap;
+}
+
+.cart-fab__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    background: #fff;
+    color: #0B3B8C;
+    font-size: 0.72rem;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.cart-fab__qty {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: #0B3B8C;
+    color: #fff;
+    font-size: 0.7rem;
+}
+
+.cart-fab__sep {
+    opacity: 0.55;
+}
+
+.cart-fab__total {
+    font-variant-numeric: tabular-nums;
+}
+
+.cart-fab.is-pulsing {
+    animation: cartFabPulse 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes cartFabPulse {
+    0% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.08) translateY(-2px);
+    }
+    45% {
+        transform: scale(0.96) translateY(0);
+    }
+    65% {
+        transform: scale(1.04) translateY(-1px);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cart-fab.is-pulsing {
+        animation: none;
+    }
+}
+
 .menu-toggle {
     display: none;
     width: 44px;
