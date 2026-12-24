@@ -373,7 +373,7 @@ window.CatalogoCore = (() => {
                     <div class="product-card__purchase">
                         <span class="product-card__price-label">Precio contado / transferencia</span>
                         <strong class="product-card__price">${escapeHtml(price.text)}</strong>
-                        <span class="product-card__cuotas">${escapeHtml(cuotas)}</span>
+                        <span class="product-card__cuotas">Consultá planes en cuotas</span>
                     </div>
                     <div class="product-card__actions">
                         <button type="button" class="button button-primary product-card__add" data-add-product="${escapeHtml(item.id)}">
