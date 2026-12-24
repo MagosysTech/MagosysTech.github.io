@@ -505,41 +505,33 @@
 
     function addToCart(id, quantity) {
         const now = Date.now();
-        const key = String(id);
+        const key = String(id || "").trim();
+        if (!key) return;
         window.__MAGOSYS_ADD_LOCK = window.__MAGOSYS_ADD_LOCK || {};
-        if (now - (window.__MAGOSYS_ADD_LOCK[key] || 0) < 650) return;
+        if (now - (window.__MAGOSYS_ADD_LOCK[key] || 0) < 800) return;
         window.__MAGOSYS_ADD_LOCK[key] = now;
-        const product = core.getProductById(id);
-        if (!product) {
-            showToast("Ese producto ya no está disponible.");
-            return;
-        }
 
-        const qty = Math.min(99, Math.max(1, parseInt(quantity, 10) || 1));
-        const existing = cart.find((entry) => entry.id === product.id);
-        if (existing) {
-            existing.qty = Math.min(99, existing.qty + qty);
+        const product = core.getProductById(key);
+        if (!product) return;
+
+        const qtyToAdd = Math.max(1, Number(quantity) || 1);
+        const existingIndex = cart.findIndex((entry) => String(entry.id) === String(product.id));
+        if (existingIndex !== -1) {
+            cart[existingIndex].quantity = Number(cart[existingIndex].quantity || 0) + qtyToAdd;
         } else {
-            cart.push({ id: product.id, qty });
+            cart.push({
+                id: product.id,
+                sku: product.sku || "",
+                titulo: product.titulo,
+                precio_contado: product.precio_contado,
+                precio_lista: product.precio_lista,
+                imagen: product.imagen || product.photo_url || "",
+                quantity: qtyToAdd,
+            });
         }
-
         saveCart();
         renderCart();
         showToast("Agregado al carrito");
-        pulseFab();
-
-        const price = core.getPrice(product, paymentMethod);
-        trackEvent("add_to_cart", {
-            currency: "ARS",
-            value: price.numeric === null ? 0 : price.numeric * qty,
-            items: [{
-                item_id: product.id,
-                item_name: product.titulo,
-                item_variant: product.sku || core.getSku(product) || "",
-                price: price.numeric === null ? 0 : price.numeric,
-                quantity: qty
-            }]
-        });
     }
 
     function changeQuantity(id, delta) {
