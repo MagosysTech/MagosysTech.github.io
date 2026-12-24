@@ -394,3 +394,63 @@
         font-size: 0.62rem;
     }
 }
+
+
+/* === FIX FOOTER MOVIL === */
+.site-footer .footer-socials a[aria-label] {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    aspect-ratio: 1 / 1;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0 !important;
+    padding: 0 !important;
+}
+
+@media (max-width: 768px) {
+    .site-footer .footer-main {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 16px !important;
+    }
+
+    .site-footer .footer-brand {
+        position: static !important;
+        transform: none !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .site-footer .footer-main > p {
+        order: 2;
+        margin: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .site-footer .footer-socials {
+        order: 3;
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 12px 16px !important;
+        margin: 0 !important;
+    }
+
+    .site-footer .footer-links {
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+        gap: 10px 18px !important;
+        padding: 0 !important;
+        margin: 0 0 4px 0 !important;
+    }
+}
+/* === FIN FIX FOOTER MOVIL === */
+
