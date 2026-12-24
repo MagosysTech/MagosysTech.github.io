@@ -354,7 +354,7 @@ window.CatalogoCore = (() => {
 
         return `
             <article class="product-card" data-product-id="${escapeHtml(item.id)}">
-                <div class="product-card__media" data-gallery-index="0">
+                <div class="product-card__media" data-gallery-index="0" data-open-product="${escapeHtml(item.id)}" role="button" tabindex="0" title="Ver fotos y detalles">
                     <img class="product-card__image" src="${escapeHtml(image)}" alt="${escapeHtml(item.titulo)}" width="600" height="450" loading="lazy" decoding="async">
                     <span class="product-card__badge product-card__badge--${availability.key}">${escapeHtml(availability.label)}</span>
                     ${showCategory ? `<span class="product-card__category">${escapeHtml(item.categoria)}</span>` : ""}
@@ -368,12 +368,15 @@ window.CatalogoCore = (() => {
                 </div>
                 <div class="product-card__body">
                     ${sku ? `<span class="product-card__ref">SKU: ${escapeHtml(sku)}</span>` : ""}
-                    <h3 class="product-card__title">${escapeHtml(item.titulo)}</h3>
+                    <h3 class="product-card__title" data-open-product="${escapeHtml(item.id)}" role="button" tabindex="0">${escapeHtml(item.titulo)}</h3>
                     <p class="product-card__desc">${escapeHtml(item.descripcion_corta)}</p>
                     <div class="product-card__purchase">
                         <span class="product-card__price-label">Precio contado / transferencia</span>
                         <strong class="product-card__price">${escapeHtml(price.text)}</strong>
                         <span class="product-card__cuotas">Consultá planes en cuotas</span>
+                        <button type="button" class="product-card__detail-link" data-open-product="${escapeHtml(item.id)}">
+                            <i class="fas fa-images" aria-hidden="true"></i> Ver fotos y detalles
+                        </button>
                     </div>
                     <div class="product-card__actions">
                         <button type="button" class="button button-primary product-card__add" data-add-product="${escapeHtml(item.id)}">

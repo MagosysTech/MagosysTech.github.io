@@ -1052,6 +1052,202 @@
     }
 
     
+
+    /* ================= VISTA RÁPIDA DE PRODUCTO (ESTILO MERCADO LIBRE) ================= */
+    function ensureProductModal() {
+        let modal = $("#productQuickModal");
+        if (modal) return modal;
+
+        modal = document.createElement("div");
+        modal.id = "productQuickModal";
+        modal.className = "pqv-backdrop";
+        modal.setAttribute("hidden", "");
+        modal.innerHTML = `
+            <div class="pqv-dialog" role="dialog" aria-modal="true" aria-labelledby="pqvTitle">
+                <button type="button" class="pqv-close" id="pqvClose" aria-label="Cerrar detalle">&times;</button>
+                <div class="pqv-grid">
+                    <div class="pqv-gallery">
+                        <div class="pqv-thumbs" id="pqvThumbs"></div>
+                        <div class="pqv-stage">
+                            <img id="pqvMainImg" src="" alt="" />
+                        </div>
+                    </div>
+                    <div class="pqv-info">
+                        <div class="pqv-meta-top">
+                            <span class="pqv-badge" id="pqvBadge"></span>
+                            <span class="pqv-sku" id="pqvSku"></span>
+                        </div>
+                        <h2 class="pqv-title" id="pqvTitle"></h2>
+                        <div class="pqv-price-box">
+                            <span class="pqv-price-label">Precio contado / transferencia</span>
+                            <div class="pqv-price" id="pqvPrice"></div>
+                            <span class="pqv-cuotas">Consultá planes en cuotas por WhatsApp</span>
+                        </div>
+                        <div class="pqv-specs">
+                            <h4>Lo que tenés que saber de este producto</h4>
+                            <p class="pqv-desc" id="pqvDesc"></p>
+                            <ul class="pqv-bullets" id="pqvBullets"></ul>
+                        </div>
+                    </div>
+                    <div class="pqv-buybox">
+                        <div class="pqv-ship-row">
+                            <i class="fas fa-truck" aria-hidden="true"></i>
+                            <div>
+                                <strong>Envíos a todo el país</strong>
+                                <span>Calculá el costo ingresando tu Código Postal en el carrito</span>
+                            </div>
+                        </div>
+                        <div class="pqv-ship-row">
+                            <i class="fas fa-store" aria-hidden="true"></i>
+                            <div>
+                                <strong>Retiro gratis en local</strong>
+                                <span>Coordinamos día y horario al confirmar</span>
+                            </div>
+                        </div>
+                        <div class="pqv-qty-row">
+                            <label for="pqvQtyVal">Cantidad:</label>
+                            <div class="pqv-qty-ctrl">
+                                <button type="button" id="pqvQtyMinus" aria-label="Restar unidad">-</button>
+                                <span id="pqvQtyVal">1</span>
+                                <button type="button" id="pqvQtyPlus" aria-label="Sumar unidad">+</button>
+                            </div>
+                        </div>
+                        <div class="pqv-cta-stack">
+                            <button type="button" class="button button-primary pqv-btn-full" id="pqvBuyNow">
+                                Comprar ahora
+                            </button>
+                            <button type="button" class="button pqv-btn-secondary pqv-btn-full" id="pqvAddCart">
+                                <i class="fas fa-cart-plus" aria-hidden="true"></i> Agregar al carrito
+                            </button>
+                            <a class="button button-whatsapp pqv-btn-full" id="pqvWaBtn" href="#" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar por WhatsApp
+                            </a>
+                        </div>
+                        <div class="pqv-guarantees">
+                            <span><i class="fas fa-shield-alt" aria-hidden="true"></i> Compra protegida y garantía real</span>
+                            <span><i class="fas fa-headset" aria-hidden="true"></i> Asesoramiento técnico directo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        const closeModal = () => {
+            modal.classList.remove("is-open");
+            setTimeout(() => modal.setAttribute("hidden", ""), 160);
+            document.body.style.overflow = "";
+        };
+
+        $("#pqvClose").addEventListener("click", closeModal);
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !modal.hasAttribute("hidden")) closeModal();
+        });
+
+        let currentProductId = null;
+        let currentQty = 1;
+
+        $("#pqvQtyMinus").addEventListener("click", () => {
+            currentQty = Math.max(1, currentQty - 1);
+            $("#pqvQtyVal").textContent = String(currentQty);
+        });
+        $("#pqvQtyPlus").addEventListener("click", () => {
+            currentQty = Math.min(20, currentQty + 1);
+            $("#pqvQtyVal").textContent = String(currentQty);
+        });
+
+        $("#pqvAddCart").addEventListener("click", () => {
+            if (!currentProductId) return;
+            for (let i = 0; i < currentQty; i += 1) {
+                addToCart(currentProductId);
+            }
+            closeModal();
+        });
+
+        $("#pqvBuyNow").addEventListener("click", () => {
+            if (!currentProductId) return;
+            for (let i = 0; i < currentQty; i += 1) {
+                addToCart(currentProductId);
+            }
+            closeModal();
+            openCart();
+        });
+
+        modal._openProduct = (productId) => {
+            const product = core.getProductById(productId);
+            if (!product) return;
+
+            currentProductId = String(product.id);
+            currentQty = 1;
+            $("#pqvQtyVal").textContent = "1";
+
+            const price = core.getPrice(product, "CONTADO");
+            const availability = core.getAvailability(product);
+            const sku = core.getSku(product);
+            const photos = (Array.isArray(product.photo_urls) && product.photo_urls.length > 0)
+                ? product.photo_urls.slice(0, 4)
+                : [core.getImageSrc(product)];
+
+            const badgeEl = $("#pqvBadge");
+            badgeEl.textContent = availability.label;
+            badgeEl.className = `pqv-badge pqv-badge--${availability.key}`;
+
+            $("#pqvSku").textContent = sku ? `SKU: ${sku}` : "";
+            $("#pqvTitle").textContent = product.titulo || "Producto";
+            $("#pqvPrice").textContent = price.text;
+            $("#pqvDesc").textContent = product.descripcion || product.descripcion_corta || "Equipo verificado y listo para usar.";
+
+            const bullets = [];
+            if (product.categoria) bullets.push(`Categoría: ${product.categoria}`);
+            if (product.marca) bullets.push(`Marca / Modelo: ${product.marca}`);
+            bullets.push("Entrega inmediata o envío coordinado a todo el país");
+            bullets.push("Garantía y soporte técnico directo de MagosysTech");
+            $("#pqvBullets").innerHTML = bullets.map((b) => `<li>${core.escapeHtml(b)}</li>`).join("");
+
+            $("#pqvWaBtn").href = core.buildWhatsAppUrl(product);
+
+            const mainImg = $("#pqvMainImg");
+            mainImg.src = photos[0];
+            mainImg.alt = product.titulo || "Producto";
+
+            const thumbsEl = $("#pqvThumbs");
+            thumbsEl.innerHTML = photos.map((src, idx) => `
+                <button type="button" class="pqv-thumb ${idx === 0 ? "is-active" : ""}" data-src="${core.escapeHtml(src)}" aria-label="Ver foto ${idx + 1}">
+                    <img src="${core.escapeHtml(src)}" alt="Miniatura ${idx + 1}" />
+                </button>
+            `).join("");
+
+            thumbsEl.querySelectorAll(".pqv-thumb").forEach((btn) => {
+                const activate = () => {
+                    thumbsEl.querySelectorAll(".pqv-thumb").forEach((b) => b.classList.remove("is-active"));
+                    btn.classList.add("is-active");
+                    mainImg.src = btn.getAttribute("data-src") || photos[0];
+                };
+                btn.addEventListener("mouseenter", activate);
+                btn.addEventListener("click", activate);
+            });
+
+            modal.removeAttribute("hidden");
+            requestAnimationFrame(() => modal.classList.add("is-open"));
+            document.body.style.overflow = "hidden";
+        };
+
+        return modal;
+    }
+
+    document.addEventListener("click", (event) => {
+        if (event.target.closest(".product-gallery-dot")) return;
+        const trigger = event.target.closest("[data-open-product]");
+        if (!trigger) return;
+        const pid = trigger.getAttribute("data-open-product");
+        if (!pid) return;
+        const modal = ensureProductModal();
+        modal._openProduct(pid);
+    });
+
     function init() {
         initMenu();
         initSearch();
