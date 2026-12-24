@@ -34,6 +34,8 @@
     
     function loadCart() {
         try { localStorage.removeItem(CART_KEY); } catch (_) {}
+        try { sessionStorage.removeItem(CART_KEY); } catch (_) {}
+        return [];
         try {
             const raw = sessionStorage.getItem(CART_KEY);
             if (!raw) return [];
@@ -558,6 +560,7 @@
 
     
     function openCart() {
+        renderCart();
         const drawer = $("#cartDrawer");
         const overlay = $("#cartOverlay");
         if (!drawer) return;
@@ -1161,17 +1164,13 @@
 
         $("#pqvAddCart").addEventListener("click", () => {
             if (!currentProductId) return;
-            for (let i = 0; i < currentQty; i += 1) {
-                addToCart(currentProductId);
-            }
+            addToCart(currentProductId, currentQty);
             closeModal();
         });
 
         $("#pqvBuyNow").addEventListener("click", () => {
             if (!currentProductId) return;
-            for (let i = 0; i < currentQty; i += 1) {
-                addToCart(currentProductId);
-            }
+            addToCart(currentProductId, currentQty);
             closeModal();
             openCart();
         });
