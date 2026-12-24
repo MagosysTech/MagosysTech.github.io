@@ -15,7 +15,7 @@
         "id": "c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d",
         "sku": "TVB001",
         "title": "TVBOX",
-        "description": "TVBOX CONFIGURADO CON APPS DE PELICULAS",
+        "description": "TVBOX CONFIGURADO CON APPS DE PELICULAS Y SERIES",
         "condition": "NUEVO",
         "photo_url": "img/products/TVB001.jpg",
         "photo_urls": [
@@ -28,7 +28,7 @@
         "installments_6": 13166.67,
         "stock_quantity": 0,
         "availability": "ON_DEMAND",
-        "whatsapp_message": "*TVBOX*\nSKU: TVB001\nContado / Transferencia: $ 60.000\nLink 1 pago: $ 60.000\n3x $ 23.500 c/u (Total $ 70.500)\n6x $ 13.166,67 c/u (Total $ 79.000)\nStock: 0 (ON_DEMAND)\nTVBOX CONFIGURADO CON APPS DE PELICULAS"
+        "whatsapp_message": "*TVBOX*\nSKU: TVB001\nContado / Transferencia: $ 60.000\nLink 1 pago: $ 60.000\n3x $ 23.500 c/u (Total $ 70.500)\n6x $ 13.166,67 c/u (Total $ 79.000)\nStock: 0 (ON_DEMAND)\nTVBOX CONFIGURADO CON APPS DE PELICULAS Y SERIES"
       }
     ]
   },
