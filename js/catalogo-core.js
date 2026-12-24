@@ -121,6 +121,7 @@ window.CatalogoCore = (() => {
             descripcion_corta: descripcion,
             especificaciones,
             imagen_url: raw.imagen_url || raw.photo_url || raw.image || raw.image_url || "",
+            photo_urls: Array.isArray(raw.photo_urls) && raw.photo_urls.length ? raw.photo_urls : ((raw.imagen_url || raw.photo_url) ? [raw.imagen_url || raw.photo_url] : []),
             imagenBase64: raw.imagenBase64 || "",
             imagenMimeType: raw.imagenMimeType || "image/jpeg",
             precio: precioContado,
