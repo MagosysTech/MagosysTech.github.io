@@ -997,3 +997,5 @@ body.cart-open {
         padding: 16px;
     }
 }
+
+body.pqv-lock-scroll { overflow: hidden; }

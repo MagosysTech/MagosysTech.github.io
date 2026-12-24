@@ -1139,7 +1139,7 @@
         const closeModal = () => {
             modal.classList.remove("is-open");
             setTimeout(() => modal.setAttribute("hidden", ""), 160);
-            document.body.style.overflow = "";
+            document.body.classList.remove("pqv-lock-scroll");
         };
 
         $("#pqvClose").addEventListener("click", closeModal);
@@ -1231,7 +1231,7 @@
 
             modal.removeAttribute("hidden");
             requestAnimationFrame(() => modal.classList.add("is-open"));
-            document.body.style.overflow = "hidden";
+            document.body.classList.add("pqv-lock-scroll");
         };
 
         return modal;
