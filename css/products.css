@@ -999,3 +999,17 @@ body.cart-open {
 }
 
 body.pqv-lock-scroll { overflow: hidden; }
+
+
+/* Ocultar honeypot antispam sin inline-style (compatible con CSP) */
+.hp-honeypot-wrap,
+#checkoutWebsite,
+label[for="checkoutWebsite"] {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
