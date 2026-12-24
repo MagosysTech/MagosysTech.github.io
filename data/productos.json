@@ -19,7 +19,8 @@
         "condition": "NUEVO",
         "photo_url": "img/products/TVB001.jpg",
         "photo_urls": [
-          "img/products/TVB001.jpg"
+          "img/products/TVB001.jpg",
+          "img/products/TVB001_2.jpeg"
         ],
         "cash_price": 60000.0,
         "link_price": 60000.0,
