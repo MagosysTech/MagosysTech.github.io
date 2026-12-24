@@ -493,6 +493,7 @@
     }
 
     function pruneCart() {
+        cart = cart.map((e) => ({ id: e.id, qty: Math.max(1, Number(e.qty ?? e.quantity) || 1) }));
         if (!products.length) return;
         const valid = new Set(products.map((product) => product.id));
         const before = cart.length;
@@ -515,18 +516,15 @@
         if (!product) return;
 
         const qtyToAdd = Math.max(1, Number(quantity) || 1);
-        const existingIndex = cart.findIndex((entry) => String(entry.id) === String(product.id));
-        if (existingIndex !== -1) {
-            cart[existingIndex].quantity = Number(cart[existingIndex].quantity || 0) + qtyToAdd;
+        const existing = cart.find((entry) => String(entry.id) === String(product.id));
+        if (existing) {
+            const currentQty = Number(existing.qty ?? existing.quantity) || 0;
+            existing.qty = Math.min(99, currentQty + qtyToAdd);
+            delete existing.quantity;
         } else {
             cart.push({
                 id: product.id,
-                sku: product.sku || "",
-                titulo: product.titulo,
-                precio_contado: product.precio_contado,
-                precio_lista: product.precio_lista,
-                imagen: product.imagen || product.photo_url || "",
-                quantity: qtyToAdd,
+                qty: qtyToAdd,
             });
         }
         saveCart();
@@ -1136,6 +1134,7 @@
     const handleShippingFieldUpdate = (ev) => {
         if (!ev.target) return;
         if (ev.target.hasAttribute("data-postal-code")) {
+            ev.target.value = String(ev.target.value || "").toUpperCase();
             syncProvinceWithPostalCode(true);
             renderCart();
         } else if (ev.target.name === "fulfillment" || ev.target.hasAttribute("data-province")) {
