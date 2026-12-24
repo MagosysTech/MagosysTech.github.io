@@ -1018,19 +1018,26 @@ label[for="checkoutWebsite"] {
 /* === VISTA RÁPIDA PRODUCTO === */
 .pqv-dialog {
     position: relative;
-    width: min(1160px, 95vw) !important;
+    width: min(1140px, 94vw) !important;
+    max-width: 94vw !important;
     max-height: 92vh;
     overflow-y: auto;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
     background: #ffffff;
     border-radius: 18px;
-    padding: 32px 34px 30px !important;
+    padding: 36px 28px 28px !important;
     box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+}
+
+.pqv-dialog * {
+    box-sizing: border-box;
 }
 
 .pqv-close {
     position: absolute;
-    top: 12px;
-    right: 14px;
+    top: 10px;
+    right: 12px;
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -1040,7 +1047,7 @@ label[for="checkoutWebsite"] {
     font-size: 22px;
     line-height: 1;
     cursor: pointer;
-    z-index: 10;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1053,14 +1060,21 @@ label[for="checkoutWebsite"] {
 
 .pqv-grid {
     display: grid !important;
-    grid-template-columns: minmax(380px, 1.45fr) minmax(270px, 1fr) minmax(270px, 0.95fr) !important;
-    gap: 28px !important;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.9fr) !important;
+    gap: 24px !important;
     align-items: start;
+    width: 100%;
+}
+
+.pqv-gallery,
+.pqv-info,
+.pqv-buybox {
+    min-width: 0;
 }
 
 .pqv-gallery {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     align-items: flex-start;
 }
 
@@ -1072,15 +1086,15 @@ label[for="checkoutWebsite"] {
 }
 
 .pqv-thumb {
-    width: 64px !important;
-    height: 64px !important;
+    width: 60px !important;
+    height: 60px !important;
     padding: 3px;
     border-radius: 10px;
     border: 2px solid #e2e8f0;
     background: #f8fafc;
     cursor: pointer;
     overflow: hidden;
-    transition: border-color 0.15s, transform 0.15s;
+    transition: border-color 0.15s;
 }
 .pqv-thumb:hover,
 .pqv-thumb.is-active {
@@ -1097,6 +1111,7 @@ label[for="checkoutWebsite"] {
 
 .pqv-stage-wrap {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -1105,7 +1120,7 @@ label[for="checkoutWebsite"] {
 .pqv-stage {
     position: relative;
     width: 100%;
-    height: 470px !important;
+    height: 430px !important;
     background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
     border: 1px solid #e2e8f0;
     border-radius: 14px;
@@ -1122,25 +1137,28 @@ label[for="checkoutWebsite"] {
     object-fit: contain;
     padding: 12px;
     transition: transform 0.14s ease-out;
-    will-change: transform, transform-origin;
     user-select: none;
 }
 
-.pqv-stage.is-zooming {
-    cursor: zoom-out;
-}
-.pqv-stage.is-zooming img {
-    transform: scale(2.15);
-    padding: 0;
+/* Lupa activa únicamente en pantallas con mouse real (nunca en táctil) */
+@media (hover: hover) and (pointer: fine) {
+    .pqv-stage.is-zooming {
+        cursor: zoom-out;
+    }
+    .pqv-stage.is-zooming img {
+        transform: scale(2.1);
+        padding: 0;
+    }
 }
 
 .pqv-zoom-hint {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     font-size: 12px;
     color: #64748b;
-    padding: 0 4px;
+    padding: 0 2px;
 }
 .pqv-expand-btn {
     border: none;
@@ -1152,8 +1170,9 @@ label[for="checkoutWebsite"] {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 2px 6px;
+    padding: 4px 8px;
     border-radius: 6px;
+    white-space: nowrap;
 }
 .pqv-expand-btn:hover {
     background: #eff6ff;
@@ -1164,55 +1183,48 @@ label[for="checkoutWebsite"] {
     position: fixed;
     inset: 0;
     z-index: 10050;
-    background: rgba(15, 23, 42, 0.92);
+    background: rgba(15, 23, 42, 0.94);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 20px;
 }
 .pqv-lightbox[hidden] {
     display: none !important;
 }
 .pqv-lightbox img {
-    max-width: 90vw;
-    max-height: 86vh;
+    max-width: 92vw;
+    max-height: 84vh;
     object-fit: contain;
     border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     background: #0f172a;
 }
 .pqv-lb-close,
 .pqv-lb-prev,
 .pqv-lb-next {
     position: fixed;
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(30, 41, 59, 0.85);
+    background: rgba(30, 41, 59, 0.88);
     color: #ffffff;
     font-size: 24px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.15s;
 }
-.pqv-lb-close:hover,
-.pqv-lb-prev:hover,
-.pqv-lb-next:hover {
-    background: #1d4ed8;
-}
-.pqv-lb-close { top: 20px; right: 24px; }
-.pqv-lb-prev { left: 24px; top: 50%; transform: translateY(-50%); }
-.pqv-lb-next { right: 24px; top: 50%; transform: translateY(-50%); }
+.pqv-lb-close { top: 16px; right: 18px; }
+.pqv-lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.pqv-lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
 .pqv-lb-counter {
     position: fixed;
-    bottom: 20px;
+    bottom: 18px;
     left: 50%;
     transform: translateX(-50%);
     color: #e2e8f0;
-    background: rgba(15, 23, 42, 0.75);
+    background: rgba(15, 23, 42, 0.8);
     padding: 6px 14px;
     border-radius: 999px;
     font-size: 13px;
@@ -1220,17 +1232,28 @@ label[for="checkoutWebsite"] {
 }
 
 @media (max-width: 960px) {
+    .pqv-dialog {
+        width: 96vw !important;
+        max-width: 96vw !important;
+        padding: 44px 18px 24px !important;
+        border-radius: 16px;
+    }
     .pqv-grid {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 18px !important;
     }
     .pqv-gallery {
         flex-direction: column-reverse;
     }
     .pqv-thumbs {
         flex-direction: row;
+        flex-wrap: wrap;
     }
     .pqv-stage {
-        height: 360px !important;
+        height: 320px !important;
+    }
+    .pqv-hint-desktop {
+        display: none;
     }
 }
 /* === FIN VISTA RÁPIDA === */

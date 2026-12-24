@@ -1076,7 +1076,7 @@
                                 <img id="pqvMainImg" src="" alt="" />
                             </div>
                             <div class="pqv-zoom-hint">
-                                <span><i class="fas fa-search-plus" aria-hidden="true"></i> Pasá el cursor para lupa</span>
+                                <span class="pqv-hint-desktop"><i class="fas fa-search-plus" aria-hidden="true"></i> Pasá el cursor para lupa</span>
                                 <button type="button" class="pqv-expand-btn" id="pqvExpandBtn">
                                     <i class="fas fa-expand" aria-hidden="true"></i> Ampliar foto
                                 </button>
@@ -1243,9 +1243,17 @@
                 btn.addEventListener("click", () => setActivePhoto(idx));
             });
 
+            const resetZoom = () => {
+                if (stageEl) stageEl.classList.remove("is-zooming");
+                mainImg.style.removeProperty("transform-origin");
+            };
+            resetZoom();
+
             if (stageEl && !stageEl.dataset.zoomBound) {
                 stageEl.dataset.zoomBound = "1";
-                stageEl.addEventListener("mousemove", (ev) => {
+                const supportsHoverMouse = () => window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+                stageEl.addEventListener("pointermove", (ev) => {
+                    if (ev.pointerType !== "mouse" || !supportsHoverMouse()) return;
                     const rect = stageEl.getBoundingClientRect();
                     if (!rect.width || !rect.height) return;
                     const xPct = Math.max(0, Math.min(100, ((ev.clientX - rect.left) / rect.width) * 100));
@@ -1253,10 +1261,7 @@
                     stageEl.classList.add("is-zooming");
                     mainImg.style.setProperty("transform-origin", `${xPct.toFixed(1)}% ${yPct.toFixed(1)}%`);
                 });
-                stageEl.addEventListener("mouseleave", () => {
-                    stageEl.classList.remove("is-zooming");
-                    mainImg.style.removeProperty("transform-origin");
-                });
+                stageEl.addEventListener("pointerleave", resetZoom);
             }
 
             const openLightbox = () => {
