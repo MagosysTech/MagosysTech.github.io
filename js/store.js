@@ -1071,8 +1071,16 @@
                 <div class="pqv-grid">
                     <div class="pqv-gallery">
                         <div class="pqv-thumbs" id="pqvThumbs"></div>
-                        <div class="pqv-stage">
-                            <img id="pqvMainImg" src="" alt="" />
+                        <div class="pqv-stage-wrap">
+                            <div class="pqv-stage" id="pqvStage" title="Pasá el cursor para hacer zoom o hacé clic para ampliar">
+                                <img id="pqvMainImg" src="" alt="" />
+                            </div>
+                            <div class="pqv-zoom-hint">
+                                <span><i class="fas fa-search-plus" aria-hidden="true"></i> Pasá el cursor para lupa</span>
+                                <button type="button" class="pqv-expand-btn" id="pqvExpandBtn">
+                                    <i class="fas fa-expand" aria-hidden="true"></i> Ampliar foto
+                                </button>
+                            </div>
                         </div>
                     </div>
                     <div class="pqv-info">
@@ -1219,15 +1227,81 @@
                 </button>
             `).join("");
 
-            thumbsEl.querySelectorAll(".pqv-thumb").forEach((btn) => {
-                const activate = () => {
-                    thumbsEl.querySelectorAll(".pqv-thumb").forEach((b) => b.classList.remove("is-active"));
-                    btn.classList.add("is-active");
-                    mainImg.src = btn.getAttribute("data-src") || photos[0];
-                };
-                btn.addEventListener("mouseenter", activate);
-                btn.addEventListener("click", activate);
+            let activeIdx = 0;
+            const stageEl = $("#pqvStage");
+
+            const setActivePhoto = (idx) => {
+                activeIdx = (idx + photos.length) % photos.length;
+                thumbsEl.querySelectorAll(".pqv-thumb").forEach((b, i) => {
+                    b.classList.toggle("is-active", i === activeIdx);
+                });
+                mainImg.src = photos[activeIdx] || photos[0];
+            };
+
+            thumbsEl.querySelectorAll(".pqv-thumb").forEach((btn, idx) => {
+                btn.addEventListener("mouseenter", () => setActivePhoto(idx));
+                btn.addEventListener("click", () => setActivePhoto(idx));
             });
+
+            if (stageEl && !stageEl.dataset.zoomBound) {
+                stageEl.dataset.zoomBound = "1";
+                stageEl.addEventListener("mousemove", (ev) => {
+                    const rect = stageEl.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const xPct = Math.max(0, Math.min(100, ((ev.clientX - rect.left) / rect.width) * 100));
+                    const yPct = Math.max(0, Math.min(100, ((ev.clientY - rect.top) / rect.height) * 100));
+                    stageEl.classList.add("is-zooming");
+                    mainImg.style.setProperty("transform-origin", `${xPct.toFixed(1)}% ${yPct.toFixed(1)}%`);
+                });
+                stageEl.addEventListener("mouseleave", () => {
+                    stageEl.classList.remove("is-zooming");
+                    mainImg.style.removeProperty("transform-origin");
+                });
+            }
+
+            const openLightbox = () => {
+                let lb = $("#pqvLightbox");
+                if (!lb) {
+                    lb = document.createElement("div");
+                    lb.id = "pqvLightbox";
+                    lb.className = "pqv-lightbox";
+                    lb.innerHTML = `
+                        <button type="button" class="pqv-lb-close" id="pqvLbClose" aria-label="Cerrar vista ampliada">&times;</button>
+                        <button type="button" class="pqv-lb-prev" id="pqvLbPrev" aria-label="Foto anterior">&#8249;</button>
+                        <img id="pqvLbImg" src="" alt="Vista ampliada" />
+                        <button type="button" class="pqv-lb-next" id="pqvLbNext" aria-label="Foto siguiente">&#8250;</button>
+                        <div class="pqv-lb-counter" id="pqvLbCounter"></div>
+                    `;
+                    document.body.appendChild(lb);
+                    lb.querySelector("#pqvLbClose").addEventListener("click", () => lb.setAttribute("hidden", ""));
+                    lb.addEventListener("click", (e) => {
+                        if (e.target === lb) lb.setAttribute("hidden", "");
+                    });
+                }
+                const list = Array.isArray(modal._currentPhotos) && modal._currentPhotos.length ? modal._currentPhotos : [mainImg.src];
+                let lbIdx = Number(modal._currentIdx) || 0;
+                const renderLb = () => {
+                    lbIdx = (lbIdx + list.length) % list.length;
+                    $("#pqvLbImg").src = list[lbIdx];
+                    $("#pqvLbCounter").textContent = `${lbIdx + 1} / ${list.length}`;
+                    $("#pqvLbPrev").hidden = list.length <= 1;
+                    $("#pqvLbNext").hidden = list.length <= 1;
+                };
+                $("#pqvLbPrev").onclick = () => { lbIdx -= 1; renderLb(); };
+                $("#pqvLbNext").onclick = () => { lbIdx += 1; renderLb(); };
+                renderLb();
+                lb.removeAttribute("hidden");
+            };
+
+            modal._currentPhotos = photos;
+            Object.defineProperty(modal, "_currentIdx", {
+                configurable: true,
+                get: () => activeIdx,
+            });
+
+            if (stageEl) stageEl.onclick = openLightbox;
+            const expandBtn = $("#pqvExpandBtn");
+            if (expandBtn) expandBtn.onclick = openLightbox;
 
             modal.removeAttribute("hidden");
             requestAnimationFrame(() => modal.classList.add("is-open"));
