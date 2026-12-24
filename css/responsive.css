@@ -117,3 +117,104 @@
         width: 100%;
     }
 }
+
+/* Grilla móvil compacta en 2 columnas (MagosysTech Catalogo Mobile Grid) */
+@media (max-width: 640px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+    .product-card {
+        border-radius: 14px !important;
+    }
+    .product-card__media {
+        aspect-ratio: 1 / 1 !important;
+        padding: 8px !important;
+    }
+    .product-card__badge {
+        top: 6px !important;
+        left: 6px !important;
+        padding: 3px 7px !important;
+        font-size: 0.6rem !important;
+    }
+    .product-card__category {
+        display: none !important;
+    }
+    .product-card__body {
+        padding: 10px !important;
+        gap: 4px !important;
+    }
+    .product-card__ref {
+        font-size: 0.64rem !important;
+    }
+    .product-card__title {
+        font-size: 0.88rem !important;
+        line-height: 1.25 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .product-card__desc {
+        font-size: 0.72rem !important;
+        line-height: 1.3 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .product-card__purchase {
+        padding-top: 6px !important;
+        margin-top: 4px !important;
+    }
+    .product-card__price-label {
+        font-size: 0.58rem !important;
+    }
+    .product-card__price {
+        font-size: 1.12rem !important;
+    }
+    .product-card__cuotas {
+        font-size: 0.68rem !important;
+    }
+    .product-card__actions {
+        gap: 6px !important;
+        margin-top: 6px !important;
+    }
+    .product-card__actions .button {
+        padding: 7px 8px !important;
+        font-size: 0.74rem !important;
+        min-height: 34px !important;
+        border-radius: 9px !important;
+    }
+    .product-card__note {
+        display: none !important;
+    }
+}
+
+.product-gallery-dots {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 5px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+}
+.product-gallery-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 150ms ease;
+}
+.product-gallery-dot.is-active {
+    width: 16px;
+    background: #ffffff;
+}

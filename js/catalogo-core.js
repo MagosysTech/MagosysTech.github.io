@@ -183,10 +183,14 @@ window.CatalogoCore = (() => {
         }
 
         try {
-            const response = await fetch("./data/productos.json", { headers: { Accept: "application/json" } });
+            const response = await fetch("./data/productos.json", { cache: "no-store", headers: { Accept: "application/json" } });
             if (!response.ok) throw new Error(`Error al cargar el catálogo (HTTP ${response.status})`);
             const data = await response.json();
-            allProducts = normalizeProducts(data);
+            const payload = data && !Array.isArray(data) ? (data.data || data) : data;
+            const list = Array.isArray(payload)
+                ? payload
+                : (payload.items || payload.productos || payload.data || []);
+            allProducts = normalizeProducts(list);
             return allProducts;
         } catch (error) {
             console.error("No se pudo cargar el catálogo local:", error);
@@ -350,11 +354,17 @@ window.CatalogoCore = (() => {
 
         return `
             <article class="product-card" data-product-id="${escapeHtml(item.id)}">
-                <div class="product-card__media">
+                <div class="product-card__media" data-gallery-index="0">
                     <img class="product-card__image" src="${escapeHtml(image)}" alt="${escapeHtml(item.titulo)}" width="600" height="450" loading="lazy" decoding="async">
                     <span class="product-card__badge product-card__badge--${availability.key}">${escapeHtml(availability.label)}</span>
                     ${showCategory ? `<span class="product-card__category">${escapeHtml(item.categoria)}</span>` : ""}
                     ${offer}
+                    ${Array.isArray(item.photo_urls) && item.photo_urls.length > 1 ? `
+                    <div class="product-gallery-dots" aria-label="Galería de fotos">
+                        ${item.photo_urls.slice(0, 4).map((purl, pIdx) => `
+                            <button type="button" class="product-gallery-dot ${pIdx === 0 ? "is-active" : ""}" data-photo-src="${escapeHtml(purl)}" data-photo-idx="${pIdx}" aria-label="Ver foto ${pIdx + 1}"></button>
+                        `).join("")}
+                    </div>` : ""}
                 </div>
                 <div class="product-card__body">
                     ${sku ? `<span class="product-card__ref">SKU: ${escapeHtml(sku)}</span>` : ""}
