@@ -67,6 +67,7 @@
                 const cashPrice = core.getPrice(product, "CONTADO");
                 const cuotas = cuantasFor(paymentMethod);
                 return {
+            website: (($("#checkoutWebsite") || {}).value || "").trim(),
                     product,
                     qty: entry.qty,
                     cashTotal: cashPrice.numeric === null ? null : cashPrice.numeric * entry.qty,
@@ -232,6 +233,13 @@
         const fab = $("#cartFab");
         if (!fab) return;
 
+        const COOLDOWN_KEY = "magosys_checkout_cooldown_until";
+        const coolUntil = Number(sessionStorage.getItem(COOLDOWN_KEY) || 0);
+        if (Date.now() < coolUntil) {
+            const secs = Math.ceil((coolUntil - Date.now()) / 1000);
+            showStatus(`Ya registraste un pedido recién. Esperá ${secs}s o escribinos por WhatsApp.`, "error");
+            return;
+        }
         const totals = cartTotals();
         const label = $(".cart-fab__label", fab);
         const badge = $(".cart-fab__badge", fab);
@@ -828,14 +836,16 @@
                 const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 
                 if (result.ok) {
+                    try { sessionStorage.setItem("magosys_checkout_cooldown_until", String(Date.now() + 60000)); } catch (_) {}
                     cart = [];
                     saveCart();
                     renderCart();
                     showStatus("¡Gracias por tu compra! Pedido registrado.", "success");
                     showThankYouModal(officialCode, url);
                 } else {
-                    showStatus("No pudimos confirmar el pedido en el sistema. Abriendo WhatsApp con el detalle.", "error");
-                    openWhatsApp(url);
+                    const serverMsg = (result.payload && result.payload.detail) || "No pudimos confirmar el pedido en el sistema. Abriendo WhatsApp con el detalle.";
+                    showStatus(serverMsg, "error");
+                    if (!result.payload || !result.payload.detail) openWhatsApp(url);
                 }
 
                 setSubmitting(false);
