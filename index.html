@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="css/main.css?v=6">
     <link rel="stylesheet" href="css/products.css">
     <link rel="stylesheet" href="css/catalogo.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/responsive.css?v=4">
     <link rel="stylesheet" href="css/analytics.css">
 </head>
 <body data-page="index">
@@ -68,74 +68,87 @@
     </header>
 
     <main>
-        <section class="hero store-hero" id="inicio">
-            <div class="container hero-layout">
-                <div class="hero-copy">
-                    <p class="eyebrow"><span class="eyebrow-dot"></span> Tienda online · Buenos Aires</p>
-                    <h1>Comprá tecnología con <span>atención directa.</span></h1>
-                    <p class="hero-description">Equipos, accesorios y soluciones de tecnología con precio contado, cuotas 3x/6x y soporte real.</p>
-                    <div class="hero-actions">
-                        <a class="button button-primary button-lg" href="#catalogo">
-                            Explorar catálogo <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                        </a>
-                        <a class="button button-outline button-lg" href="#servicios">
-                            Servicio Técnico
-                        </a>
-                    </div>
-                    <ul class="hero-benefits">
-                        <li>
-                            <span class="benefit-icon"><i class="fas fa-truck" aria-hidden="true"></i></span>
-                            <span><strong>Envíos / retiro</strong><small>En Buenos Aires</small></span>
-                        </li>
-                        <li>
-                            <span class="benefit-icon"><i class="fas fa-credit-card" aria-hidden="true"></i></span>
-                            <span><strong>Contado y cuotas</strong><small>3x y 6x</small></span>
-                        </li>
-                        <li>
-                            <span class="benefit-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
-                            <span><strong>Garantía y soporte</strong><small>Directo y real</small></span>
-                        </li>
-                    </ul>
-                </div>
+        <!-- Barra rápida de categorías estilo Marketplace -->
+        <div class="ml-catbar-wrap">
+            <div class="container ml-catbar" role="navigation" aria-label="Categorías de productos">
+                <button type="button" class="ml-cat-pill active" data-cat-filter="all" aria-pressed="true">
+                    <i class="fas fa-th-large" aria-hidden="true"></i> Todo el catálogo
+                </button>
+                <button type="button" class="ml-cat-pill" data-cat-filter="EQUIPO" aria-pressed="false">
+                    <i class="fas fa-tv" aria-hidden="true"></i> Equipos y TV Box
+                </button>
+                <button type="button" class="ml-cat-pill" data-cat-filter="ACCESORIO" aria-pressed="false">
+                    <i class="fas fa-headphones" aria-hidden="true"></i> Accesorios
+                </button>
+                <a class="ml-cat-pill ml-cat-pill--link" href="#servicios">
+                    <i class="fas fa-tools" aria-hidden="true"></i> Servicio Técnico
+                </a>
+                <a class="ml-cat-pill ml-cat-pill--wa" href="https://wa.me/5491158471492?text=Hola%20MagosysTech%2C%20quiero%20consultar%20por%20un%20producto." target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Atención directa
+                </a>
+            </div>
+        </div>
 
-                <div class="hero-art" role="img" aria-label="Identidad visual de MagosysTech">
-                    <div class="hero-art-glow"></div>
-                    <div class="hero-art-card">
-                        <img src="assets/icons/logo.webp" alt="Logo de MagosysTech" width="1536" height="1024" fetchpriority="high">
+        <!-- Banner promocional compacto estilo tienda -->
+        <section class="ml-promo-strip" id="inicio">
+            <div class="container">
+                <div class="ml-promo-banner">
+                    <div class="ml-promo-copy">
+                        <span class="ml-promo-tag"><i class="fas fa-bolt" aria-hidden="true"></i> TIENDA ONLINE · BUENOS AIRES</span>
+                        <h1>Tecnología lista para usar, con precio contado y cuotas 3x / 6x</h1>
+                        <p>Elegí tu equipo, agregalo al carrito o coordiná directo por WhatsApp con garantía real.</p>
                     </div>
-                    <div class="hero-sticker">
-                        <i class="fas fa-bolt" aria-hidden="true"></i>
-                        <span>Atención directa</span>
+                    <div class="ml-promo-badges">
+                        <div class="ml-benefit-chip">
+                            <i class="fas fa-truck" aria-hidden="true"></i>
+                            <div>
+                                <strong>Envíos y retiro</strong>
+                                <span>En Buenos Aires</span>
+                            </div>
+                        </div>
+                        <div class="ml-benefit-chip">
+                            <i class="fas fa-credit-card" aria-hidden="true"></i>
+                            <div>
+                                <strong>Contado y cuotas</strong>
+                                <span>3x y 6x sin vueltas</span>
+                            </div>
+                        </div>
+                        <div class="ml-benefit-chip">
+                            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                            <div>
+                                <strong>Garantía y soporte</strong>
+                                <span>Atención directa</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="products-section section-space" id="catalogo">
+        <!-- Catálogo en primer plano -->
+        <section class="products-section ml-catalog-main" id="catalogo">
             <div class="container">
-                <div class="section-heading catalog-heading">
-                    <p class="eyebrow">Tienda</p>
-                    <h2>Explorá el catálogo</h2>
-                    <p>Productos y soluciones con precio contado, cuotas 3x/6x y asesoramiento directo. Filtrá por disponibilidad y ordená por precio.</p>
-                </div>
-
-                <div class="catalog-toolbar">
-                    <div class="catalog-filters" role="group" aria-label="Filtrar por disponibilidad">
-                        <button class="filter-pill active" type="button" data-availability="all" aria-pressed="true">Todos</button>
-                        <button class="filter-pill" type="button" data-availability="in" aria-pressed="false">En stock</button>
-                        <button class="filter-pill" type="button" data-availability="order" aria-pressed="false">A pedido</button>
+                <div class="ml-catalog-header">
+                    <div>
+                        <h2>Productos disponibles</h2>
+                        <p class="catalog-counter" id="catalogCount" aria-live="polite">0 productos</p>
                     </div>
-                    <div class="catalog-toolbar-right">
-                        <label class="catalog-sort-label" for="catalogSort">Ordenar por</label>
-                        <select id="catalogSort" class="catalog-sort-select">
-                            <option value="featured">Destacados</option>
-                            <option value="menor">Menor precio</option>
-                            <option value="mayor">Mayor precio</option>
-                        </select>
+                    <div class="catalog-toolbar">
+                        <div class="catalog-filters" role="group" aria-label="Filtrar por disponibilidad">
+                            <button class="filter-pill active" type="button" data-availability="all" aria-pressed="true">Todos</button>
+                            <button class="filter-pill" type="button" data-availability="in" aria-pressed="false">En stock</button>
+                            <button class="filter-pill" type="button" data-availability="order" aria-pressed="false">A pedido</button>
+                        </div>
+                        <div class="catalog-toolbar-right">
+                            <label class="catalog-sort-label" for="catalogSort">Ordenar</label>
+                            <select id="catalogSort" class="catalog-sort-select">
+                                <option value="featured">Destacados</option>
+                                <option value="menor">Menor precio</option>
+                                <option value="mayor">Mayor precio</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
-
-                <p class="catalog-counter" id="catalogCount" aria-live="polite">0 productos</p>
 
                 <div class="product-grid" id="productGrid" aria-live="polite"></div>
 
@@ -516,10 +529,10 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="js/erp-config.js"></script>
-    <script src="js/catalogo-core.js?v=10" defer></script>
+    <script src="js/catalogo-core.js?v=12" defer></script>
     <script src="js/utm.js" defer></script>
     <script src="js/analytics-loader.js" defer></script>
-    <script src="js/store.js?v=9" defer></script>
+    <script src="js/store.js?v=11" defer></script>
     <script src="js/analytics.js" defer></script>
 </body>
 </html>

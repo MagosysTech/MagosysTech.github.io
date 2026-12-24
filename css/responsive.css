@@ -218,3 +218,179 @@
     width: 16px;
     background: #ffffff;
 }
+
+
+/* Marketplace Header & Promo Strip (Estilo Mercado Libre) */
+.ml-catbar-wrap {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 64px;
+    z-index: 25;
+}
+.ml-catbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.ml-catbar::-webkit-scrollbar {
+    display: none;
+}
+.ml-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 150ms ease;
+}
+.ml-cat-pill:hover {
+    border-color: #1d63dc;
+    color: #1d63dc;
+    background: #eff6ff;
+}
+.ml-cat-pill.active {
+    background: #1d63dc;
+    border-color: #1d63dc;
+    color: #ffffff;
+}
+.ml-cat-pill--wa {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #15803d;
+}
+.ml-promo-strip {
+    padding: 14px 0 6px;
+    background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+}
+.ml-promo-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: linear-gradient(125deg, #0b2559 0%, #1d63dc 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(13, 47, 117, 0.16);
+}
+.ml-promo-copy {
+    flex: 1 1 320px;
+}
+.ml-promo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+.ml-promo-copy h1 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+    margin: 0 0 4px;
+    color: #ffffff;
+}
+.ml-promo-copy p {
+    font-size: 0.86rem;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+}
+.ml-promo-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ml-benefit-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+}
+.ml-benefit-chip i {
+    font-size: 1rem;
+    color: #93c5fd;
+    width: 18px;
+    text-align: center;
+}
+.ml-benefit-chip strong {
+    display: block;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    color: #ffffff;
+}
+.ml-benefit-chip span {
+    display: block;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+.ml-catalog-main {
+    padding-top: 18px !important;
+    padding-bottom: 36px !important;
+}
+.ml-catalog-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.ml-catalog-header h2 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+@media (max-width: 640px) {
+    .ml-catbar-wrap {
+        top: 56px;
+    }
+    .ml-promo-banner {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+    .ml-promo-copy h1 {
+        font-size: 1.05rem;
+    }
+    .ml-promo-copy p {
+        font-size: 0.78rem;
+    }
+    .ml-promo-badges {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+    .ml-benefit-chip {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 7px 8px;
+        gap: 4px;
+    }
+    .ml-benefit-chip strong {
+        font-size: 0.7rem;
+    }
+    .ml-benefit-chip span {
+        font-size: 0.62rem;
+    }
+}

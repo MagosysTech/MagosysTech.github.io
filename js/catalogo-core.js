@@ -3,13 +3,13 @@ window.CatalogoCore = (() => {
     const cfg = window.MAGOSYS_CONFIG || {};
     const API_BASE = cfg.ERP_API_BASE_URL || "https://magosystech.tail256f8a.ts.net";
     const WHATSAPP_PHONE = cfg.WHATSAPP_PHONE || cfg.WHATSAPP_NUMBER || "5491158471492";
-    const STORAGE_KEY = cfg.CATALOG_CACHE_KEY || "magosys_catalog_cache_v2";
+    const STORAGE_KEY = cfg.CATALOG_CACHE_KEY || "magosys_catalog_cache_v3";
     const CATALOG_PATH = cfg.CATALOG_PATH || "/api/v1/ecommerce/public/catalog";
     const CHECKOUT_PATH = cfg.CHECKOUT_PATH || "/api/v1/ecommerce/public/checkout";
     const API_URL = `${API_BASE}${CATALOG_PATH}`;
     const CHECKOUT_URL = `${API_BASE}${CHECKOUT_PATH}`;
     const PLACEHOLDER = "assets/icons/product-placeholder.svg";
-    const TTL = 30 * 60 * 1000;
+    const TTL = 2 * 60 * 1000;
     const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
     let allProducts = [];

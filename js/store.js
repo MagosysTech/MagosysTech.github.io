@@ -22,6 +22,7 @@
     let cart = loadCart();
     let query = "";
     let availability = "all";
+    let categoryFilter = "all";
     let sort = "featured";
     let paymentMethod = "CONTADO";
     let isSubmitting = false;
@@ -502,12 +503,12 @@
         }
     }
 
-    const _lastAddByProduct = new Map();
     function addToCart(id, quantity) {
         const now = Date.now();
         const key = String(id);
-        if (now - (_lastAddByProduct.get(key) || 0) < 450) return;
-        _lastAddByProduct.set(key, now);
+        window.__MAGOSYS_ADD_LOCK = window.__MAGOSYS_ADD_LOCK || {};
+        if (now - (window.__MAGOSYS_ADD_LOCK[key] || 0) < 650) return;
+        window.__MAGOSYS_ADD_LOCK[key] = now;
         const product = core.getProductById(id);
         if (!product) {
             showToast("Ese producto ya no está disponible.");
@@ -964,6 +965,19 @@
     }
 
     function initCatalogControls() {
+
+        const catButtons = $$("[data-cat-filter]");
+        catButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                categoryFilter = btn.getAttribute("data-cat-filter") || "all";
+                catButtons.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle("active", active);
+                    b.setAttribute("aria-pressed", String(active));
+                });
+                renderCatalog();
+            });
+        });
         const availabilityButtons = $$("[data-availability]");
         availabilityButtons.forEach((button) => {
             button.addEventListener("click", () => {
