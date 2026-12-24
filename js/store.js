@@ -33,8 +33,9 @@
 
     
     function loadCart() {
+        try { localStorage.removeItem(CART_KEY); } catch (_) {}
         try {
-            const raw = localStorage.getItem(CART_KEY);
+            const raw = sessionStorage.getItem(CART_KEY);
             if (!raw) return [];
             const parsed = JSON.parse(raw);
             if (!Array.isArray(parsed)) return [];
@@ -51,7 +52,7 @@
 
     function saveCart() {
         try {
-            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            sessionStorage.setItem(CART_KEY, JSON.stringify(cart));
         } catch (error) {
             
         }
