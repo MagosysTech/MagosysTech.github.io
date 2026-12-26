@@ -454,3 +454,100 @@
 }
 /* === FIN FIX FOOTER MOVIL === */
 
+
+
+/* Menú desplegable de categorías estilo Mercado Libre */
+.ml-cat-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    z-index: 60;
+}
+
+.ml-cat-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ml-cat-trigger:hover,
+.ml-cat-dropdown.is-open .ml-cat-trigger {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.ml-cat-caret {
+    font-size: 0.72rem;
+    transition: transform 0.15s ease;
+}
+
+.ml-cat-dropdown.is-open .ml-cat-caret {
+    transform: rotate(180deg);
+}
+
+.ml-cat-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 265px;
+    max-width: 340px;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 6px 0;
+    border-radius: 10px;
+    background: #1f242d;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    z-index: 1200;
+}
+
+.ml-cat-dropdown.is-open .ml-cat-menu {
+    display: block;
+}
+
+.ml-cat-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border: 0;
+    background: transparent;
+    color: #e5e7eb;
+    font-size: 0.88rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.ml-cat-option:hover,
+.ml-cat-option:focus-visible {
+    background: #2d3543;
+    color: #ffffff;
+    outline: none;
+}
+
+.ml-cat-option.is-active {
+    background: rgba(52, 131, 250, 0.22);
+    color: #93c5fd;
+    font-weight: 600;
+}
+
+/* Evitar recorte feo del rubro en la tarjeta */
+.product-card__category {
+    max-width: 180px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

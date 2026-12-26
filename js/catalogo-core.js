@@ -460,3 +460,111 @@ window.CatalogoCore = (() => {
         getSku
     };
 })();
+
+(function initCategoryDropdown() {
+    if (window.__magosysCatDropdownInit) return;
+    window.__magosysCatDropdownInit = true;
+
+    const getDropdown = () => document.getElementById("mlCatDropdown");
+    const getMenu = () => document.getElementById("mlCatMenu");
+    const getTrigger = () => document.getElementById("mlCatTrigger");
+    const getLabel = () => document.getElementById("mlCatCurrentLabel");
+
+    const setOpen = (open) => {
+        const dd = getDropdown();
+        const tr = getTrigger();
+        if (!dd || !tr) return;
+        dd.classList.toggle("is-open", open);
+        tr.setAttribute("aria-expanded", String(open));
+    };
+
+    document.addEventListener("click", (e) => {
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+
+        const trigger = target.closest("#mlCatTrigger");
+        if (trigger) {
+            e.preventDefault();
+            const dd = getDropdown();
+            setOpen(!dd?.classList.contains("is-open"));
+            return;
+        }
+
+        const option = target.closest("#mlCatMenu .ml-cat-option");
+        if (option) {
+            const filterVal = option.getAttribute("data-cat-filter") || "all";
+            const text = option.textContent?.trim() || "Categorías";
+            const label = getLabel();
+            if (label) label.textContent = filterVal === "all" ? "Categorías" : text;
+
+            document.querySelectorAll("#mlCatMenu .ml-cat-option").forEach((el) => {
+                el.classList.toggle("is-active", el === option);
+            });
+
+            // Dispara compatibilidad con listeners existentes de data-cat-filter
+            const proxy = document.createElement("button");
+            proxy.className = "ml-cat-pill";
+            proxy.setAttribute("data-cat-filter", filterVal);
+            document.body.appendChild(proxy);
+            proxy.click();
+            proxy.remove();
+
+            setOpen(false);
+            return;
+        }
+
+        const dd = getDropdown();
+        if (dd && dd.classList.contains("is-open") && !target.closest("#mlCatDropdown")) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+    });
+
+    // Sincronizar opciones dinámicas cuando se cargue productos.json
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async (...args) => {
+        const res = await origFetch(...args);
+        try {
+            const url = String(args[0] || "");
+            if (url.includes("productos.json")) {
+                const clone = res.clone();
+                const data = await clone.json();
+                const items = Array.isArray(data?.data?.items)
+                    ? data.data.items
+                    : Array.isArray(data?.items)
+                      ? data.items
+                      : [];
+                const cats = [...new Set(
+                    items
+                        .map((it) => String(it?.category ?? it?.categoria ?? "").trim())
+                        .filter((c) => c && c !== "General")
+                )].sort((a, b) => a.localeCompare(b, "es"));
+
+                const menu = getMenu();
+                if (menu && cats.length) {
+                    const existing = new Set(
+                        [...menu.querySelectorAll(".ml-cat-option")].map((el) =>
+                            (el.getAttribute("data-cat-filter") || "").toLowerCase()
+                        )
+                    );
+                    cats.forEach((cat) => {
+                        if (existing.has(cat.toLowerCase())) return;
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "ml-cat-option";
+                        btn.setAttribute("role", "menuitem");
+                        btn.setAttribute("data-cat-filter", cat);
+                        btn.innerHTML = `<span>${cat}</span>`;
+                        menu.appendChild(btn);
+                    });
+                }
+            }
+        } catch (_) {
+            // no bloquear carga del catálogo
+        }
+        return res;
+    };
+})();

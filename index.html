@@ -71,15 +71,31 @@
         <!-- Barra rápida de categorías estilo Marketplace -->
         <div class="ml-catbar-wrap">
             <div class="container ml-catbar" role="navigation" aria-label="Categorías de productos">
-                <button type="button" class="ml-cat-pill active" data-cat-filter="all" aria-pressed="true">
-                    <i class="fas fa-th-large" aria-hidden="true"></i> Todo el catálogo
-                </button>
-                <button type="button" class="ml-cat-pill" data-cat-filter="EQUIPO" aria-pressed="false">
-                    <i class="fas fa-tv" aria-hidden="true"></i> Equipos y TV Box
-                </button>
-                <button type="button" class="ml-cat-pill" data-cat-filter="ACCESORIO" aria-pressed="false">
-                    <i class="fas fa-headphones" aria-hidden="true"></i> Accesorios
-                </button>
+                <div class="ml-cat-dropdown" id="mlCatDropdown">
+                    <button
+                        type="button"
+                        class="ml-cat-trigger"
+                        id="mlCatTrigger"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="mlCatMenu"
+                    >
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                        <span id="mlCatCurrentLabel">Categorías</span>
+                        <i class="fas fa-chevron-down ml-cat-caret" aria-hidden="true"></i>
+                    </button>
+                    <div class="ml-cat-menu" id="mlCatMenu" role="menu" aria-label="Categorías del catálogo">
+                        <button type="button" class="ml-cat-option is-active" role="menuitem" data-cat-filter="all">
+                            <span>Todo el catálogo</span>
+                        </button>
+                        <button type="button" class="ml-cat-option" role="menuitem" data-cat-filter="EQUIPO">
+                            <span>Equipos y TV Box</span>
+                        </button>
+                        <button type="button" class="ml-cat-option" role="menuitem" data-cat-filter="ACCESORIO">
+                            <span>Accesorios</span>
+                        </button>
+                    </div>
+                </div>
                 <a class="ml-cat-pill ml-cat-pill--link" href="#servicios">
                     <i class="fas fa-tools" aria-hidden="true"></i> Servicio Técnico
                 </a>
