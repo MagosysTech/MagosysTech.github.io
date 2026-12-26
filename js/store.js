@@ -638,6 +638,49 @@
         return `PED-${suffix}`;
     }
 
+    const SELLER_REF_STORAGE_KEY = "magosys_seller_ref";
+
+    function captureSellerRefFromUrl() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const raw = (params.get("ref") || params.get("vendedor") || "").trim().toUpperCase();
+            if (raw && /^[A-Z0-9._-]{2,32}$/.test(raw)) {
+                localStorage.setItem(SELLER_REF_STORAGE_KEY, raw);
+            }
+        } catch (_err) {
+            // noop
+        }
+    }
+
+    function getSellerRef() {
+        const input = $("#checkoutSellerRef");
+        const fromInput = input ? String(input.value || "").trim().toUpperCase() : "";
+        if (fromInput) return fromInput;
+        try {
+            return String(localStorage.getItem(SELLER_REF_STORAGE_KEY) || "").trim().toUpperCase();
+        } catch (_err) {
+            return "";
+        }
+    }
+
+    function hydrateSellerRefInput() {
+        captureSellerRefFromUrl();
+        const input = $("#checkoutSellerRef");
+        if (!input || input.value) return;
+        try {
+            const saved = localStorage.getItem(SELLER_REF_STORAGE_KEY);
+            if (saved) input.value = saved;
+        } catch (_err) {
+            // noop
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", hydrateSellerRefInput);
+    } else {
+        hydrateSellerRefInput();
+    }
+
     function buildPayload(orderId, totals, data) {
         const noteWithOrigin = buildOrderNote(data.note);
         const deliveryAddress = data.deliveryAddress || "";
@@ -657,7 +700,11 @@
             shipping_zone: totals.shipping ? totals.shipping.zone : null,
             delivery_address: deliveryAddress || null,
             payment_preference: paymentPreference,
-            notes: noteWithOrigin ? `${noteWithOrigin} [Ref web: ${orderId}]` : `[Ref web: ${orderId}]`,
+            notes: (() => {
+                const sellerRef = getSellerRef();
+                const tags = [sellerRef ? `[Vendedor: ${sellerRef}]` : "", `[Ref web: ${orderId}]`].filter(Boolean).join(" ");
+                return noteWithOrigin ? `${noteWithOrigin} ${tags}` : tags;
+            })(),
             items: totals.entries.map((entry) => ({
                 product_id: String(entry.product.id),
                 quantity: Number(entry.qty || 1)
@@ -695,6 +742,8 @@
         lines.push(`*Nombre:* ${data.name}`);
         lines.push(`*WhatsApp:* ${data.whatsapp}`);
         if (data.fulfillment === "envio" && data.deliveryAddress) lines.push(`*Dirección:* ${data.deliveryAddress}`);
+        const sellerRef = getSellerRef();
+        if (sellerRef) lines.push(`*Vendedor / Ref:* ${sellerRef}`);
         if (data.note) lines.push(`*Nota:* ${data.note}`);
 
         lines.push("");
