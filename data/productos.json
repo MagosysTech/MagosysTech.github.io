@@ -10,6 +10,20 @@
       "interior": 11500.0,
       "free_shipping_min": 0.0
     },
+    "categories": [
+      "Tecnología y TV / Streaming",
+      "Accesorios de Celular",
+      "Audio y Sonido",
+      "Computación y Gaming",
+      "Hogar, Cocina y Bazar",
+      "Iluminación y Electricidad",
+      "Belleza y Cuidado Personal",
+      "Automotor y Motos",
+      "Seguridad y Smart Home",
+      "Deportes, Aire Libre y Verano",
+      "Herramientas y Ferretería",
+      "Regalería, Juguetes y Novedades"
+    ],
     "items": [
       {
         "id": "c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d",
@@ -20,8 +34,8 @@
         "condition": "NUEVO",
         "photo_url": "img/products/TVB001.jpg",
         "photo_urls": [
-          "img/products/TVB001.jpg",
-          "img/products/TVB001_2.jpeg"
+          "http://127.0.0.1:8000/media/uploads/inventory_photos/c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d/598379c0-ca45-4eba-8199-44c883d28992.jpg",
+          "http://127.0.0.1:8000/media/uploads/inventory_photos/c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d/00a1567c-f115-4005-bbc3-1c9c1789396a.jpeg"
         ],
         "cash_price": 60000.0,
         "link_price": 60000.0,
