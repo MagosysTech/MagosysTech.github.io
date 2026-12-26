@@ -15,13 +15,13 @@
         "id": "c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d",
         "sku": "TVB001",
         "title": "TVBOX",
-        "category": "Tecnología y TV / Streaming",
+        "category": "General",
         "description": "TVBOX CONFIGURADO CON APPS DE PELICULAS Y SERIES",
         "condition": "NUEVO",
         "photo_url": "img/products/TVB001.jpg",
         "photo_urls": [
-          "http://127.0.0.1:8000/media/uploads/inventory_photos/c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d/598379c0-ca45-4eba-8199-44c883d28992.jpg",
-          "http://127.0.0.1:8000/media/uploads/inventory_photos/c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d/00a1567c-f115-4005-bbc3-1c9c1789396a.jpeg"
+          "img/products/TVB001.jpg",
+          "img/products/TVB001_2.jpeg"
         ],
         "cash_price": 60000.0,
         "link_price": 60000.0,

@@ -137,9 +137,6 @@
         padding: 3px 7px !important;
         font-size: 0.6rem !important;
     }
-    .product-card__category {
-        display: none !important;
-    }
     .product-card__body {
         padding: 10px !important;
         gap: 4px !important;
@@ -459,6 +456,15 @@
 
 
 /* Menú desplegable de categorías estilo Mercado Libre */
+/* El desplegable nunca debe quedar recortado por el header, la barra ni contenedores ancestro */
+.ml-catbar-wrap,
+.ml-catbar,
+.ml-cat-dropdown,
+.site-header,
+header {
+    overflow: visible !important;
+}
+
 .ml-cat-dropdown {
     position: relative;
     display: inline-flex;

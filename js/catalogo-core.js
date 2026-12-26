@@ -358,7 +358,6 @@ window.CatalogoCore = (() => {
                 <div class="product-card__media" data-gallery-index="0" data-open-product="${escapeHtml(item.id)}" role="button" tabindex="0" title="Ver fotos y detalles">
                     <img class="product-card__image" src="${escapeHtml(image)}" alt="${escapeHtml(item.titulo)}" width="600" height="450" loading="lazy" decoding="async">
                     <span class="product-card__badge product-card__badge--${availability.key}">${escapeHtml(availability.label)}</span>
-                    ${showCategory ? `<span class="product-card__category" title="${escapeHtml(item.categoria)}">${escapeHtml(item.categoria)}</span>` : ""}
                     ${offer}
                     ${Array.isArray(item.photo_urls) && item.photo_urls.length > 1 ? `
                     <div class="product-gallery-dots" aria-label="Galería de fotos">
@@ -368,6 +367,7 @@ window.CatalogoCore = (() => {
                     </div>` : ""}
                 </div>
                 <div class="product-card__body">
+                    ${showCategory ? `<span class="product-card__chip" title="${escapeHtml(item.categoria)}">${escapeHtml(item.categoria)}</span>` : ""}
                     ${sku ? `<span class="product-card__ref">SKU: ${escapeHtml(sku)}</span>` : ""}
                     <h3 class="product-card__title" data-open-product="${escapeHtml(item.id)}" role="button" tabindex="0">${escapeHtml(item.titulo)}</h3>
                     <p class="product-card__desc">${escapeHtml(item.descripcion_corta)}</p>
@@ -471,6 +471,14 @@ window.CatalogoCore = (() => {
     if (window.__mlCategoriesDropdownReady) return;
     window.__mlCategoriesDropdownReady = true;
 
+    const core = window.CatalogoCore || {};
+
+    const BASE_CATEGORIES = [
+        { label: "Todo el catálogo", value: "all" },
+        { label: "Equipos y TV Box", value: "EQUIPOS_Y_TV_BOX" },
+        { label: "Accesorios", value: "ACCESORIOS" }
+    ];
+
     const getDropdown = () => document.getElementById("mlCatDropdown");
     const getMenu = () => document.getElementById("mlCatMenu");
     const getTrigger = () => document.getElementById("mlCatTrigger");
@@ -482,7 +490,122 @@ window.CatalogoCore = (() => {
         if (!dd || !tr) return;
         dd.classList.toggle("is-open", open);
         tr.setAttribute("aria-expanded", String(open));
+
+        const menu = getMenu();
+        if (!menu) return;
+        if (open) {
+            menu.style.position = "fixed";
+            menu.style.zIndex = "9999";
+            menu.style.minWidth = "260px";
+            menu.style.maxWidth = "360px";
+            menu.style.background = "#1e242d";
+            positionMenu();
+        } else {
+            menu.style.position = "";
+            menu.style.zIndex = "";
+            menu.style.minWidth = "";
+            menu.style.maxWidth = "";
+            menu.style.background = "";
+            menu.style.left = "";
+            menu.style.top = "";
+            menu.style.width = "";
+        }
     };
+
+    function positionMenu() {
+        const tr = getTrigger();
+        const menu = getMenu();
+        if (!tr || !menu) return;
+        const rect = tr.getBoundingClientRect();
+        const width = Math.min(Math.max(rect.width, 260), 360);
+        menu.style.width = width + "px";
+        let left = rect.left;
+        let top = rect.bottom + 8;
+        if (left + width > window.innerWidth - 12) left = window.innerWidth - width - 12;
+        if (left < 12) left = 12;
+        if (top + 220 > window.innerHeight + 8) top = Math.max(8, rect.top - 220 - 8);
+        menu.style.left = left + "px";
+        menu.style.top = top + "px";
+    }
+
+    function createOption(label, value, active) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ml-cat-option" + (active ? " is-active" : "");
+        btn.setAttribute("role", "menuitem");
+        btn.setAttribute("data-cat-filter", value);
+        const span = document.createElement("span");
+        span.textContent = label;
+        btn.appendChild(span);
+        return btn;
+    }
+
+    async function loadCategoryList() {
+        const products = Array.isArray(core.getProducts ? core.getProducts() : null) ? core.getProducts() : [];
+        if (products.length) {
+            return [...new Set(products.map((p) => String(p.categoria || "").trim()).filter(Boolean))]
+                .sort((a, b) => a.localeCompare(b, "es"));
+        }
+
+        try {
+            const response = await fetch("./data/productos.json", {
+                cache: "no-store",
+                headers: { Accept: "application/json" }
+            });
+            if (!response.ok) return [];
+            const data = await response.json();
+            const payload = data && !Array.isArray(data) ? (data.data || data) : data;
+            const list = Array.isArray(payload)
+                ? payload
+                : (payload.items || payload.productos || payload.data || []);
+            return [...new Set(
+                list
+                    .map((it) => it && String(it.category ?? it.categoria ?? "").trim())
+                    .filter(Boolean)
+            )].sort((a, b) => a.localeCompare(b, "es"));
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function rebuildMenu(cats) {
+        const menu = getMenu();
+        if (!menu) return;
+        menu.innerHTML = "";
+
+        const hasCatalog = cats.length > 0;
+        const catSet = new Set(cats.map((c) => c.toLowerCase()));
+        const usedBase = new Set();
+
+        if (hasCatalog) {
+            BASE_CATEGORIES.slice(1).forEach((opt) => {
+                if (catSet.has(opt.value.toLowerCase())) {
+                    usedBase.add(opt.value.toLowerCase());
+                    menu.appendChild(createOption(opt.label, opt.value, false));
+                }
+            });
+
+            cats.forEach((cat) => {
+                if (usedBase.has(cat.toLowerCase())) return;
+                menu.appendChild(createOption(cat, cat, false));
+            });
+        } else {
+            BASE_CATEGORIES.slice(1).forEach((opt) => {
+                menu.appendChild(createOption(opt.label, opt.value, false));
+            });
+        }
+
+        menu.prepend(createOption("Todo el catálogo", "all", true));
+    }
+
+    function syncStoreFilter(filterVal) {
+        const proxy = document.createElement("button");
+        proxy.className = "ml-cat-pill";
+        proxy.setAttribute("data-cat-filter", filterVal);
+        document.body.appendChild(proxy);
+        proxy.click();
+        proxy.remove();
+    }
 
     document.addEventListener("click", (e) => {
         const target = e.target;
@@ -492,29 +615,30 @@ window.CatalogoCore = (() => {
         if (trigger) {
             e.preventDefault();
             const dd = getDropdown();
-            setOpen(!dd?.classList.contains("is-open"));
+            const isOpen = dd && dd.classList.contains("is-open");
+            if (isOpen) {
+                setOpen(false);
+                return;
+            }
+            loadCategoryList().then((cats) => {
+                rebuildMenu(cats);
+                setOpen(true);
+            });
             return;
         }
 
         const option = target.closest("#mlCatMenu .ml-cat-option");
         if (option) {
             const filterVal = option.getAttribute("data-cat-filter") || "all";
-            const text = option.textContent?.trim() || "Categorías";
+            const text = option.textContent ? option.textContent.trim() : "";
             const label = getLabel();
-            if (label) label.textContent = filterVal === "all" ? "Categorías" : text;
+            if (label) label.textContent = filterVal === "all" ? "Categorías" : (text || "Categorías");
 
             document.querySelectorAll("#mlCatMenu .ml-cat-option").forEach((el) => {
                 el.classList.toggle("is-active", el === option);
             });
 
-            // Dispara compatibilidad con listeners existentes de data-cat-filter
-            const proxy = document.createElement("button");
-            proxy.className = "ml-cat-pill";
-            proxy.setAttribute("data-cat-filter", filterVal);
-            document.body.appendChild(proxy);
-            proxy.click();
-            proxy.remove();
-
+            syncStoreFilter(filterVal);
             setOpen(false);
             return;
         }
@@ -529,48 +653,9 @@ window.CatalogoCore = (() => {
         if (e.key === "Escape") setOpen(false);
     });
 
-    // Sincronizar opciones dinámicas cuando se cargue productos.json
-    const origFetch = window.fetch.bind(window);
-    window.fetch = async (...args) => {
-        const res = await origFetch(...args);
-        try {
-            const url = String(args[0] || "");
-            if (url.includes("productos.json")) {
-                const clone = res.clone();
-                const data = await clone.json();
-                const items = Array.isArray(data?.data?.items)
-                    ? data.data.items
-                    : Array.isArray(data?.items)
-                      ? data.items
-                      : [];
-                const cats = [...new Set(
-                    items
-                        .map((it) => String(it?.category ?? it?.categoria ?? "").trim())
-                        .filter((c) => c && c !== "General")
-                )].sort((a, b) => a.localeCompare(b, "es"));
-
-                const menu = getMenu();
-                if (menu && cats.length) {
-                    const existing = new Set(
-                        [...menu.querySelectorAll(".ml-cat-option")].map((el) =>
-                            (el.getAttribute("data-cat-filter") || "").toLowerCase()
-                        )
-                    );
-                    cats.forEach((cat) => {
-                        if (existing.has(cat.toLowerCase())) return;
-                        const btn = document.createElement("button");
-                        btn.type = "button";
-                        btn.className = "ml-cat-option";
-                        btn.setAttribute("role", "menuitem");
-                        btn.setAttribute("data-cat-filter", cat);
-                        btn.innerHTML = `<span>${cat}</span>`;
-                        menu.appendChild(btn);
-                    });
-                }
-            }
-        } catch (_) {
-            // no bloquear carga del catálogo
-        }
-        return res;
+    const keepPositioned = () => {
+        if (getDropdown()?.classList.contains("is-open")) positionMenu();
     };
+    window.addEventListener("scroll", keepPositioned, { passive: true });
+    window.addEventListener("resize", keepPositioned);
 })();
