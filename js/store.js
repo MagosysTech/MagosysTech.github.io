@@ -973,7 +973,7 @@
         const grid = $("#productGrid") || $("#catalogGrid");
         if (!grid) return;
 
-        const visible = core.filterStore(products, { query, availability, sort });
+        const visible = core.filterStore(products, { query, availability, sort, category: categoryFilter });
         grid.innerHTML = visible.map((product) => core.renderStoreCard(product)).join("");
 
         const counter = $("#catalogCount");
@@ -1019,18 +1019,19 @@
 
     function initCatalogControls() {
 
-        const catButtons = $$("[data-cat-filter]");
-        catButtons.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                categoryFilter = btn.getAttribute("data-cat-filter") || "all";
-                catButtons.forEach((b) => {
-                    const active = b === btn;
-                    b.classList.toggle("active", active);
-                    b.setAttribute("aria-pressed", String(active));
-                });
-                renderCatalog();
+        document.addEventListener("click", (event) => {
+            const btn = event.target.closest("[data-cat-filter]");
+            if (!btn) return;
+            const filterVal = btn.getAttribute("data-cat-filter") || "all";
+            categoryFilter = filterVal;
+            $$("[data-cat-filter]").forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle("active", active);
+                b.setAttribute("aria-pressed", String(active));
             });
+            renderCatalog();
         });
+
         const availabilityButtons = $$("[data-availability]");
         availabilityButtons.forEach((button) => {
             button.addEventListener("click", () => {

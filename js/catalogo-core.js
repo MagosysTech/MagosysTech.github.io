@@ -358,7 +358,7 @@ window.CatalogoCore = (() => {
                 <div class="product-card__media" data-gallery-index="0" data-open-product="${escapeHtml(item.id)}" role="button" tabindex="0" title="Ver fotos y detalles">
                     <img class="product-card__image" src="${escapeHtml(image)}" alt="${escapeHtml(item.titulo)}" width="600" height="450" loading="lazy" decoding="async">
                     <span class="product-card__badge product-card__badge--${availability.key}">${escapeHtml(availability.label)}</span>
-                    ${showCategory ? `<span class="product-card__category">${escapeHtml(item.categoria)}</span>` : ""}
+                    ${showCategory ? `<span class="product-card__category" title="${escapeHtml(item.categoria)}">${escapeHtml(item.categoria)}</span>` : ""}
                     ${offer}
                     ${Array.isArray(item.photo_urls) && item.photo_urls.length > 1 ? `
                     <div class="product-gallery-dots" aria-label="Galería de fotos">
@@ -419,6 +419,12 @@ window.CatalogoCore = (() => {
         }
         if (query) list = list.filter((item) => matchesQuery(item, query));
 
+        const category = String(opts.category || "all").trim();
+        if (category && category !== "all") {
+            const catLower = category.toLowerCase();
+            list = list.filter((item) => String(item.categoria || "").toLowerCase() === catLower);
+        }
+
         if (sort === "menor" || sort === "mayor") {
             const factor = sort === "menor" ? 1 : -1;
             list = [...list].sort((a, b) => {
@@ -462,8 +468,8 @@ window.CatalogoCore = (() => {
 })();
 
 (function initCategoryDropdown() {
-    if (window.__magosysCatDropdownInit) return;
-    window.__magosysCatDropdownInit = true;
+    if (window.__mlCategoriesDropdownReady) return;
+    window.__mlCategoriesDropdownReady = true;
 
     const getDropdown = () => document.getElementById("mlCatDropdown");
     const getMenu = () => document.getElementById("mlCatMenu");
