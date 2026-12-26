@@ -559,3 +559,31 @@ header {
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+
+/* Ajuste barra azul superior en móvil para evitar botones cortados */
+@media (max-width: 640px) {
+    .ml-cat-bar .container,
+    .ml-cat-bar-inner {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        overflow-y: visible;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-right: 16px;
+    }
+    .ml-cat-bar .container::-webkit-scrollbar,
+    .ml-cat-bar-inner::-webkit-scrollbar {
+        display: none;
+    }
+    .ml-cat-trigger,
+    .ml-cat-pill {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 7px 12px;
+        font-size: 0.82rem;
+    }
+}

@@ -12,10 +12,10 @@
     const WHATSAPP_PHONE = cfg.WHATSAPP_PHONE || core.WHATSAPP_PHONE;
 
     const PAYMENTS = {
-        CONTADO: "Contado / transferencia",
-        LINK: "Link de pago",
-        CUOTAS_3: "Cuotas 3x",
-        CUOTAS_6: "Cuotas 6x"
+        EFECTIVO: "Efectivo (contado)",
+        TRANSFERENCIA: "Transferencia bancaria",
+        MERCADO_PAGO: "Mercado Pago (QR / dinero en cuenta)",
+        TARJETA_CUOTAS: "Tarjeta de crédito / cuotas (consultar bancos)"
     };
 
     let products = [];
@@ -24,7 +24,7 @@
     let availability = "all";
     let categoryFilter = "all";
     let sort = "featured";
-    let paymentMethod = "CONTADO";
+    let paymentMethod = "EFECTIVO";
     let isSubmitting = false;
     let lastFocused = null;
 
@@ -301,7 +301,7 @@
     }
 
     function paymentLabel(method) {
-        return PAYMENTS[method] || method || "Contado / transferencia";
+        return PAYMENTS[method] || method || "Efectivo (contado)";
     }
 
     function cuantasFor(method) {
@@ -446,12 +446,16 @@
         if (installmentsEl) {
             if (totals.hasConsult) {
                 installmentsEl.textContent = "Algunos productos no tienen precio definido. Consultanos por WhatsApp.";
-            } else if (cuotas) {
-                installmentsEl.textContent = `${cuotas} cuotas de ${money(totals.total / cuotas)} c/u (sujeto a aprobación).`;
-            } else if (paymentMethod === "LINK") {
-                installmentsEl.textContent = "Te pasaremos un link de pago al confirmar el pedido.";
+            } else if (paymentMethod === "EFECTIVO") {
+                installmentsEl.textContent = "Abonás en efectivo al retirar o recibir tu pedido.";
+            } else if (paymentMethod === "TRANSFERENCIA") {
+                installmentsEl.textContent = "Te pasamos el alias / CBU al confirmar el pedido.";
+            } else if (paymentMethod === "MERCADO_PAGO") {
+                installmentsEl.textContent = "Abonás con dinero en cuenta o QR de Mercado Pago.";
+            } else if (paymentMethod === "TARJETA_CUOTAS") {
+                installmentsEl.textContent = "Consultá bancos adheridos y planes en cuotas por WhatsApp.";
             } else {
-                installmentsEl.textContent = "Pago único en cuanto confirmes el pedido.";
+                installmentsEl.textContent = "Coordinamos el pago al confirmar tu pedido.";
             }
         }
 
@@ -686,12 +690,16 @@
         const deliveryAddress = data.deliveryAddress || "";
         const deliveryMode = data.fulfillment === "envio" ? "CORREO" : "RETIRO";
         const prefMap = {
+            EFECTIVO: "EFECTIVO",
+            TRANSFERENCIA: "TRANSFERENCIA",
+            MERCADO_PAGO: "MERCADO_PAGO",
+            TARJETA_CUOTAS: "TARJETA",
             contado: "TRANSFERENCIA",
             link: "MERCADO_PAGO",
             cuotas_3: "TARJETA",
             cuotas_6: "TARJETA"
         };
-        const paymentPreference = prefMap[data.paymentMethod] || "TRANSFERENCIA";
+        const paymentPreference = prefMap[data.paymentMethod] || "EFECTIVO";
 
         return {
             customer_name: String(data.name || "").trim(),
@@ -1381,7 +1389,7 @@
         initSearch();
 
         const paymentSelect = $("#cartPayment");
-        if (paymentSelect) paymentMethod = paymentSelect.value || "CONTADO";
+        if (paymentSelect) paymentMethod = paymentSelect.value || "EFECTIVO";
 
         initCartEvents();
         initFab();
@@ -1422,7 +1430,7 @@
         const payment = $("#cartPayment");
         if (payment) {
             payment.addEventListener("change", () => {
-                paymentMethod = payment.value || "CONTADO";
+                paymentMethod = payment.value || "EFECTIVO";
                 renderCart();
             });
         }
