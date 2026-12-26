@@ -560,30 +560,39 @@ header {
     text-overflow: ellipsis;
 }
 
-
-/* Ajuste barra azul superior en móvil para evitar botones cortados */
+/* Ajuste barra azul superior en móvil para que entren los 3 botones sin cortarse */
 @media (max-width: 640px) {
-    .ml-cat-bar .container,
-    .ml-cat-bar-inner {
+    div:has(> #mlCatDropdown) {
         display: flex;
         flex-wrap: nowrap;
         align-items: center;
-        gap: 8px;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+        padding-left: 10px;
+        padding-right: 10px;
         overflow-x: auto;
-        overflow-y: visible;
-        -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        padding-right: 16px;
     }
-    .ml-cat-bar .container::-webkit-scrollbar,
-    .ml-cat-bar-inner::-webkit-scrollbar {
+    div:has(> #mlCatDropdown)::-webkit-scrollbar {
         display: none;
     }
-    .ml-cat-trigger,
-    .ml-cat-pill {
-        flex: 0 0 auto;
+    div:has(> #mlCatDropdown) > .ml-cat-dropdown {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    div:has(> #mlCatDropdown) .ml-cat-trigger,
+    div:has(> #mlCatDropdown) .ml-cat-pill {
+        width: 100%;
+        justify-content: center;
         white-space: nowrap;
-        padding: 7px 12px;
-        font-size: 0.82rem;
+        padding: 6px 8px;
+        font-size: 0.74rem;
+        gap: 4px;
+    }
+    div:has(> #mlCatDropdown) #mlCatCurrentLabel {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 92px;
     }
 }
