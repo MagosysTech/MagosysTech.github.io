@@ -542,30 +542,34 @@ window.CatalogoCore = (() => {
 
     async function loadCategoryList() {
         const products = Array.isArray(core.getProducts ? core.getProducts() : null) ? core.getProducts() : [];
-        if (products.length) {
-            return [...new Set(products.map((p) => String(p.categoria || "").trim()).filter(Boolean))]
-                .sort((a, b) => a.localeCompare(b, "es"));
-        }
+        const fromLoaded = products.map((p) => String(p.categoria || "").trim());
 
         try {
             const response = await fetch("./data/productos.json", {
                 cache: "no-store",
                 headers: { Accept: "application/json" }
             });
-            if (!response.ok) return [];
-            const data = await response.json();
-            const payload = data && !Array.isArray(data) ? (data.data || data) : data;
-            const list = Array.isArray(payload)
-                ? payload
-                : (payload.items || payload.productos || payload.data || []);
-            return [...new Set(
-                list
-                    .map((it) => it && String(it.category ?? it.categoria ?? "").trim())
-                    .filter(Boolean)
-            )].sort((a, b) => a.localeCompare(b, "es"));
+            if (response.ok) {
+                const data = await response.json();
+                const payload = data && !Array.isArray(data) ? (data.data || data) : data;
+                const erpCats = Array.isArray(payload?.categories)
+                    ? payload.categories.map((c) => String(c || "").trim())
+                    : [];
+                const list = Array.isArray(payload)
+                    ? payload
+                    : (payload.items || payload.productos || payload.data || []);
+                const fromJson = list.map((it) => it && String(it.category ?? it.categoria ?? "").trim());
+                const merged = [...new Set([...erpCats, ...fromJson, ...fromLoaded])]
+                    .filter((c) => c && c.toLowerCase() !== "general");
+                if (merged.length) return merged;
+            }
         } catch (_) {
-            return [];
+            // fallback a productos en memoria
         }
+
+        return [...new Set(fromLoaded)]
+            .filter((c) => c && c.toLowerCase() !== "general")
+            .sort((a, b) => a.localeCompare(b, "es"));
     }
 
     function rebuildMenu(cats) {
