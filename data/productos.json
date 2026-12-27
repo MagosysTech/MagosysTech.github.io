@@ -32,8 +32,11 @@
         "category": "General",
         "description": "Cuenta con tipo de conector USB + tipo c + micro USB.\nEl voltaje de entrada es de 5V.\nEl voltaje de salida es de 5V.\nIncluye cable.",
         "condition": "NUEVO",
-        "photo_url": null,
-        "photo_urls": [],
+        "photo_url": "img/products/ALM002.jpg",
+        "photo_urls": [
+          "img/products/ALM002.jpg",
+          "img/products/ALM002_2.webp"
+        ],
         "cash_price": 30000.0,
         "link_price": 30000.0,
         "installments_3": 11833.33,
