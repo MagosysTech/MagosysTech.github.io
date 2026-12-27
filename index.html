@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="css/main.css?v=6">
     <link rel="stylesheet" href="css/products.css?v=28">
     <link rel="stylesheet" href="css/catalogo.css">
+    <link rel="stylesheet" href="css/custom-request.css">
     <link rel="stylesheet" href="css/responsive.css?v=28">
     <link rel="stylesheet" href="css/analytics.css">
 </head>
@@ -102,6 +103,9 @@
                 <a class="ml-cat-pill ml-cat-pill--wa" href="https://wa.me/5491158471492?text=Hola%20MagosysTech%2C%20quiero%20consultar%20por%20un%20producto." target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-whatsapp" aria-hidden="true"></i> Atención directa
                 </a>
+                <button type="button" class="ml-cat-pill ml-cat-pill--request" data-open-custom-request>
+                    <i class="fas fa-box-open" aria-hidden="true"></i> Hacer pedido
+                </button>
             </div>
         </div>
 
@@ -174,6 +178,7 @@
                     <p id="emptyText">Probá con otro término o quitá los filtros.</p>
                     <div class="products-empty-actions">
                         <button class="button button-primary" type="button" data-clear-filters>Limpiar filtros</button>
+                        <button class="button button-primary" type="button" data-open-custom-request><i class="fas fa-box-open" aria-hidden="true"></i> Pedir este producto</button>
                         <a class="button button-outline" href="https://wa.me/5491158471492?text=Hola%20MagosysTech%2C%20quiero%20consultar%20el%20cat%C3%A1logo." target="_blank" rel="noopener noreferrer">
                             <i class="fab fa-whatsapp" aria-hidden="true"></i> Consultar por WhatsApp
                         </a>
@@ -561,5 +566,55 @@
     <script src="js/analytics-loader.js" defer></script>
     <script src="js/store.js?v=28" defer></script>
     <script src="js/analytics.js" defer></script>
+
+    <div class="creq-backdrop" id="customRequestBackdrop" hidden>
+        <div class="creq-modal" role="dialog" aria-modal="true" aria-labelledby="creqTitle">
+            <div class="creq-header">
+                <div>
+                    <h3 id="creqTitle">Hacer pedido a medida</h3>
+                    <p>¿No ves el equipo que buscás? Decinos cuál es y te lo conseguimos.</p>
+                </div>
+                <button type="button" class="creq-close" data-close-custom-request aria-label="Cerrar">&times;</button>
+            </div>
+            <form class="creq-form" id="customRequestForm">
+                <label class="form-field">
+                    <span>¿Qué producto estás buscando? *</span>
+                    <input type="text" id="creqProduct" required placeholder="Ej: Notebook Lenovo i5, Router WiFi 6, Auriculares JBL...">
+                </label>
+                <label class="form-field">
+                    <span>Marca, modelo o detalles (opcional)</span>
+                    <textarea id="creqDetails" rows="2" placeholder="Capacidad, color, presupuesto estimado o uso que le vas a dar"></textarea>
+                </label>
+                <div class="creq-row">
+                    <label class="form-field">
+                        <span>Tu nombre *</span>
+                        <input type="text" id="creqName" required placeholder="Nombre y apellido">
+                    </label>
+                    <label class="form-field">
+                        <span>Tu WhatsApp *</span>
+                        <input type="tel" id="creqPhone" required placeholder="Ej: 11 5555-4444">
+                    </label>
+                </div>
+                <div class="creq-row">
+                    <label class="form-field">
+                        <span>Forma de pago preferida</span>
+                        <select id="creqPayment">
+                            <option value="CONTADO">Contado / Transferencia</option>
+                            <option value="CUOTAS">En cuotas</option>
+                        </select>
+                    </label>
+                    <label class="form-field">
+                        <span>Código de vendedor (opcional)</span>
+                        <input type="text" id="creqSeller" placeholder="Ej: 4K">
+                    </label>
+                </div>
+                <button type="submit" class="button button-primary button-lg" id="creqSubmit">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar solicitud y cotizar
+                </button>
+                <p class="creq-status" id="creqStatus" role="status" aria-live="polite" hidden></p>
+            </form>
+        </div>
+    </div>
+    <script src="js/custom-request.js" defer></script>
 </body>
 </html>
