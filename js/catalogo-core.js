@@ -304,7 +304,8 @@ window.CatalogoCore = (() => {
     function isValidImageUrl(url) {
         if (!url || typeof url !== "string") return false;
         const trimmed = url.trim();
-        return /^(https?:\/\/|data:image\/|\/\.?\.\/)/i.test(trimmed);
+        if (!trimmed || /^(javascript|vbscript):/i.test(trimmed)) return false;
+        return /^(https?:\/\/|data:image\/|\.{0,2}\/|img\/|assets\/)/i.test(trimmed);
     }
 
     function getImageSrc(item) {
