@@ -3,7 +3,7 @@
   "data": {
     "store_name": "MagosysTech",
     "currency": "ARS",
-    "total": 3,
+    "total": 4,
     "shipping_rates": {
       "caba": 4500.0,
       "gba": 7500.0,
@@ -25,6 +25,23 @@
       "Regalería, Juguetes y Novedades"
     ],
     "items": [
+      {
+        "id": "8100573c-a8a4-4107-931c-ad107b867b19",
+        "sku": "ALM002",
+        "title": "Cargador Portátil Kosmo 10000mah Power Bank Ultra Delgado",
+        "category": "General",
+        "description": "Cuenta con tipo de conector USB + tipo c + micro USB.\nEl voltaje de entrada es de 5V.\nEl voltaje de salida es de 5V.\nIncluye cable.",
+        "condition": "NUEVO",
+        "photo_url": null,
+        "photo_urls": [],
+        "cash_price": 30000.0,
+        "link_price": 30000.0,
+        "installments_3": 11833.33,
+        "installments_6": 6583.33,
+        "stock_quantity": 0,
+        "availability": "ON_DEMAND",
+        "whatsapp_message": "*Cargador Portátil Kosmo 10000mah Power Bank Ultra Delgado*\nSKU: ALM002\nContado / Transferencia: $ 30.000\nLink 1 pago: $ 30.000\n3x $ 11.833,33 c/u (Total $ 35.500)\n6x $ 6.583,33 c/u (Total $ 39.500)\nStock: 0 (ON_DEMAND)\nCuenta con tipo de conector USB + tipo c + micro USB.\nEl voltaje de entrada es de 5V.\nEl voltaje de salida es de 5V.\nIncluye cable."
+      },
       {
         "id": "1ebebf90-b356-479f-a6b4-014266a0e0cd",
         "sku": "ALM",
