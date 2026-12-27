@@ -3,7 +3,7 @@
   "data": {
     "store_name": "MagosysTech",
     "currency": "ARS",
-    "total": 1,
+    "total": 2,
     "shipping_rates": {
       "caba": 4500.0,
       "gba": 7500.0,
@@ -26,6 +26,25 @@
     ],
     "items": [
       {
+        "id": "1ebebf90-b356-479f-a6b4-014266a0e0cd",
+        "sku": "ALM",
+        "title": "PENDRIVE 128GB ",
+        "category": "General",
+        "description": "PENDRIVE 128GB MARCA KINGSTON DATATRAVELER \"EXODIA\" USB 3.2\n\n- CALIDAD EN ALMACENAMIENTO Y SEGURIDAD\n-TRAE SU TAPA PROTECTORA\n-SOPORTA CAIDAS Y POLVO",
+        "condition": "NUEVO",
+        "photo_url": "img/products/ALM.jpeg",
+        "photo_urls": [
+          "img/products/ALM.jpeg"
+        ],
+        "cash_price": 40000.0,
+        "link_price": 40000.0,
+        "installments_3": 15666.67,
+        "installments_6": 8833.33,
+        "stock_quantity": 0,
+        "availability": "ON_DEMAND",
+        "whatsapp_message": "*PENDRIVE 128GB *\nSKU: ALM\nContado / Transferencia: $ 40.000\nLink 1 pago: $ 40.000\n3x $ 15.666,67 c/u (Total $ 47.000)\n6x $ 8.833,33 c/u (Total $ 53.000)\nStock: 0 (ON_DEMAND)\nPENDRIVE 128GB MARCA KINGSTON DATATRAVELER \"EXODIA\" USB 3.2\n\n- CALIDAD EN ALMACENAMIENTO Y SEGURIDAD\n-TRAE SU TAPA PROTECTORA\n-SOPORTA CAIDAS Y POLVO"
+      },
+      {
         "id": "c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d",
         "sku": "TVB001",
         "title": "TVBOX",
@@ -34,8 +53,8 @@
         "condition": "NUEVO",
         "photo_url": "img/products/TVB001.jpg",
         "photo_urls": [
-          "http://127.0.0.1:8000/media/uploads/inventory_photos/c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d/598379c0-ca45-4eba-8199-44c883d28992.jpg",
-          "http://127.0.0.1:8000/media/uploads/inventory_photos/c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d/00a1567c-f115-4005-bbc3-1c9c1789396a.jpeg"
+          "img/products/TVB001.jpg",
+          "img/products/TVB001_2.jpeg"
         ],
         "cash_price": 60000.0,
         "link_price": 60000.0,
