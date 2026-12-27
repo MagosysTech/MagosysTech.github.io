@@ -285,8 +285,6 @@ window.CatalogoCore = (() => {
         const cuota6 = parsePrice(item.cuotas_6 || item.installments_6);
         if (cuota3 !== null || cuota6 !== null) {
             const parts = [];
-            if (cuota3 !== null) parts.push(`3x ${formatAmount(cuota3)}`);
-            if (cuota6 !== null) parts.push(`6x ${formatAmount(cuota6)}`);
             return `${parts.join(" · ")} c/u*`;
         }
         if (price && price.available) return "3x y 6x sin interés*";

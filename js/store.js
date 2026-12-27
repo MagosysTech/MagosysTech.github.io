@@ -891,7 +891,8 @@
                 return { ok: response.ok, payload };
             })
             .then((result) => {
-                const officialCode = (result.payload && result.payload.order_code) || orderId;
+                const apiData = (result.payload && result.payload.data) || result.payload || {};
+                const officialCode = apiData.sale_number || apiData.order_code || orderId;
                 const message = buildWhatsAppMessage(officialCode, totals, data);
                 const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 
@@ -903,7 +904,12 @@
                     showStatus("¡Gracias por tu compra! Pedido registrado.", "success");
                     showThankYouModal(officialCode, url);
                 } else {
-                    const serverMsg = (result.payload && result.payload.detail) || "No pudimos confirmar el pedido en el sistema. Abriendo WhatsApp con el detalle.";
+                    const detailRaw = result.payload && result.payload.detail;
+                    const serverMsg = typeof detailRaw === "string"
+                        ? detailRaw
+                        : Array.isArray(detailRaw) && detailRaw[0]?.msg
+                            ? detailRaw[0].msg
+                            : "No pudimos confirmar el pedido en el sistema. Abriendo WhatsApp con el detalle.";
                     showStatus(serverMsg, "error");
                     if (!result.payload || !result.payload.detail) openWhatsApp(url);
                 }
