@@ -56,13 +56,13 @@
         "photo_urls": [
           "img/products/ALM-002.jpg"
         ],
-        "cash_price": 25000.0,
-        "link_price": 25000.0,
-        "installments_3": 9833.33,
-        "installments_6": 5500.0,
+        "cash_price": 30000.0,
+        "link_price": 30000.0,
+        "installments_3": 11833.33,
+        "installments_6": 6583.33,
         "stock_quantity": 0,
         "availability": "ON_DEMAND",
-        "whatsapp_message": "*PENDRIVE 64GB USB 3.2*\nSKU: ALM-002\nContado / Transferencia: $ 25.000\nLink 1 pago: $ 25.000\n3x $ 9.833,33 c/u (Total $ 29.500)\n6x $ 5.500 c/u (Total $ 33.000)\nStock: 0 (ON_DEMAND)\nPENDRIVE 64GB DE USO PROFESIONAL USB 3.2 ORIGINAL\n-ALMACENAMIENTO SEGURO\n-SOPORTA CAIDAS Y POLVO\n\n"
+        "whatsapp_message": "*PENDRIVE 64GB USB 3.2*\nSKU: ALM-002\nContado / Transferencia: $ 30.000\nLink 1 pago: $ 30.000\n3x $ 11.833,33 c/u (Total $ 35.500)\n6x $ 6.583,33 c/u (Total $ 39.500)\nStock: 0 (ON_DEMAND)\nPENDRIVE 64GB DE USO PROFESIONAL USB 3.2 ORIGINAL\n-ALMACENAMIENTO SEGURO\n-SOPORTA CAIDAS Y POLVO\n\n"
       },
       {
         "id": "c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d",
