@@ -3,7 +3,7 @@
   "data": {
     "store_name": "MagosysTech",
     "currency": "ARS",
-    "total": 2,
+    "total": 3,
     "shipping_rates": {
       "caba": 4500.0,
       "gba": 7500.0,
@@ -44,6 +44,25 @@
         "stock_quantity": 0,
         "availability": "ON_DEMAND",
         "whatsapp_message": "*PENDRIVE 128GB *\nSKU: ALM\nContado / Transferencia: $ 40.000\nLink 1 pago: $ 40.000\n3x $ 15.666,67 c/u (Total $ 47.000)\n6x $ 8.833,33 c/u (Total $ 53.000)\nStock: 0 (ON_DEMAND)\nPENDRIVE 128GB MARCA KINGSTON DATATRAVELER \"EXODIA\" USB 3.2\n\n- CALIDAD EN ALMACENAMIENTO Y SEGURIDAD\n-TRAE SU TAPA PROTECTORA\n-SOPORTA CAIDAS Y POLVO"
+      },
+      {
+        "id": "0a84b54b-eee8-47d6-a6ca-0c7387a47e3a",
+        "sku": "ALM-002",
+        "title": "PENDRIVE 64GB USB 3.2",
+        "category": "General",
+        "description": "PENDRIVE 64GB DE USO PROFESIONAL USB 3.2 ORIGINAL\n-ALMACENAMIENTO SEGURO\n-SOPORTA CAIDAS Y POLVO\n\n",
+        "condition": "NUEVO",
+        "photo_url": "img/products/ALM-002.jpg",
+        "photo_urls": [
+          "img/products/ALM-002.jpg"
+        ],
+        "cash_price": 35000.0,
+        "link_price": 35000.0,
+        "installments_3": 13666.67,
+        "installments_6": 7750.0,
+        "stock_quantity": 0,
+        "availability": "ON_DEMAND",
+        "whatsapp_message": "*PENDRIVE 64GB USB 3.2*\nSKU: ALM-002\nContado / Transferencia: $ 35.000\nLink 1 pago: $ 35.000\n3x $ 13.666,67 c/u (Total $ 41.000)\n6x $ 7.750 c/u (Total $ 46.500)\nStock: 0 (ON_DEMAND)\nPENDRIVE 64GB DE USO PROFESIONAL USB 3.2 ORIGINAL\n-ALMACENAMIENTO SEGURO\n-SOPORTA CAIDAS Y POLVO\n\n"
       },
       {
         "id": "c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d",
