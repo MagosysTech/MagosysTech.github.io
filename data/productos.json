@@ -34,7 +34,8 @@
         "condition": "NUEVO",
         "photo_url": "img/products/ALM.jpeg",
         "photo_urls": [
-          "img/products/ALM.jpeg"
+          "img/products/ALM.jpeg",
+          "img/products/ALM_2.jpg"
         ],
         "cash_price": 40000.0,
         "link_price": 40000.0,
