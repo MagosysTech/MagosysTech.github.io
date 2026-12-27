@@ -880,12 +880,45 @@
         setSubmitting(true);
         showStatus("Confirmando pedido...", "pending");
 
+        const OFFLINE_QUEUE_URL = "https://script.google.com/macros/s/AKfycbxPhkCA-VOr7OuYkd9SKnaYCEA88UbO33bmRdmjY1rIcNDdeuFDovWGoaS0gJB7P7Jq/exec";
+        const orderPayload = buildPayload(orderId, totals, data);
+
+        const sendToOfflineQueue = () => {
+            return fetch(OFFLINE_QUEUE_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ order_id: orderId, payload: orderPayload })
+            })
+                .then((r) => r.json())
+                .then((qRes) => {
+                    if (!qRes || !qRes.ok) throw new Error("Fallback queue error");
+                    const message = buildWhatsAppMessage(orderId, totals, data);
+                    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+                    try { sessionStorage.setItem("magosys_checkout_cooldown_until", String(Date.now() + 60000)); } catch (_) {}
+                    cart = [];
+                    saveCart();
+                    renderCart();
+                    showStatus("¡Pedido recibido! Quedó en cola de sincronización y listo para confirmar por WhatsApp.", "success");
+                    showThankYouModal(orderId, url);
+                    setSubmitting(false);
+                    setTimeout(closeCart, 900);
+                });
+        };
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
+
         fetch(core.CHECKOUT_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(buildPayload(orderId, totals, data))
+            body: JSON.stringify(orderPayload),
+            signal: controller.signal
         })
             .then(async (response) => {
+                clearTimeout(timeoutId);
+                if ([502, 503, 504].includes(response.status)) {
+                    throw new Error("ERP_OFFLINE_" + response.status);
+                }
                 let payload = null;
                 try { payload = await response.json(); } catch (_) {}
                 return { ok: response.ok, payload };
@@ -921,12 +954,16 @@
                 }
             })
             .catch((error) => {
-                console.error("Error en el checkout:", error);
-                const message = buildWhatsAppMessage(orderId, totals, data);
-                const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-                showStatus("No se pudo conectar con el ERP. Abriendo WhatsApp con el detalle.", "error");
-                openWhatsApp(url);
-                setSubmitting(false);
+                clearTimeout(timeoutId);
+                console.warn("ERP no disponible, derivando pedido a cola de respaldo:", error);
+                sendToOfflineQueue().catch((qErr) => {
+                    console.error("Error en cola de respaldo:", qErr);
+                    const message = buildWhatsAppMessage(orderId, totals, data);
+                    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+                    showStatus("No se pudo conectar con el servidor. Abriendo WhatsApp con el detalle.", "error");
+                    openWhatsApp(url);
+                    setSubmitting(false);
+                });
             });
     }
 
