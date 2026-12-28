@@ -52,8 +52,10 @@
         "category": "General",
         "description": "Consola de videojuegos retro portátil con 400 videojuegos incorporados, reproductor de juegos portátil con pantalla IPS de 2,4 pulgadas y batería recargable",
         "condition": "NUEVO",
-        "photo_url": null,
-        "photo_urls": [],
+        "photo_url": "img/products/CONS001.jpg",
+        "photo_urls": [
+          "img/products/CONS001.jpg"
+        ],
         "cash_price": 31000.0,
         "link_price": 31000.0,
         "installments_3": 12166.67,
