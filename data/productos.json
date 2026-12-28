@@ -3,7 +3,7 @@
   "data": {
     "store_name": "MagosysTech",
     "currency": "ARS",
-    "total": 4,
+    "total": 5,
     "shipping_rates": {
       "caba": 4500.0,
       "gba": 7500.0,
@@ -44,6 +44,23 @@
         "stock_quantity": 0,
         "availability": "ON_DEMAND",
         "whatsapp_message": "*Cargador Portátil Kosmo 10000mah Power Bank Ultra Delgado*\nSKU: ALM002\nContado / Transferencia: $ 30.000\nLink 1 pago: $ 30.000\n3x $ 11.833,33 c/u (Total $ 35.500)\n6x $ 6.583,33 c/u (Total $ 39.500)\nStock: 0 (ON_DEMAND)\nCuenta con tipo de conector USB + tipo c + micro USB.\nEl voltaje de entrada es de 5V.\nEl voltaje de salida es de 5V.\nIncluye cable."
+      },
+      {
+        "id": "45c4c0b0-148f-4827-8f95-b2fbe40291bd",
+        "sku": "CONS001",
+        "title": "CONSOLA PORTATIL ",
+        "category": "General",
+        "description": "Consola de videojuegos retro portátil con 400 videojuegos incorporados, reproductor de juegos portátil con pantalla IPS de 2,4 pulgadas y batería recargable",
+        "condition": "NUEVO",
+        "photo_url": null,
+        "photo_urls": [],
+        "cash_price": 31000.0,
+        "link_price": 31000.0,
+        "installments_3": 12166.67,
+        "installments_6": 6833.33,
+        "stock_quantity": 0,
+        "availability": "ON_DEMAND",
+        "whatsapp_message": "*CONSOLA PORTATIL *\nSKU: CONS001\nContado / Transferencia: $ 31.000\nLink 1 pago: $ 31.000\n3x $ 12.166,67 c/u (Total $ 36.500)\n6x $ 6.833,33 c/u (Total $ 41.000)\nStock: 0 (ON_DEMAND)\nConsola de videojuegos retro portátil con 400 videojuegos incorporados, reproductor de juegos portátil con pantalla IPS de 2,4 pulgadas y batería recargable"
       },
       {
         "id": "c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d",
