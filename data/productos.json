@@ -46,6 +46,26 @@
         "whatsapp_message": "*Cargador Portátil Kosmo 10000mah Power Bank Ultra Delgado*\nSKU: ALM002\nContado / Transferencia: $ 30.000\nLink 1 pago: $ 30.000\n3x $ 11.833,33 c/u (Total $ 35.500)\n6x $ 6.583,33 c/u (Total $ 39.500)\nStock: 0 (ON_DEMAND)\nCuenta con tipo de conector USB + tipo c + micro USB.\nEl voltaje de entrada es de 5V.\nEl voltaje de salida es de 5V.\nIncluye cable."
       },
       {
+        "id": "c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d",
+        "sku": "TVB001",
+        "title": "Convertidor Tv Box Android 8k Ultra HD",
+        "category": "Tecnología y TV / Streaming",
+        "description": "TVBOX CONFIGURADO CON APPS DE PELICULAS Y SERIES",
+        "condition": "NUEVO",
+        "photo_url": "img/products/TVB001.jpg",
+        "photo_urls": [
+          "img/products/TVB001.jpg",
+          "img/products/TVB001_2.jpeg"
+        ],
+        "cash_price": 60000.0,
+        "link_price": 60000.0,
+        "installments_3": 23500.0,
+        "installments_6": 13166.67,
+        "stock_quantity": 0,
+        "availability": "ON_DEMAND",
+        "whatsapp_message": "*Convertidor Tv Box Android 8k Ultra HD*\nSKU: TVB001\nContado / Transferencia: $ 60.000\nLink 1 pago: $ 60.000\n3x $ 23.500 c/u (Total $ 70.500)\n6x $ 13.166,67 c/u (Total $ 79.000)\nStock: 0 (ON_DEMAND)\nTVBOX CONFIGURADO CON APPS DE PELICULAS Y SERIES"
+      },
+      {
         "id": "1ebebf90-b356-479f-a6b4-014266a0e0cd",
         "sku": "ALM",
         "title": "PENDRIVE 128GB ",
@@ -83,26 +103,6 @@
         "stock_quantity": 0,
         "availability": "ON_DEMAND",
         "whatsapp_message": "*PENDRIVE 64GB USB 3.2*\nSKU: ALM-002\nContado / Transferencia: $ 30.000\nLink 1 pago: $ 30.000\n3x $ 11.833,33 c/u (Total $ 35.500)\n6x $ 6.583,33 c/u (Total $ 39.500)\nStock: 0 (ON_DEMAND)\nPENDRIVE 64GB DE USO PROFESIONAL USB 3.2 ORIGINAL\n-ALMACENAMIENTO SEGURO\n-SOPORTA CAIDAS Y POLVO\n\n"
-      },
-      {
-        "id": "c5cb7a7c-bb3f-450f-aaf5-4a61b1385b1d",
-        "sku": "TVB001",
-        "title": "TVBOX",
-        "category": "Tecnología y TV / Streaming",
-        "description": "TVBOX CONFIGURADO CON APPS DE PELICULAS Y SERIES",
-        "condition": "NUEVO",
-        "photo_url": "img/products/TVB001.jpg",
-        "photo_urls": [
-          "img/products/TVB001.jpg",
-          "img/products/TVB001_2.jpeg"
-        ],
-        "cash_price": 60000.0,
-        "link_price": 60000.0,
-        "installments_3": 23500.0,
-        "installments_6": 13166.67,
-        "stock_quantity": 0,
-        "availability": "ON_DEMAND",
-        "whatsapp_message": "*TVBOX*\nSKU: TVB001\nContado / Transferencia: $ 60.000\nLink 1 pago: $ 60.000\n3x $ 23.500 c/u (Total $ 70.500)\n6x $ 13.166,67 c/u (Total $ 79.000)\nStock: 0 (ON_DEMAND)\nTVBOX CONFIGURADO CON APPS DE PELICULAS Y SERIES"
       }
     ]
   },
