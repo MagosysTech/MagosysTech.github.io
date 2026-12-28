@@ -3,7 +3,7 @@
   "data": {
     "store_name": "MagosysTech",
     "currency": "ARS",
-    "total": 5,
+    "total": 6,
     "shipping_rates": {
       "caba": 4500.0,
       "gba": 7500.0,
@@ -44,6 +44,28 @@
         "stock_quantity": 0,
         "availability": "ON_DEMAND",
         "whatsapp_message": "*Cargador Portátil Kosmo 10000mah Power Bank Ultra Delgado*\nSKU: ALM002\nContado / Transferencia: $ 30.000\nLink 1 pago: $ 30.000\n3x $ 11.833,33 c/u (Total $ 35.500)\n6x $ 6.583,33 c/u (Total $ 39.500)\nStock: 0 (ON_DEMAND)\nCuenta con tipo de conector USB + tipo c + micro USB.\nEl voltaje de entrada es de 5V.\nEl voltaje de salida es de 5V.\nIncluye cable."
+      },
+      {
+        "id": "2abc5516-b967-47e7-94c0-255ebe019e4e",
+        "sku": "MIPCCO-109",
+        "title": "Mini PC compacto Intel N150 multicolor con WiFi 6 y Bluetooth 5.2, computadora de escritorio pequeña y portátil para entretenimiento en casa, oficina y estudio",
+        "category": "General",
+        "description": "Especificaciones destacadas:\n• Mini PC compacto Intel N150 multicolor con WiFi 6 y Bluetooth 5.2\n• computadora de escritorio pequeña y portátil para entretenimiento en casa\n• oficina y estudio\n\nFuente proveedor: https://es.aliexpress.com/item/1005013746323232.html?spm=a2g0o.productlist.main.43.47dc16c0oALe73&algo_pvid=38912656-9a13-45f9-8f6e-d091f7aa0a8d&algo_exp_id=38912656-9a13-45f9-8f6e-d091f7aa0a8d-42&pdp_ext_f=%7B%22order%22%3A%221%22%2C%22eval%22%3A%221%22%2C%22fromPage%22%3A%22search%22%7D&pdp_npi=6%40dis%21ARS%212863531.95%21489664.00%21%21%2110085.07%211724.54%21%402101ef5e17984633641558073e110b%2112000062128990194%21sea%21AR%218611647565%21ABX%211%210%21n_tag%3A-29910%3Bd%3A4bea7ff5%3Bm03_new_user%3A-29895%3BpisId%3A5000000222451534&curPageLogUid=5xD3MPLAsNow&utparam-url=scene%3Asearch%7Cquery_from%3A%7Cx_object_id%3A1005013746323232%7C_p_origin_prod%3A",
+        "condition": "NUEVO",
+        "photo_url": "img/products/MIPCCO-109.jpg",
+        "photo_urls": [
+          "img/products/MIPCCO-109.jpg",
+          "img/products/MIPCCO-109_2.jpg",
+          "img/products/MIPCCO-109_3.jpg",
+          "img/products/MIPCCO-109_4.jpg"
+        ],
+        "cash_price": 807900.0,
+        "link_price": 807900.0,
+        "installments_3": 315000.0,
+        "installments_6": 177250.0,
+        "stock_quantity": 0,
+        "availability": "ON_DEMAND",
+        "whatsapp_message": "*Mini PC compacto Intel N150 multicolor con WiFi 6 y Bluetooth 5.2, computadora de escritorio pequeña y portátil para entretenimiento en casa, oficina y estudio*\nSKU: MIPCCO-109\nContado / Transferencia: $ 807.900\nLink 1 pago: $ 807.900\n3x $ 315.000 c/u (Total $ 945.000)\n6x $ 177.250 c/u (Total $ 1.063.500)\nStock: 0 (ON_DEMAND)\nEspecificaciones destacadas:\n• Mini PC compacto Intel N150 multicolor con WiFi 6 y Bluetooth 5.2\n• computadora de escritorio pequeña y portátil para entretenimiento en casa\n• oficina y estudio\n\nFuente proveedor: https://es.aliexpress.com/item/1005013746323232.html?spm=a2g0o.productlist.main.43.47dc16c0oALe73&algo_pvid=38912656-9a13-45f9-8f6e-d091f7aa0a8d&algo_exp_id=38912656-9a13-45f9-8f6e-d091f7aa0a8d-42&pdp_ext_f=%7B%22order%22%3A%221%22%2C%22eval%22%3A%221%22%2C%22fromPage%22%3A%22search%22%7D&pdp_npi=6%40dis%21ARS%212863531.95%21489664.00%21%21%2110085.07%211724.54%21%402101ef5e17984633641558073e110b%2112000062128990194%21sea%21AR%218611647565%21ABX%211%210%21n_tag%3A-29910%3Bd%3A4bea7ff5%3Bm03_new_user%3A-29895%3BpisId%3A5000000222451534&curPageLogUid=5xD3MPLAsNow&utparam-url=scene%3Asearch%7Cquery_from%3A%7Cx_object_id%3A1005013746323232%7C_p_origin_prod%3A"
       },
       {
         "id": "c4a0a0be-0d27-4efd-b426-78ddacc7cda2",
