@@ -3,7 +3,7 @@
   "data": {
     "store_name": "MagosysTech",
     "currency": "ARS",
-    "total": 5,
+    "total": 6,
     "shipping_rates": {
       "caba": 4500.0,
       "gba": 7500.0,
@@ -25,6 +25,23 @@
       "Regalería, Juguetes y Novedades"
     ],
     "items": [
+      {
+        "id": "985564a0-aa52-46b4-9b9f-bc1f945cc0fd",
+        "sku": "AUR001",
+        "title": "AURICULAR INALAMBRICO ",
+        "category": "General",
+        "description": "ALTA DURABILIDAD\nRESISTENTE A CAIDAS\nLUCES RGB\n",
+        "condition": "NUEVO",
+        "photo_url": null,
+        "photo_urls": [],
+        "cash_price": 12000.0,
+        "link_price": 12000.0,
+        "installments_3": 4833.33,
+        "installments_6": 2666.67,
+        "stock_quantity": 0,
+        "availability": "ON_DEMAND",
+        "whatsapp_message": "*AURICULAR INALAMBRICO *\nSKU: AUR001\nContado / Transferencia: $ 12.000\nLink 1 pago: $ 12.000\n3x $ 4.833,33 c/u (Total $ 14.500)\n6x $ 2.666,67 c/u (Total $ 16.000)\nStock: 0 (ON_DEMAND)\nALTA DURABILIDAD\nRESISTENTE A CAIDAS\nLUCES RGB\n"
+      },
       {
         "id": "8100573c-a8a4-4107-931c-ad107b867b19",
         "sku": "ALM002",
