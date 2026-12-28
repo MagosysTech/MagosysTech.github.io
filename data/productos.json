@@ -32,8 +32,10 @@
         "category": "General",
         "description": "ALTA DURABILIDAD\nRESISTENTE A CAIDAS\nLUCES RGB\n",
         "condition": "NUEVO",
-        "photo_url": null,
-        "photo_urls": [],
+        "photo_url": "img/products/AUR001.jpg",
+        "photo_urls": [
+          "img/products/AUR001.jpg"
+        ],
         "cash_price": 12000.0,
         "link_price": 12000.0,
         "installments_3": 4833.33,
